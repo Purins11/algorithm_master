@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アルゴリズム 使い分けマスター</title>
+  <meta name="description" content="競技プログラミングで「この問題にはどの手法を使うか」を、制約と特徴から選ぶ練習ができる無料の学習アプリ。" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-title" content="アルゴマスター" />
+  <style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-amber-900: oklch(41.4% 0.112 45.904);
+    --color-teal-50: oklch(98.4% 0.014 180.72);
+    --color-teal-200: oklch(91% 0.096 180.426);
+    --color-teal-300: oklch(85.5% 0.138 181.071);
+    --color-teal-400: oklch(77.7% 0.152 181.912);
+    --color-teal-500: oklch(70.4% 0.14 182.503);
+    --color-teal-600: oklch(60% 0.118 184.704);
+    --color-teal-700: oklch(51.1% 0.096 186.391);
+    --color-teal-800: oklch(43.7% 0.078 188.216);
+    --color-teal-950: oklch(27.7% 0.046 192.524);
+    --color-indigo-100: oklch(93% 0.034 272.788);
+    --color-indigo-800: oklch(39.8% 0.195 277.366);
+    --color-rose-50: oklch(96.9% 0.015 12.422);
+    --color-rose-100: oklch(94.1% 0.03 12.58);
+    --color-rose-200: oklch(89.2% 0.058 10.001);
+    --color-rose-300: oklch(81% 0.117 11.638);
+    --color-rose-400: oklch(71.2% 0.194 13.428);
+    --color-rose-600: oklch(58.6% 0.253 17.585);
+    --color-rose-700: oklch(51.4% 0.222 16.935);
+    --color-rose-800: oklch(45.5% 0.188 13.697);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-md: 28rem;
+    --container-3xl: 48rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --tracking-tight: -0.025em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --blur-xs: 4px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .z-\[70\] {
+    z-index: 70;
+  }
+  .-mx-1 {
+    margin-inline: calc(var(--spacing) * -1);
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+  .mr-1 {
+    margin-right: var(--spacing);
+  }
+  .mr-1\.5 {
+    margin-right: calc(var(--spacing) * 1.5);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .ml-auto {
+    margin-left: auto;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .table {
+    display: table;
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-auto {
+    height: auto;
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-\[90vh\] {
+    max-height: 90vh;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .max-w-\[90vw\] {
+    max-width: 90vw;
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .min-w-\[150px\] {
+    min-width: 150px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-amber-300 {
+    border-color: var(--color-amber-300);
+  }
+  .border-rose-200 {
+    border-color: var(--color-rose-200);
+  }
+  .border-rose-300 {
+    border-color: var(--color-rose-300);
+  }
+  .border-rose-400 {
+    border-color: var(--color-rose-400);
+  }
+  .border-rose-600 {
+    border-color: var(--color-rose-600);
+  }
+  .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+  .border-slate-300 {
+    border-color: var(--color-slate-300);
+  }
+  .border-slate-700\/60 {
+    border-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-700) 60%, transparent);
+    }
+  }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
+  .border-teal-400\/40 {
+    border-color: color-mix(in srgb, oklch(77.7% 0.152 181.912) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-teal-400) 40%, transparent);
+    }
+  }
+  .border-teal-500 {
+    border-color: var(--color-teal-500);
+  }
+  .border-teal-600 {
+    border-color: var(--color-teal-600);
+  }
+  .border-white\/20 {
+    border-color: color-mix(in srgb, #fff 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-amber-100 {
+    background-color: var(--color-amber-100);
+  }
+  .bg-amber-600 {
+    background-color: var(--color-amber-600);
+  }
+  .bg-indigo-100 {
+    background-color: var(--color-indigo-100);
+  }
+  .bg-rose-50 {
+    background-color: var(--color-rose-50);
+  }
+  .bg-rose-100 {
+    background-color: var(--color-rose-100);
+  }
+  .bg-rose-600 {
+    background-color: var(--color-rose-600);
+  }
+  .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+  .bg-slate-900\/60 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+    }
+  }
+  .bg-teal-50 {
+    background-color: var(--color-teal-50);
+  }
+  .bg-teal-500 {
+    background-color: var(--color-teal-500);
+  }
+  .bg-teal-500\/20 {
+    background-color: color-mix(in srgb, oklch(70.4% 0.14 182.503) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-teal-500) 20%, transparent);
+    }
+  }
+  .bg-teal-600 {
+    background-color: var(--color-teal-600);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/10 {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  .bg-gradient-to-br {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-slate-900 {
+    --tw-gradient-from: var(--color-slate-900);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-slate-800 {
+    --tw-gradient-via: var(--color-slate-800);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-teal-950 {
+    --tw-gradient-to: var(--color-teal-950);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .pt-1 {
+    padding-top: var(--spacing);
+  }
+  .pt-2\.5 {
+    padding-top: calc(var(--spacing) * 2.5);
+  }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pl-9 {
+    padding-left: calc(var(--spacing) * 9);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-amber-900 {
+    color: var(--color-amber-900);
+  }
+  .text-indigo-800 {
+    color: var(--color-indigo-800);
+  }
+  .text-rose-600 {
+    color: var(--color-rose-600);
+  }
+  .text-rose-700 {
+    color: var(--color-rose-700);
+  }
+  .text-rose-800 {
+    color: var(--color-rose-800);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-slate-900 {
+    color: var(--color-slate-900);
+  }
+  .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+  .text-teal-300 {
+    color: var(--color-teal-300);
+  }
+  .text-teal-600 {
+    color: var(--color-teal-600);
+  }
+  .text-teal-700 {
+    color: var(--color-teal-700);
+  }
+  .text-teal-800 {
+    color: var(--color-teal-800);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .opacity-0 {
+    opacity: 0%;
+  }
+  .opacity-60 {
+    opacity: 60%;
+  }
+  .opacity-100 {
+    opacity: 100%;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xs {
+    --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .backdrop-blur-xs {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  .ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @media (hover: hover) {
+    .hover\:border-teal-400:hover {
+      border-color: var(--color-teal-400);
+    }
+    .hover\:bg-amber-100:hover {
+      background-color: var(--color-amber-100);
+    }
+    .hover\:bg-amber-700:hover {
+      background-color: var(--color-amber-700);
+    }
+    .hover\:bg-rose-50:hover {
+      background-color: var(--color-rose-50);
+    }
+    .hover\:bg-slate-50:hover {
+      background-color: var(--color-slate-50);
+    }
+    .hover\:bg-slate-100:hover {
+      background-color: var(--color-slate-100);
+    }
+    .hover\:bg-slate-800:hover {
+      background-color: var(--color-slate-800);
+    }
+    .hover\:bg-teal-400:hover {
+      background-color: var(--color-teal-400);
+    }
+    .hover\:bg-teal-700:hover {
+      background-color: var(--color-teal-700);
+    }
+    .hover\:bg-white\/20:hover {
+      background-color: color-mix(in srgb, #fff 20%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/20:hover {
+        background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+      }
+    }
+    .hover\:text-slate-700:hover {
+      color: var(--color-slate-700);
+    }
+    .hover\:text-slate-800:hover {
+      color: var(--color-slate-800);
+    }
+    .hover\:text-white:hover {
+      color: var(--color-white);
+    }
+  }
+  .focus\:ring-2:focus {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .focus\:ring-teal-500:focus {
+    --tw-ring-color: var(--color-teal-500);
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  @media (width >= 40rem) {
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .sm\:block {
+      display: block;
+    }
+    .sm\:inline {
+      display: inline;
+    }
+    .sm\:w-auto {
+      width: auto;
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .sm\:gap-3 {
+      gap: calc(var(--spacing) * 3);
+    }
+    .sm\:p-5 {
+      padding: calc(var(--spacing) * 5);
+    }
+    .sm\:p-6 {
+      padding: calc(var(--spacing) * 6);
+    }
+    .sm\:px-6 {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+    .sm\:py-6 {
+      padding-block: calc(var(--spacing) * 6);
+    }
+    .sm\:text-2xl {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+    .sm\:text-base {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+      --tw-ease: initial;
+    }
+  }
+}
+
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-gray-200, currentColor); }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+}
+  </style>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+      background-color: #f8fafc; color: #0f172a;
+    }
+    sub, sup { font-size: 0.72em; line-height: 0; }
+    .m { font-family: inherit; }
+    .red-sheet-masked { background-color: #fecdd3 !important; color: transparent !important; border-radius: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .red-sheet-masked * { color: transparent !important; }
+    .red-sheet-revealed { background-color: #fff1f2 !important; color: #881337 !important; border-radius: 6px; cursor: pointer; }
+    .nest { border: 1.5px solid rgba(13, 148, 136, 0.45); border-radius: 14px; padding: 6px; }
+    .nest-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: 100%; text-align: left; padding: 4px 6px 6px; border-radius: 9px; }
+    .nest-head:hover { background-color: rgba(13, 148, 136, 0.08); }
+    .nest-on > .nest-head { background-color: #0d9488; color: #fff; }
+    .nest-on > .nest-head .nest-ex { background-color: rgba(255,255,255,0.2); color: #fff; border-color: transparent; }
+    .nest-ex { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid #fda4af; background: #fff1f2; color: #9f1239; }
+    .lat-node { cursor: pointer; }
+    .lat-node rect { fill: #ffffff; stroke: #0d9488; stroke-width: 1.5; }
+    .lat-node.dashed rect { stroke: #e11d48; stroke-dasharray: 4 3; }
+    .lat-node text { fill: #0f172a; font-weight: 600; }
+    .lat-node.on rect { fill: #0d9488; stroke: #0f766e; stroke-dasharray: none; }
+    .lat-node.on text { fill: #ffffff; }
+    .lat-edge { stroke: #cbd5e1; stroke-width: 2; }
+    .lat-edge.on { stroke: #0d9488; stroke-width: 3; }
+    .card-fade { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .card-fade { animation: none; } }
+
+    /* Dark mode support */
+    body.dark-mode { background-color: #0b1120; color: #e2e8f0; }
+    body.dark-mode .bg-white { background-color: #111827 !important; border-color: #1e293b !important; }
+    body.dark-mode .bg-slate-50, body.dark-mode .bg-slate-100 { background-color: #1e293b !important; border-color: #334155 !important; }
+    body.dark-mode .bg-slate-200, body.dark-mode .bg-slate-200\/80 { background-color: #334155 !important; }
+    body.dark-mode .text-slate-900, body.dark-mode .text-slate-800 { color: #f1f5f9 !important; }
+    body.dark-mode .text-slate-700, body.dark-mode .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    body.dark-mode .border-slate-200, body.dark-mode .border-slate-300 { border-color: #334155 !important; }
+    body.dark-mode select, body.dark-mode input[type="text"] { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    body.dark-mode .bg-teal-100 { background-color: rgba(19, 78, 74, 0.6) !important; }
+    body.dark-mode .text-teal-800, body.dark-mode .text-teal-700 { color: #5eead4 !important; }
+    body.dark-mode .bg-indigo-100 { background-color: rgba(49, 46, 129, 0.55) !important; }
+    body.dark-mode .text-indigo-800 { color: #a5b4fc !important; }
+    body.dark-mode .bg-amber-100 { background-color: rgba(120, 53, 15, 0.5) !important; }
+    body.dark-mode .text-amber-900 { color: #fde68a !important; }
+    body.dark-mode .text-amber-800 { color: #fde68a !important; }
+    body.dark-mode .bg-rose-100 { background-color: rgba(136, 19, 55, 0.45) !important; }
+    body.dark-mode .text-rose-800, body.dark-mode .text-rose-700 { color: #fda4af !important; }
+    body.dark-mode .bg-teal-50 { background-color: rgba(19, 78, 74, 0.45) !important; }
+    body.dark-mode .bg-rose-50 { background-color: rgba(136, 19, 55, 0.3) !important; }
+    body.dark-mode .bg-amber-50 { background-color: rgba(120, 53, 15, 0.35) !important; }
+    body.dark-mode .border-amber-300 { border-color: #92400e !important; }
+    body.dark-mode .red-sheet-masked { background-color: #9f1239 !important; }
+    body.dark-mode .red-sheet-masked, body.dark-mode .red-sheet-masked * { color: transparent !important; }
+    body.dark-mode .red-sheet-revealed { background-color: rgba(136, 19, 55, 0.35) !important; color: #fecdd3 !important; }
+    body.dark-mode .nest-ex { background: rgba(136, 19, 55, 0.4); color: #fecdd3; border-color: #9f1239; }
+    body.dark-mode .lat-node rect { fill: #1e293b; }
+    body.dark-mode .lat-node text { fill: #f1f5f9; }
+    body.dark-mode .lat-node.on rect { fill: #0d9488; }
+    body.dark-mode .lat-edge { stroke: #475569; }
+    body.dark-mode .lat-edge.on { stroke: #2dd4bf; }
+    body.dark-mode .chip-off { background-color: #111827 !important; color: #cbd5e1 !important; border-color: #334155 !important; }
+    @media print { header, #toast, .modal, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-3xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between h-14 gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-teal-500/20 border border-teal-400/40 flex items-center justify-center shrink-0">
+            <i data-lucide="code" class="w-4 h-4 text-teal-300"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">アルゴリズム <span class="block sm:inline text-teal-300 font-semibold text-[11px] sm:text-sm whitespace-nowrap">使い分けマスター</span></h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div class="text-right hidden sm:block">
+            <div class="text-[11px] text-slate-300 font-medium">定着 <span id="header-pct" class="text-teal-300 font-bold">0%</span></div>
+          </div>
+          <button id="btn-dark-mode" title="ダークモード切替" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="moon" class="w-4 h-4"></i></button>
+          <button id="btn-open-help" title="使い方" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="help-circle" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1 overflow-x-auto pb-2 -mx-1 px-1" aria-label="画面の切り替え">
+        <button data-tab="home" class="nav-tab"><i data-lucide="home" class="w-4 h-4"></i><span>ホーム</span></button>
+        <button data-tab="map" class="nav-tab"><i data-lucide="layers" class="w-4 h-4"></i><span>包含マップ</span></button>
+        <button data-tab="diagram" class="nav-tab"><i data-lucide="git-fork" class="w-4 h-4"></i><span>関係図</span></button>
+        <button data-tab="quiz" class="nav-tab"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>クイズ</span></button>
+        <button data-tab="counter" class="nav-tab"><i data-lucide="table" class="w-4 h-4"></i><span>落とし穴</span></button>
+        <button data-tab="glossary" class="nav-tab"><i data-lucide="book-open" class="w-4 h-4"></i><span>用語集</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div id="inapp-notice" class="no-print hidden mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 space-y-2.5">
+      <div class="text-sm font-bold text-amber-900">LINEの中で開いています</div>
+      <p class="text-xs text-amber-900 leading-relaxed">このまま使うと、学習記録がLINEの中にしか残りません。ChromeやSafariで開き直してください。</p>
+      <div class="flex flex-wrap gap-2">
+        <a id="inapp-open" href="#" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors">ブラウザで開き直す</a>
+        <button id="inapp-copy" class="px-3.5 py-2 rounded-lg border border-amber-300 bg-white hover:bg-amber-100 text-amber-900 text-xs font-bold transition-colors">リンクをコピー</button>
+      </div>
+    </div>
+
+    <!-- ==================== HOME ==================== -->
+    <section id="tab-home" class="tab-panel space-y-4 card-fade">
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white p-5 sm:p-6 shadow-md border border-slate-700/60 space-y-3">
+        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">「この問題、どれを使う？」を、<br class="hidden sm:inline" />制約と特徴から選べるようにする</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">N ≤ 20 なら bit全探索、重みが 0 以上ならダイクストラ法、更新がなければ累積和。使える条件と、はまりやすい落とし穴を一緒に確認できます。</p>
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button id="home-cta-map" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition-colors inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="layers" class="w-4 h-4"></i><span>包含マップを見る</span></button>
+          <button id="home-cta-quiz" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-colors inline-flex items-center gap-1.5"><i data-lucide="play" class="w-4 h-4"></i><span>クイズ 10問</span></button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500">解いた問題</div>
+          <div id="home-kpi-seen" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div id="home-kpi-seen-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500">定着</div>
+          <div id="home-kpi-solid" class="text-2xl font-extrabold text-teal-600 mt-1">0%</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">2回続けて正解</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
+          <div class="text-xs font-semibold text-slate-500">苦手</div>
+          <div id="home-kpi-weak" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">直近でまちがい</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">分野ごとの定着 <span class="text-xs font-normal text-slate-500">（タップでその分野のクイズ）</span></h3>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">レベル</span>
+          <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+          <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+          <span class="level-note text-[11px] text-slate-500"></span>
+        </div>
+        <div id="home-cat-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button data-launch="map" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
+          <div class="font-bold text-sm text-slate-900">包含マップ</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">計算量・最短経路・グラフの形・区間クエリを、入れ子の箱で。「ここから先は使えない」例つき。</p>
+        </button>
+        <button data-launch="diagram" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
+          <div class="font-bold text-sm text-slate-900">関係図</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">グラフの性質や、データ構造で解ける範囲を、矢印の図で。言えない向きには例つき。</p>
+        </button>
+        <button data-launch="quiz" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
+          <div class="font-bold text-sm text-slate-900">クイズ</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">○×と、「この問題にはどれを使う？」の4択。理由つきで。</p>
+        </button>
+        <button data-launch="counter" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
+          <div class="font-bold text-sm text-slate-900">落とし穴</div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">「ダイクストラ法は負の辺でも動く？」のような、まちがいやすい主張を赤シートで確認。</p>
+        </button>
+        <button data-launch="glossary" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all sm:col-span-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900">用語集</div>
+            <div class="text-xs font-bold text-teal-700">言えた <span id="home-gl-known">0</span> / <span id="home-gl-total">0</span></div>
+          </div>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">定義を隠して、自分の言葉で言えるか確かめる。用語のほうを隠すこともできます。</p>
+        </button>
+      </div>
+
+      <div id="install-card" class="no-print hidden bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2.5">
+        <h3 class="text-sm font-bold text-slate-900">アプリとして使う</h3>
+        <p id="install-text" class="text-xs text-slate-600 leading-relaxed"></p>
+        <button id="install-btn" class="hidden px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors">ホーム画面に追加する</button>
+      </div>
+    </section>
+
+    <!-- ==================== MAP ==================== -->
+    <section id="tab-map" class="tab-panel hidden space-y-4">
+      <div id="map-chips" class="flex flex-wrap gap-2"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs space-y-3">
+        <div>
+          <h2 id="map-title" class="text-lg font-bold text-slate-900"></h2>
+          <p id="map-lead" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <div id="map-nest"></div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">外側の箱ほど広いクラス。<span class="nest-ex">赤い丸</span> は「その箱には入るが、1つ内側の箱には入らない例」です。箱の名前をタップすると説明が出ます。</p>
+      </div>
+      <div id="map-detail" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2">
+        <h3 class="text-sm font-bold text-slate-900">あわせて覚える</h3>
+        <ul id="map-facts" class="space-y-1.5 text-sm text-slate-700 leading-relaxed"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== DIAGRAM ==================== -->
+    <section id="tab-diagram" class="tab-panel hidden space-y-4">
+      <div id="dg-chips" class="flex flex-wrap gap-2"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs space-y-3">
+        <div>
+          <h2 id="dg-title" class="text-lg font-bold text-slate-900"></h2>
+          <p id="dg-lead" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <div id="dg-svg-wrap"></div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">矢印の読み方は、図の上の説明のとおり。矢印のない向きは、一般には言えません。タップすると、説明と例が出ます。</p>
+      </div>
+      <div id="dg-detail" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2">
+        <h3 class="text-sm font-bold text-slate-900">あわせて覚える</h3>
+        <ul id="dg-facts" class="space-y-1.5 text-sm text-slate-700 leading-relaxed"></ul>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-4">
+      <div id="quiz-setup" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">クイズ</h2>
+          <p class="text-sm text-slate-600 mt-1">○×と、「どれを使う？」の4択があります。制約（N の大きさ）と、問題の特徴に注目。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">レベル</span>
+          <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+          <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+          <span class="level-note text-[11px] text-slate-500"></span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label for="quiz-kind" class="block text-xs font-bold text-slate-600 mb-1.5">形式</label>
+            <select id="quiz-kind" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="all">まぜる</option><option value="pick">どれを使う？</option><option value="ox">○×</option>
+            </select>
+          </div>
+          <div>
+            <label for="quiz-cat" class="block text-xs font-bold text-slate-600 mb-1.5">分野</label>
+            <select id="quiz-cat" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="all">すべて</option><option value="cx">計算量</option><option value="srch">探索・DP</option><option value="graph">グラフ</option><option value="ds">データ構造</option><option value="py">Python</option>
+            </select>
+          </div>
+          <div>
+            <label for="quiz-source" class="block text-xs font-bold text-slate-600 mb-1.5">出す範囲</label>
+            <select id="quiz-source" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="smart">まだ・苦手を優先</option><option value="weak">苦手だけ</option><option value="all">ランダム</option>
+            </select>
+          </div>
+          <div>
+            <label for="quiz-count" class="block text-xs font-bold text-slate-600 mb-1.5">問題数</label>
+            <select id="quiz-count" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option><option value="999">全部</option>
+            </select>
+          </div>
+        </div>
+        <button id="quiz-start-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-xs transition-colors inline-flex items-center justify-center gap-2"><i data-lucide="play" class="w-4 h-4"></i><span>始める</span></button>
+      </div>
+
+      <div id="quiz-active" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden card-fade">
+        <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="quiz-progress" class="text-xs font-bold bg-slate-900 text-white px-2.5 py-1 rounded-md">Q1 / 10</span>
+            <span id="quiz-tag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800"></span>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-semibold">
+            <span class="text-teal-700">正解 <span id="quiz-score">0</span></span>
+            <button id="quiz-quit-btn" class="text-slate-500 hover:text-slate-800 underline">やめる</button>
+          </div>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <p id="quiz-statement" class="text-lg font-bold text-slate-900 leading-relaxed"></p>
+          <div id="quiz-choices" class="hidden grid grid-cols-1 gap-2.5"></div>
+          <div id="quiz-ox" class="grid grid-cols-2 gap-3">
+            <button data-ans="true" class="quiz-ans py-4 rounded-xl border-2 border-slate-200 bg-white text-slate-800 font-extrabold text-base transition-colors">○ 正しい</button>
+            <button data-ans="false" class="quiz-ans py-4 rounded-xl border-2 border-slate-200 bg-white text-slate-800 font-extrabold text-base transition-colors">× 正しくない</button>
+          </div>
+          <div id="quiz-exp" class="hidden rounded-xl p-4 border text-sm leading-relaxed space-y-2">
+            <div id="quiz-verdict" class="font-bold"></div>
+            <div id="quiz-ex" class="hidden"><span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800 mr-1.5">たとえば</span><span id="quiz-ex-text" class="font-semibold text-slate-900"></span></div>
+            <p id="quiz-why" class="text-slate-800"></p>
+            <div class="flex justify-end pt-1">
+              <button id="quiz-next-btn" class="px-5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors inline-flex items-center gap-1.5"><span id="quiz-next-label">次へ</span><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <p id="quiz-key-hint" class="hidden sm:block text-[11px] text-slate-500">キー：1 = ○、2 = ×、Enter = 次へ</p>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="hidden bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-xs space-y-4 card-fade">
+        <h2 class="text-xl font-bold text-slate-900">おつかれさまでした</h2>
+        <p id="quiz-summary-score" class="text-3xl font-extrabold text-teal-600"></p>
+        <div id="quiz-missed" class="text-left space-y-2"></div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="quiz-retry-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors">もう1セット</button>
+          <button id="quiz-back-btn" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors">設定に戻る</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COUNTEREXAMPLES ==================== -->
+    <section id="tab-counter" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-xs flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 min-w-[150px]">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="ce-search" type="text" placeholder="ダイクストラ、貪欲、累積和 など" class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <select id="ce-cat" aria-label="分野" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+          <option value="all">すべて</option><option value="cx">計算量</option><option value="srch">探索・DP</option><option value="graph">グラフ</option><option value="ds">データ構造</option><option value="py">Python</option>
+        </select>
+        <button id="ce-mask-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-rose-300 bg-rose-50 text-rose-700 transition-colors">赤シート：理由を隠す</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 px-1">
+        <span class="text-xs font-semibold text-slate-500">レベル</span>
+        <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+        <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+        <span class="level-note text-[11px] text-slate-500"></span>
+      </div>
+      <p class="text-[11px] text-slate-500 px-1">まちがいやすい主張 <span id="ce-count" class="font-bold text-slate-700">0</span> 件。隠した理由はタップでめくれます。</p>
+      <div id="ce-items" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== GLOSSARY ==================== -->
+    <section id="tab-glossary" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-xs space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 min-w-[150px]">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="gl-search" type="text" placeholder="二分探索、木、ヒープ など" class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <select id="gl-cat" aria-label="分野" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+            <option value="all">すべて</option><option value="cx">計算量</option><option value="srch">探索・DP</option><option value="graph">グラフ</option><option value="ds">データ構造</option><option value="py">Python</option>
+          </select>
+          <select id="gl-known" aria-label="表示する用語" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
+            <option value="all">全部</option><option value="todo">まだの用語だけ</option><option value="done">言えた用語だけ</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">レベル</span>
+          <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
+          <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
+          <span class="level-note text-[11px] text-slate-500"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">赤シート</span>
+          <button data-glmask="def" class="gl-mask-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">定義を隠す</button>
+          <button data-glmask="term" class="gl-mask-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">用語を隠す</button>
+          <button id="gl-shuffle" class="ml-auto px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition-colors">順番をまぜる</button>
+        </div>
+      </div>
+      <p class="text-[11px] text-slate-500 px-1">表示 <span id="gl-count" class="font-bold text-slate-700">0</span> 語。隠した所は、思い出してからタップでめくります。言えたら「言えた」を押すと記録されます。</p>
+      <div id="gl-items" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- ==================== HELP MODAL ==================== -->
+  <div id="help-modal" class="modal hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="font-bold text-slate-900">使い方</div>
+        <button id="help-modal-close" title="閉じる" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+        <p><span class="font-bold text-slate-900">包含マップ：</span>入れ子の箱で、広いクラスから狭いクラスへ。赤い丸が「境目の例」です。</p>
+        <p><span class="font-bold text-slate-900">関係図：</span>グラフの性質や、区間クエリのデータ構造のように一直線に並ばないものを、矢印で表します。タップすると、説明と「言えない向き」の例が出ます。</p>
+        <p><span class="font-bold text-slate-900">クイズ：</span>○×と、手法を選ぶ4択があります。2回続けて正解すると「定着」。まちがえた問題は「苦手」として優先して出ます。</p>
+        <p><span class="font-bold text-slate-900">用語集：</span>「定義を隠す」で用語から定義を、「用語を隠す」で定義から用語を思い出す練習ができます。</p>
+        <p><span class="font-bold text-slate-900">このアプリでの約束：</span>計算量の目安は「2秒・PyPy でおよそ 10<sup>8</sup> 回」。Python で書く前提です。レベルの「基本だけ」は茶色くらいまで、「発展もふくむ」は緑〜水色くらいが目安。</p>
+        <p class="text-xs text-slate-500 border-t border-slate-200 pt-2.5">内容は学習用の要約です。制約と計算量の目安は、問題や書き方によって変わります。学習記録はこのブラウザの中だけに保存されます。</p>
+        <button id="btn-reset" class="w-full py-2 rounded-lg border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold transition-colors">クイズと用語集の記録をリセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-200 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg max-w-[90vw] text-center"></div>
+
+<script>
+const ICONS = {"arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>", "code": "<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>", "git-fork": "<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>", "help-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+// ==================== 包含マップ ====================
+// 表記：_{…} は下つき、^{…} は上つき。計算量の目安は「2秒・PyPy でおよそ 10^8 回」。
+const CHAINS = [
+  {
+    id: "cx", cat: "cx", title: "制約と計算量", defLabel: "N の目安", lead: "「この計算量以内なら間に合う」の入れ子です。内側ほど速い。目安は2秒・PyPy でおよそ 10^{8} 回。",
+    levels: [
+      { name: "O(N!) 以内", def: "N ≤ 10 くらい。10! は約 360万。", ex: "順列全探索", why: "N 個の並べ方をすべて試す。N = 12 でもう 4.8億通りになり、きびしい。" },
+      { name: "O(2^{N}) 以内", def: "N ≤ 20 くらい。2^{20} は約 100万。", ex: "bit全探索", why: "「選ぶ／選ばない」をすべて試す。N が1増えるたびに2倍になる。" },
+      { name: "O(N^{3}) 以内", def: "N ≤ 300 くらい。300^{3} は 2700万。", ex: "ワーシャル・フロイド法", why: "3重ループ。N = 1000 だと 10^{9} 回で、間に合わないことが多い。" },
+      { name: "O(N^{2}) 以内", def: "N ≤ 3000〜5000 くらい。", ex: "すべてのペアを調べる2重ループ", why: "N = 2×10^{5} だと 4×10^{10} 回。まったく間に合わない。" },
+      { name: "O(N log N) 以内", def: "N ≤ 10^{6} くらい。N = 2×10^{5} なら余裕。", ex: "ソート", why: "log_{2}(2×10^{5}) は約 18。O(N) の十数倍ですむ。" },
+      { name: "O(N) 以内", def: "N ≤ 10^{7} くらい。", ex: "1回なめる、累積和を作る", why: "N が 10^{18} のように大きいと、1回なめることもできない。" },
+      { name: "O(log N) 以内", def: "N ≤ 10^{18} でも大丈夫。", ex: "二分探索、くり返し二乗法", why: "" }
+    ],
+    facts: [
+      "まず制約を見る。N の上限から「使える計算量」が決まり、手法の候補がしぼれる。",
+      "O(√N) は N ≤ 10^{12}〜10^{14} くらい（約数の列挙、素数判定）。",
+      "O(1) は、数式で一発で答えが出るもの。",
+      "同じオーダーでも、Python は1回の処理が重い。ぎりぎりのときは PyPy で出す。"
+    ]
+  },
+  {
+    id: "sp", cat: "graph", title: "最短経路と辺の重み", defLabel: "使うアルゴリズム", lead: "辺の重みの条件がきびしい（内側）ほど、かんたんで速い方法が使えます。",
+    levels: [
+      { name: "重み自由", def: "ベルマン・フォード法。O(頂点数 × 辺数)。負の閉路があるかどうかも分かる。", ex: "重み −2 の辺がある", why: "負の辺があると、ダイクストラ法は「確定した距離があとで短くなる」ことがあり、まちがえる。" },
+      { name: "重み 0 以上", def: "ダイクストラ法。ヒープを使って O((頂点数 + 辺数) log 頂点数)。", ex: "重み 5 や 12 の辺がある", why: "重みがバラバラだと、キューに入れた順が距離の順にならない。ヒープで近い順に取り出す必要がある。" },
+      { name: "重み 0 か 1", def: "01-BFS。両端キューで、重み 0 は前に、重み 1 は後ろに入れる。O(頂点数 + 辺数)。", ex: "重み 0 と 1 がまざる", why: "重み 0 の辺があると、ふつうの BFS の「入れた順 = 距離の順」がくずれる。" },
+      { name: "重みすべて 1", def: "BFS（幅優先探索）。O(頂点数 + 辺数)。", ex: "迷路のマス目、重みなしグラフ", why: "" }
+    ],
+    facts: [
+      "外側のアルゴリズムは内側の場合にも使える（BFS で解ける問題はダイクストラ法でも解ける）。ただし遅くなる。",
+      "すべての2頂点間の距離がほしく、頂点数が数百までなら、ワーシャル・フロイド法 O(N^{3})。",
+      "閉路のない有向グラフ（DAG）なら、負の辺があっても、トポロジカル順の DP で O(頂点数 + 辺数)。",
+      "DFS（深さ優先探索）では、最短距離は求まらない。"
+    ]
+  },
+  {
+    id: "shape", cat: "graph", title: "グラフの形", lead: "無向グラフの形の入れ子です。内側ほど形がかんたんで、使える性質が増えます。",
+    levels: [
+      { name: "無向グラフ", def: "頂点と、向きのない辺の集まり。", ex: "三角形", why: "長さが奇数の閉路があると、2色に塗り分けられない。二部グラフでない。" },
+      { name: "二部グラフ", def: "頂点を2色に塗り分けて、どの辺も色のちがう頂点を結ぶようにできる。奇数の長さの閉路がないことと同じ。", ex: "四角形", why: "2色に塗れるが、閉路がある。森でない。" },
+      { name: "森", def: "閉路のないグラフ。木がいくつか集まったもの。", ex: "辺のない2頂点", why: "閉路はないが、つながっていない。木でない。" },
+      { name: "木", def: "連結で、閉路のないグラフ。N 頂点なら辺は N − 1 本。", ex: "1点から3本の辺が出る星形", why: "枝分かれがあるので、一直線ではない。" },
+      { name: "パスグラフ", def: "頂点が一直線に並んだ木。", ex: "1 − 2 − 3 − 4", why: "" }
+    ],
+    facts: [
+      "木では、2頂点を結ぶ（同じ頂点を通らない）道がただ1つ。だから DFS／BFS のどちらでも距離が求まる。",
+      "二部グラフかどうかは、BFS／DFS で2色に塗ってみて、矛盾が出ないかで判定する。",
+      "マス目（グリッド）は二部グラフ。市松模様に塗れる。",
+      "「N 頂点 N − 1 辺」だけでは木とは限らない。連結であることも必要。"
+    ]
+  },
+  {
+    id: "range", cat: "ds", title: "区間クエリのデータ構造", defLabel: "できること", lead: "「これで解ける問題」の入れ子です。外側ほど何でもできるが、書くのが大変。",
+    levels: [
+      { name: "遅延セグ木で解ける", def: "区間の更新と、区間の集計。どちらも O(log N)。", ex: "区間に加算 ＋ 区間の最小値", why: "ふつうのセグメント木は1点の更新だけ。区間をまとめて更新すると、1回が O(N log N) になってしまう。" },
+      { name: "セグ木で解ける", def: "1点の更新と、区間の集計（和、最小、最大、gcd など）。どちらも O(log N)。", ex: "1点の書きかえ ＋ 区間の最小値", why: "BIT は「引き算」で区間を出すので、ふつうの使い方では最小値は扱えない。" },
+      { name: "BIT で解ける", def: "1点への加算と、区間の和。どちらも O(log N)。セグメント木より短く書けて速い。", ex: "1点への加算 ＋ 区間の和", why: "累積和は、値が1つ変わると作り直しに O(N) かかる。" },
+      { name: "累積和で解ける", def: "前計算 O(N)、そのあと区間の和を1回 O(1)。更新はできない。", ex: "更新なしの区間の和", why: "" }
+    ],
+    facts: [
+      "まず「更新があるか」「集計は和か、最小・最大か」を見る。",
+      "更新がなく、区間の最小・最大だけなら、スパーステーブル（前計算 O(N log N)、1回 O(1)）も使える。",
+      "「区間に加算をたくさん → 最後に1回だけ全体を見る」なら、いもす法で十分。",
+      "かんたんな道具で解けるなら、それを使う。バグが減る。"
+    ]
+  }
+];
+const NORMAL_SEP = [];
+
+// ==================== 関係図 ====================
+// edges は [a, b] で「a ならば b」。rel があれば「a + rel[0] + b + rel[1]」と読む。
+const DIAGRAMS = [
+  {
+    id: "graph", title: "グラフの性質", lead: "無向グラフの性質どうしの関係です。矢印は「ならば」。",
+    nodes: [
+      { id: "path", row: 0, x: 0.5, label: "パスグラフ", def: "頂点が一直線に並んだグラフ。" },
+      { id: "tree", row: 1, x: 0.5, label: "木", def: "連結で、閉路のないグラフ。" },
+      { id: "forest", row: 2, x: 0.27, label: "森（閉路なし）", def: "閉路のないグラフ。" },
+      { id: "conn", row: 2, x: 0.76, label: "連結", def: "どの2頂点も、辺をたどって行き来できる。" },
+      { id: "bip", row: 3, x: 0.27, label: "二部グラフ", def: "頂点を2色に塗り分けて、どの辺も色のちがう頂点を結ぶようにできる。" }
+    ],
+    edges: [["path", "tree"], ["tree", "forest"], ["tree", "conn"], ["forest", "bip"]],
+    non: [
+      { a: "forest", b: "tree", ex: "辺のない2頂点", why: "閉路はないが、つながっていない。" },
+      { a: "conn", b: "tree", ex: "三角形", why: "つながっているが、閉路がある。" },
+      { a: "bip", b: "forest", ex: "四角形", why: "2色に塗れるが、閉路がある。" },
+      { a: "conn", b: "bip", ex: "三角形", why: "長さ3の閉路は2色に塗れない。" },
+      { a: "bip", b: "conn", ex: "辺のない2頂点", why: "2色に塗れるが、つながっていない。" },
+      { a: "tree", b: "path", ex: "1点から3本の辺が出る星形", why: "枝分かれがある。" }
+    ],
+    facts: [
+      "木 ⇔ 連結かつ閉路なし ⇔ 連結かつ辺が N − 1 本 ⇔ 閉路なしかつ辺が N − 1 本。",
+      "森の連結成分の数は、頂点数 − 辺数。",
+      "閉路があるかどうかは、Union-Find で「すでに同じグループの2点を結ぶ辺」が出るかで分かる。"
+    ]
+  },
+  {
+    id: "range", title: "区間クエリ：どれで解けるか", rel: ["で解けるなら、", "でも解ける"], lead: "矢印 A → B は「A で解ける問題は、B でも解ける」。",
+    nodes: [
+      { id: "cum", row: 0, x: 0.25, label: "累積和", def: "更新なし。区間の和を O(1)。" },
+      { id: "sp", row: 0, x: 0.74, label: "スパーステーブル", def: "更新なし。区間の最小・最大・gcd を O(1)。前計算 O(N log N)。" },
+      { id: "bit", row: 1, x: 0.25, label: "BIT", def: "1点への加算と、区間の和を O(log N)。" },
+      { id: "seg", row: 2, x: 0.5, label: "セグメント木", def: "1点の更新と、区間の集計（和・最小・最大・gcd など）を O(log N)。" },
+      { id: "lazy", row: 3, x: 0.5, label: "遅延セグ木", def: "区間の更新と、区間の集計を O(log N)。" }
+    ],
+    edges: [["cum", "bit"], ["bit", "seg"], ["sp", "seg"], ["seg", "lazy"]],
+    non: [
+      { a: "bit", b: "cum", ex: "値が途中で変わる区間和", why: "累積和は、更新のたびに O(N) で作り直しになる。" },
+      { a: "sp", b: "cum", ex: "区間の最小値", why: "最小値には「引き算」にあたるものがないので、累積和の方法が使えない。" },
+      { a: "cum", b: "sp", ex: "区間の和", why: "スパーステーブルは区間を重ねて覆う。和は重なった所を2回数えてしまう。" },
+      { a: "seg", b: "bit", ex: "1点の書きかえ ＋ 区間の最小値", why: "BIT は「引き算」で区間を出すので、ふつうの使い方では最小値を扱えない。" },
+      { a: "seg", b: "sp", ex: "値が途中で変わる区間の最小値", why: "スパーステーブルは更新ができない。" },
+      { a: "lazy", b: "seg", ex: "区間に加算 ＋ 区間の最小値", why: "ふつうのセグメント木は、区間をまとめて更新できない。" }
+    ],
+    facts: [
+      "下にあるものほど何でもできるが、書く量が多く、定数倍も重い。",
+      "解ける中で、いちばん上（かんたん）のものを選ぶ。"
+    ]
+  },
+  {
+    id: "op", title: "演算の性質とデータ構造", lead: "区間の集計に使う演算（＋、min など）の性質です。性質によって、使えるデータ構造が変わります。",
+    nodes: [
+      { id: "cg", row: 0, x: 0.28, label: "可換群", def: "群で、順番を入れかえてもよい。例：足し算、XOR。BIT やいもす法がそのまま使える。" },
+      { id: "idem", row: 0, x: 0.76, label: "冪等で可換", def: "同じものを2回まとめても変わらない（x ∘ x = x）可換モノイド。例：min、max、gcd、OR、AND。スパーステーブルが使える。" },
+      { id: "g", row: 1, x: 0.2, label: "群", def: "モノイドで、逆元（打ち消すもの）がある。累積和の「引き算」で区間が出せる。" },
+      { id: "cm", row: 1, x: 0.62, label: "可換モノイド", def: "モノイドで、順番を入れかえてもよい。" },
+      { id: "m", row: 2, x: 0.42, label: "モノイド", def: "結合法則 (a ∘ b) ∘ c = a ∘ (b ∘ c) と、単位元がある。セグメント木に載せられる条件。" }
+    ],
+    edges: [["cg", "g"], ["cg", "cm"], ["idem", "cm"], ["g", "m"], ["cm", "m"]],
+    non: [
+      { a: "m", b: "g", ex: "min", why: "min をとったあと、元に戻す操作（逆元）がない。だから累積和の引き算ができない。" },
+      { a: "m", b: "cm", ex: "文字列の連結", why: "\"ab\" + \"c\" と \"c\" + \"ab\" はちがう。それでも結合法則は成り立つので、セグメント木には載る。" },
+      { a: "g", b: "cg", ex: "並べかえ（置換）の合成、行列の積", why: "逆元はあるが、順番を入れかえると結果が変わる。" },
+      { a: "cm", b: "cg", ex: "min、gcd", why: "順番は自由だが、逆元がない。" },
+      { a: "cm", b: "idem", ex: "足し算", why: "x + x は x にならない。重ねて数えると答えが変わる。" },
+      { a: "cg", b: "idem", ex: "足し算、XOR", why: "x + x ≠ x。XOR は x XOR x = 0 で、x に戻らない。" }
+    ],
+    facts: [
+      "区間の和が累積和で出せるのは、足し算に引き算（逆元）があるから。",
+      "min、max、gcd は逆元がないので、セグメント木かスパーステーブルを使う。",
+      "セグメント木に必要なのは結合法則と単位元だけ。順番を入れかえられなくてもよい。"
+    ]
+  }
+];
+
+// ==================== クイズ ====================
+// s があれば ○×（a が正誤、ex が具体例）。q と choices があれば4択（choices の先頭が正解）。
+const QUIZ = [
+  // ---- 計算量 ----
+  { id: "x01", cat: "cx", s: "N = 2×10^{5} のとき、O(N^{2}) の解法は2秒に間に合う。", a: false, ex: "N^{2} = 4×10^{10} 回", why: "間に合う目安は 10^{8} 回くらい。O(N log N) 以下を考える。" },
+  { id: "x02", cat: "cx", s: "N ≤ 20 なら、部分集合をすべて試す O(2^{N}) は間に合う。", a: true, why: "2^{20} は約 100万。各パターンで N 回の処理をしても 2000万回。" },
+  { id: "x03", cat: "cx", s: "N ≤ 10 なら、並べ方をすべて試す O(N!) は間に合う。", a: true, why: "10! は約 360万。" },
+  { id: "x04", cat: "cx", s: "二分探索は、1回の判定に O(N) かかっても、全体は O(log N) である。", a: false, ex: "判定 O(N) を log 回 → O(N log N)", why: "二分探索が減らすのは「判定の回数」。1回の判定の重さは別に掛かる。" },
+  { id: "x05", cat: "cx", s: "N = 2×10^{5} 個の数のソートは、間に合う。", a: true, why: "ソートは O(N log N)。約 360万回の比較ですむ。" },
+  { id: "x06", cat: "cx", s: "N = 10^{5} のとき、O(N log N) は O(N) の100倍以上かかる。", a: false, ex: "log_{2} 10^{5} は約 17", why: "log はとても小さい。O(N log N) は O(N) とほぼ同じ感覚で使える。" },
+  { id: "x07", cat: "cx", s: "ループが2重になっていれば、計算量はいつも O(N^{2}) である。", a: false, ex: "しゃくとり法", why: "内側のループが「全部あわせて N 回」しか回らないなら O(N)。合計で何回回るかを数える。" },
+  { id: "x08", cat: "cx", s: "N ≤ 10^{18} のとき、1 から N まで順に試す解法は間に合わない。", a: true, why: "数式で求めるか、二分探索のような O(log N) の方法を考える。" },
+  { id: "x09", cat: "cx", s: "N の約数をすべて求めるには、1 から √N まで試せば十分である。", a: true, why: "d が約数なら N/d も約数。小さいほうは必ず √N 以下。O(√N)。" },
+  { id: "x10", cat: "cx", s: "1 から N までの各数について、その倍数をすべて見るループは、全体で O(N log N) である。", a: true, why: "回数は N/1 + N/2 + … + N/N。これは約 N log N（調和級数）。" },
+  { id: "x11", cat: "cx", s: "N ≤ 40 個から選ぶ問題は、2^{40} 通りあるので、全探索の考え方ではどうやっても解けない。", a: false, ex: "半分全列挙", why: "20個ずつに分けて 2^{20} 通りを2回列挙し、ソートと二分探索で組み合わせる。" },
+
+  // ---- 探索・貪欲・DP ----
+  { id: "p01", cat: "srch", s: "貪欲法（その場でいちばんよいものを選ぶ）は、いつも最適な答えを出す。", a: false, ex: "1円・3円・4円玉で 6円を払う", why: "大きい順だと 4+1+1 の3枚。最適は 3+3 の2枚。貪欲は「正しい理由」が言えるときだけ使う。" },
+  { id: "p02", cat: "srch", s: "二分探索を使うには、判定の結果が途中で1回だけ切りかわる（単調である）必要がある。", a: true, why: "「ここまでは○、ここからは×」の境目を探す方法だから。" },
+  { id: "p03", cat: "srch", s: "ソートされていないリストでも、値を二分探索で探せる。", a: false, ex: "[3, 1, 2] から 1 を探す", why: "まんなかと比べて「左にある／右にある」が言えない。先にソートする。" },
+  { id: "p04", cat: "srch", s: "「条件を満たす最大の値」は、値を決めて「できるか」を判定する二分探索で求められることが多い。", a: true, why: "値が大きいほど難しくなる（単調）なら、境目を二分探索できる。「答えで二分探索」。" },
+  { id: "p05", cat: "srch", s: "ナップサック問題は、「価値 ÷ 重さ」が大きい順に入れる貪欲法で解ける。", a: false, ex: "容量 10。(重さ6, 価値7) が1個、(重さ5, 価値5) が2個", why: "貪欲だと重さ6を入れて価値7。最適は重さ5を2個で価値10。DP を使う。" },
+  { id: "p06", cat: "srch", s: "DP（動的計画法）は、小さい問題の答えを表に残して、同じ計算をくり返さない方法である。", a: true, why: "「何を状態にするか」と「どう移るか」を決めるのがポイント。" },
+  { id: "p07", cat: "srch", s: "bit全探索は、N 個のものの「選ぶ／選ばない」の 2^{N} 通りをすべて試す。", a: true, why: "0 から 2^{N} − 1 までの整数の各ビットを「選ぶか」に対応させる。" },
+  { id: "p08", cat: "srch", s: "重ならない区間をできるだけ多く選ぶ問題は、終わりが早い順にとる貪欲法で最適になる。", a: true, why: "早く終わるものを選ぶほど、残りの時間が広く使える。区間スケジューリング。" },
+  { id: "p09", cat: "srch", s: "重ならない区間をできるだけ多く選ぶ問題は、始まりが早い順にとっても最適になる。", a: false, ex: "[1, 10]、[2, 3]、[4, 5]", why: "始まりが早い [1, 10] をとると1個。[2, 3] と [4, 5] なら2個とれる。" },
+  { id: "p10", cat: "srch", s: "しゃくとり法は、「右はしをのばすと条件が悪くなる一方」のような単調さがあるときに使える。", a: true, why: "左はしと右はしが、どちらも前にしか進まない。だから全体で O(N)。" },
+  { id: "p11", cat: "srch", s: "最長増加部分列（LIS）の長さは、O(N^{2}) より速くは求められない。", a: false, ex: "二分探索を使う O(N log N) の方法", why: "「長さ k の増加列の、最後の値の最小」を配列でもち、二分探索で更新する。" },
+  { id: "p12", cat: "srch", s: "座標圧縮をすると、値の大小関係が変わってしまう。", a: false, ex: "[100, 5, 10^{9}] → [1, 0, 2]", why: "大小関係はそのままで、小さい番号につけかえる方法。値が大きすぎて配列の添字にできないときに使う。" },
+
+  // ---- グラフ ----
+  { id: "g01", cat: "graph", s: "BFS（幅優先探索）は、辺の重みがすべて同じグラフで、最短距離を求められる。", a: true, why: "近い頂点から順に訪れるので、最初に着いたときの距離が最短。" },
+  { id: "g02", cat: "graph", s: "DFS（深さ優先探索）で最初に見つけた道は、最短経路である。", a: false, ex: "三角形 A, B, C で、A → B → C と進んで C に着く", why: "A から C へは1歩で行けるのに、2歩の道を先に見つける。最短は BFS で。" },
+  { id: "g03", cat: "graph", s: "ダイクストラ法は、負の重みの辺があっても正しく動く。", a: false, ex: "A→B が 2、A→C が 3、C→B が −2", why: "B の距離を 2 で確定してしまうが、本当は C を通る 1。負の辺があるならベルマン・フォード法。" },
+  { id: "g04", cat: "graph", s: "N 頂点の木の辺は、N − 1 本である。", a: true, why: "根以外の頂点が、親への辺をちょうど1本ずつもつ。" },
+  { id: "g05", cat: "graph", s: "N 頂点で辺が N − 1 本のグラフは、木である。", a: false, ex: "三角形と、はなれた1点（4頂点3辺）", why: "連結であることも必要。" },
+  { id: "g06", cat: "graph", s: "木では、2頂点を結ぶ（同じ頂点を2回通らない）道は、ただ1つである。", a: true, why: "2つあると閉路ができてしまう。" },
+  { id: "g07", cat: "graph", s: "Union-Find は、辺を追加しながら「2点が同じグループか」を、ほぼ O(1) で答えられる。", a: true, why: "グループの併合と、同じグループかの判定ができるデータ構造。" },
+  { id: "g08", cat: "graph", s: "Union-Find は、辺の削除も同じように速くできる。", a: false, why: "できるのは併合だけ。削除がある問題は、クエリを逆から読んで「追加」にできないかを考える。" },
+  { id: "g09", cat: "graph", s: "マス目の迷路の最短歩数は、マスを頂点、となりどうしを辺とみて、BFS で求められる。", a: true, why: "1歩の重みがすべて同じなので BFS でよい。" },
+  { id: "g10", cat: "graph", s: "無向グラフの連結成分の数は、DFS か BFS、または Union-Find で数えられる。", a: true, why: "まだ訪れていない頂点から探索を始めた回数が、連結成分の数。" },
+  { id: "g11", cat: "graph", s: "全頂点どうしの最短距離を求めるワーシャル・フロイド法は、頂点数が数百までのときに使う。", a: true, why: "O(N^{3})。N = 300 で 2700万回。" },
+  { id: "g12", cat: "graph", s: "トポロジカルソートは、閉路のある有向グラフでもできる。", a: false, ex: "A → B → A", why: "A を B より前に、B を A より前に置くことはできない。できるのは閉路のない有向グラフ（DAG）だけ。" },
+  { id: "g13", cat: "graph", s: "二部グラフかどうかは、BFS や DFS で2色に塗り分けられるかで判定できる。", a: true, why: "となりを反対の色で塗っていき、同じ色どうしの辺が出たら二部グラフでない。" },
+  { id: "g14", cat: "graph", s: "最小全域木は、辺を軽い順に見て、閉路ができないものだけ採用する方法で求まる。", a: true, why: "クラスカル法。閉路ができるかは Union-Find で判定する。" },
+  { id: "g15", cat: "graph", s: "負の辺があっても、負の閉路がなければ、ベルマン・フォード法で最短距離が求まる。", a: true, why: "全部の辺を「頂点数 − 1」回ゆるめる。O(頂点数 × 辺数)。" },
+
+  // ---- データ構造 ----
+  { id: "d01", cat: "ds", s: "累積和を使うと、更新のない配列の区間の和を、1回 O(1) で求められる。", a: true, why: "前から足した配列 S を作っておけば、l から r の和は S[r] − S[l − 1]。" },
+  { id: "d02", cat: "ds", s: "累積和は、途中で値が変わる問題でも、そのまま速く使える。", a: false, why: "値が1つ変わると、それより後ろの累積和をすべて直すので O(N)。BIT やセグメント木を使う。" },
+  { id: "d03", cat: "ds", s: "優先度つきキュー（ヒープ）は、追加と、最小値の取り出しが O(log N) でできる。", a: true, why: "「今ある中で最小」をくり返し取り出す場面で使う。" },
+  { id: "d04", cat: "ds", s: "ヒープの中身は、いつも全体がソートされた順に並んでいる。", a: false, ex: "[1, 3, 2] は正しいヒープ", why: "保証されるのは「先頭が最小」だけ。" },
+  { id: "d05", cat: "ds", s: "集合（set）や辞書（dict）は、「入っているか」の判定が平均 O(1) でできる。", a: true, why: "ハッシュを使っているため。" },
+  { id: "d06", cat: "ds", s: "スタックは「先に入れたものが先に出る」、キューは「後に入れたものが先に出る」。", a: false, why: "逆。スタックは後入れ先出し（DFS）、キューは先入れ先出し（BFS）。" },
+  { id: "d07", cat: "ds", s: "セグメント木は、1点の更新と区間の最小値を、どちらも O(log N) でできる。", a: true, why: "区間を半分ずつに分けた木で、各区間の集計を持っておく。" },
+  { id: "d08", cat: "ds", s: "BIT は、区間の最小値も、区間の和と同じ使い方で求められる。", a: false, why: "BIT は「先頭からの和」の引き算で区間を出す。最小値には引き算にあたるものがない。" },
+  { id: "d09", cat: "ds", s: "区間の最小値は、「先頭からの最小値」を2つ使って、累積和のように求められる。", a: false, ex: "[1, 5, 3] の 2〜3番目の最小値", why: "先頭からの最小値はどちらも 1。そこから 3 は出せない。" },
+  { id: "d10", cat: "ds", s: "いもす法は、区間への加算をたくさん記録しておき、最後に1回だけ累積和をとる方法である。", a: true, why: "区間の始まりに +1、終わりの次に −1 を書く。1回の加算が O(1)。" },
+  { id: "d11", cat: "ds", s: "2次元の累積和でも、長方形の中の和を O(1) で求められる。", a: true, why: "4つの角の値を足し引きする。" },
+
+  // ---- Python ----
+  { id: "y01", cat: "py", s: "Python の list で、先頭を取り出す pop(0) は O(1) である。", a: false, why: "残りを全部ずらすので O(N)。キューとして使うなら collections.deque の popleft()。" },
+  { id: "y02", cat: "py", s: "list に対する「x in リスト」は O(1) である。", a: false, why: "前から順に探すので O(N)。何度も調べるなら set か dict にする。" },
+  { id: "y03", cat: "py", s: "Python は、再帰の深さが 10^{5} になっても、何も設定しなくても動く。", a: false, why: "初期設定の上限は約 1000。sys.setrecursionlimit で上げるか、スタックを使うループに書きかえる。" },
+  { id: "y04", cat: "py", s: "Python の整数は、10^{18} を超えてもあふれない。", a: true, why: "桁数に上限がない。ただし桁が増えると計算は遅くなる。" },
+  { id: "y05", cat: "py", s: "Python は大きな整数を扱えるので、「余りを答えよ」の問題で途中の余りをとらなくても、速さは変わらない。", a: false, why: "数が巨大になると、掛け算1回がどんどん重くなる。計算のたびに余りをとる。" },
+  { id: "y06", cat: "py", s: "入力の行数が多いときは、input() より sys.stdin.readline のほうが速い。", a: true, why: "2×10^{5} 行くらい読むと差が出る。" },
+  { id: "y07", cat: "py", s: "AtCoder では、ループの多いコードは、Python（CPython）より PyPy で出したほうが速いことが多い。", a: true, why: "同じコードのまま出せる。ただし再帰は PyPy のほうが遅くなりやすい。" },
+  { id: "y08", cat: "py", s: "list の末尾への append と、末尾からの pop() は O(1) である。", a: true, why: "だから list はそのままスタックとして使える。" },
+  { id: "y09", cat: "py", s: "b = a と書いて list をコピーしたあと、b を書きかえても a は変わらない。", a: false, ex: "a = [1, 2]; b = a; b[0] = 9 → a も [9, 2]", why: "b = a は同じ list に別の名前をつけるだけ。コピーは a[:] か a.copy()。" },
+  { id: "y10", cat: "py", s: "[[0] * W] * H で作った2次元リストは、1か所を書きかえると、全部の行が変わる。", a: true, why: "同じ行を H 回参照している。[[0] * W for _ in range(H)] と書く。" },
+  { id: "y11", cat: "py", s: "pow(a, b, m) は、a^{b} を m で割った余りを、O(log b) 回の掛け算で求める。", a: true, why: "くり返し二乗法。a ** b % m と書くと、巨大な数を作ってしまう。" },
+  { id: "y12", cat: "py", s: "0.1 + 0.2 == 0.3 は True になる。", a: false, ex: "0.1 + 0.2 は 0.30000000000000004", why: "小数には誤差がある。できるだけ整数のまま計算する。" },
+  { id: "y13", cat: "py", s: "heapq は最小値を取り出す。最大値がほしいときは、値に −1 を掛けて入れればよい。", a: true, why: "取り出したあとで、もう一度 −1 を掛けて戻す。" },
+  { id: "y14", cat: "py", s: "bisect は、ソートずみの list に対して二分探索をする。", a: true, why: "bisect_left(a, x) は「x 以上が最初に出る位置」。ソートされていないと正しく動かない。" },
+
+  // ---- どれを使う？（4択。先頭が正解） ----
+  { id: "k01", cat: "srch", q: "N ≤ 20。N 個の品物の選び方を、すべて調べたい。", choices: ["bit全探索", "順列全探索", "二分探索", "ダイクストラ法"], why: "「選ぶ／選ばない」が 2^{N} 通り。2^{20} は約 100万で間に合う。" },
+  { id: "k02", cat: "srch", q: "N ≤ 8。N 個の町をまわる順番を、すべて試したい。", choices: ["順列全探索", "bit全探索", "累積和", "BFS"], why: "順番は N! 通り。8! = 40320。itertools.permutations が使える。" },
+  { id: "k03", cat: "srch", q: "ソートずみの配列から、「x 以上が最初に出る位置」を探す。N ≤ 10^{6}。", choices: ["二分探索", "bit全探索", "DP", "Union-Find"], why: "まんなかを見て半分に減らす。O(log N)。Python なら bisect_left。" },
+  { id: "k04", cat: "srch", q: "丸太を切って、長さ L の木材を K 本以上作りたい。作れる最大の L は？（L が大きいほど作りにくい）", choices: ["答えで二分探索", "貪欲法だけ", "bit全探索", "BFS"], why: "L を決めれば「K 本作れるか」はすぐ判定できる。L が大きいほど難しいので、境目を二分探索。" },
+  { id: "k05", cat: "srch", q: "1段か2段ずつのぼれる階段。N 段目までの のぼり方は何通り？ N ≤ 10^{5}。", choices: ["DP", "bit全探索", "二分探索", "Union-Find"], why: "dp[i] = dp[i − 1] + dp[i − 2]。小さい段の答えを使って順に求める。" },
+  { id: "k06", cat: "srch", q: "重さの合計が W 以下になるように品物を選び、価値の合計を最大にする。N ≤ 100、W ≤ 10^{4}。", choices: ["DP（ナップサック）", "価値が高い順の貪欲法", "bit全探索", "二分探索"], why: "dp[重さ] = 価値の最大。O(N × W) = 100万回。bit全探索は 2^{100} で無理。" },
+  { id: "k07", cat: "srch", q: "500円・100円・50円・10円玉で、できるだけ少ない枚数で支払う。", choices: ["貪欲法", "bit全探索", "BFS", "累積和"], why: "大きい硬貨が小さい硬貨の倍数になっているので、大きい順に使えば最適。" },
+  { id: "k08", cat: "graph", q: "マス目の迷路で、スタートからゴールまでの最短歩数を求める。", choices: ["BFS", "DFS", "Union-Find", "累積和"], why: "1歩の重みがすべて同じなので BFS。DFS では最短にならない。" },
+  { id: "k09", cat: "graph", q: "道路ごとに長さ（0 以上）がちがう。町1から各町への最短距離。町と道路は 2×10^{5} まで。", choices: ["ダイクストラ法", "BFS", "ワーシャル・フロイド法", "Union-Find"], why: "重みが 0 以上でバラバラならダイクストラ法。ワーシャル・フロイド法は O(N^{3}) で間に合わない。" },
+  { id: "k10", cat: "graph", q: "友達関係が1つずつ追加される。そのたびに「A と B は同じグループ？」に答える。", choices: ["Union-Find", "毎回 BFS", "二分探索", "累積和"], why: "併合と、同じグループかの判定が、ほぼ O(1)。毎回 BFS だと1回 O(N)。" },
+  { id: "k11", cat: "graph", q: "地図のマス目で、島（つながった陸のかたまり）がいくつあるか数える。", choices: ["DFS か BFS でぬりつぶす", "二分探索", "累積和", "ヒープ"], why: "まだ訪れていない陸マスから探索を始めた回数が、島の数。Union-Find でもよい。" },
+  { id: "k12", cat: "ds", q: "更新のない配列に、「l 番目から r 番目までの和は？」が Q 回。N, Q ≤ 2×10^{5}。", choices: ["累積和", "毎回ループで足す", "bit全探索", "ヒープ"], why: "前計算 O(N)、1回 O(1)。毎回足すと O(N × Q) = 4×10^{10}。" },
+  { id: "k13", cat: "ds", q: "数を追加しながら、「今ある中で最小の数を取り出す」をくり返す。", choices: ["優先度つきキュー（ヒープ）", "毎回ソート", "スタック", "累積和"], why: "追加も取り出しも O(log N)。Python なら heapq。" },
+  { id: "k14", cat: "ds", q: "「この値はもう出たか？」を、何度も速く調べたい。", choices: ["集合（set）", "list の in", "deque", "ヒープ"], why: "set は平均 O(1)。list の in は O(N)。" },
+  { id: "k15", cat: "cx", q: "制約が N ≤ 2×10^{5}。使えそうな、いちばん重い計算量は？", choices: ["O(N log N)", "O(N^{2})", "O(N^{3})", "O(2^{N})"], why: "N^{2} は 4×10^{10} で無理。ソートや二分探索、ヒープを使う解法を考える。" },
+  { id: "k16", cat: "cx", q: "制約が N ≤ 3000。使えそうな、いちばん重い計算量は？", choices: ["O(N^{2})", "O(N^{3})", "O(2^{N})", "O(N!)"], why: "N^{2} = 900万で間に合う。N^{3} は 2.7×10^{10} で無理。2次元の DP を疑う。" },
+  { id: "k17", cat: "cx", q: "制約が N ≤ 10^{18}。使えそうな計算量は？", choices: ["O(log N)", "O(N)", "O(√N)", "O(N log N)"], why: "√N でも 10^{9} で間に合わない。数式か、二分探索、くり返し二乗法。" },
+  { id: "k18", cat: "graph", q: "授業に「これを先に取る」という決まりがある。全部の授業をとれる順番を1つ求める。", choices: ["トポロジカルソート", "ダイクストラ法", "Union-Find", "二分探索"], why: "「A は B より前」という関係を守って一列に並べる。閉路があれば不可能と分かる。" },
+  { id: "k19", cat: "graph", q: "全部の町がつながるように道路を選び、工事費の合計を最小にする。", choices: ["最小全域木（クラスカル法）", "ダイクストラ法", "BFS", "トポロジカルソート"], why: "辺を安い順に見て、閉路ができなければ採用。判定に Union-Find を使う。" },
+  { id: "k20", cat: "graph", q: "辺の重みが 0 か 1 だけのグラフで、最短距離を求める。頂点と辺は 10^{6} まで。", choices: ["01-BFS", "ワーシャル・フロイド法", "Union-Find", "トポロジカルソート"], why: "両端キューで、重み 0 は前、重み 1 は後ろに入れる。ダイクストラ法でも解けるが、log がつかないぶん速い。" },
+  { id: "k21", cat: "graph", q: "N ≤ 300 の町で、すべての2つの町の間の最短距離がほしい。", choices: ["ワーシャル・フロイド法", "Union-Find", "BFS を1回", "トポロジカルソート"], why: "3重ループで O(N^{3}) = 2700万回。短く書ける。" },
+  { id: "k22", cat: "ds", q: "配列の値を1つずつ書きかえながら、「l から r までの最小値は？」に何度も答える。", choices: ["セグメント木", "累積和", "スパーステーブル", "Union-Find"], why: "更新があるのでスパーステーブルは使えない。最小値なので累積和も使えない。" },
+  { id: "k23", cat: "ds", q: "「l から r までの全部に +1」をたくさんしたあと、最後に1回だけ各マスの値を出す。", choices: ["いもす法", "毎回ループで足す", "ヒープ", "二分探索"], why: "始まりに +1、終わりの次に −1 を書いて、最後に累積和。途中で値を聞かれないなら、これで十分。" },
+  { id: "k24", cat: "srch", q: "N ≤ 40 個の数（それぞれ 10^{9} くらい）から、合計がちょうど X になる選び方があるか。", choices: ["半分全列挙", "bit全探索", "合計を添字にする DP", "BFS"], why: "2^{40} は無理。合計が大きすぎて DP の表も作れない。20個ずつに分けて 2^{20} 通りを組み合わせる。" },
+  { id: "k25", cat: "srch", q: "正の数が並んだ配列で、合計が K 以下になる連続した部分のうち、いちばん長いものの長さ。N ≤ 10^{6}。", choices: ["しゃくとり法", "bit全探索", "すべての区間を試す", "Union-Find"], why: "右はしをのばすと合計は増える一方。合計が K を超えたら左はしを進める。O(N)。" }
+];
+
+// ==================== 用語集 ====================
+const GLOSSARY = [
+  // ---- 計算量 ----
+  { id: "tx01", cat: "cx", t: "計算量（オーダー）", d: "入力の大きさ N に対して、処理の回数がどのくらい増えるかを表したもの。O(N)、O(N^{2}) のように書く。", x: "定数倍と、小さい項は無視する。3N^{2} + 5N は O(N^{2})。" },
+  { id: "tx02", cat: "cx", t: "制約", d: "問題文に書かれた、入力の大きさの上限。使える計算量を決める手がかり。", x: "N ≤ 20 なら 2^{N}、N ≤ 2×10^{5} なら N log N、が定番。" },
+  { id: "tx03", cat: "cx", t: "TLE", d: "実行時間の制限を超えること。Time Limit Exceeded。", x: "計算量を見直す。Python なら PyPy で出す。" },
+  { id: "tx04", cat: "cx", t: "O(log N)", d: "1回ごとに候補が半分になるような処理の計算量。N = 10^{18} でも約60回。", x: "二分探索、くり返し二乗法、ヒープの操作。" },
+  { id: "tx05", cat: "cx", t: "O(N log N)", d: "ソートの計算量。N 個それぞれに log N の処理をするときにも出てくる。" },
+  { id: "tx06", cat: "cx", t: "指数時間", d: "O(2^{N}) や O(N!) のように、N が1増えるだけで何倍にもなる計算量。", x: "N ≤ 20（2^{N}）、N ≤ 10（N!）くらいまで。" },
+  { id: "tx07", cat: "cx", t: "余りをとる（mod）", d: "答えが大きくなる問題で、998244353 や 10^{9} + 7 で割った余りを答えること。", x: "足し算・掛け算のたびに余りをとってよい。割り算は逆元が必要。" },
+  { id: "tx08", cat: "cx", t: "ならし計算量", d: "1回ごとでは重いこともあるが、全体を合計して平均すると軽い、という見方。", x: "しゃくとり法は、内側のループが全体で N 回しか回らない。" },
+  { id: "tx09", cat: "cx", t: "調和級数", d: "1/1 + 1/2 + … + 1/N のこと。約 log N になる。", x: "「各数の倍数を全部見る」が O(N log N) になる理由。" },
+
+  // ---- 探索・貪欲・DP ----
+  { id: "tp01", cat: "srch", t: "全探索", d: "ありうる候補を、すべて試す方法。", x: "まず全探索で間に合うかを考える。間に合うなら、それがいちばん確実。" },
+  { id: "tp02", cat: "srch", t: "bit全探索", d: "N 個のものの「選ぶ／選ばない」の 2^{N} 通りを、0 から 2^{N} − 1 の整数のビットで表して、すべて試す方法。", x: "N ≤ 20 くらい。" },
+  { id: "tp03", cat: "srch", t: "順列全探索", d: "N 個のものの並べ方 N! 通りを、すべて試す方法。", x: "N ≤ 10 くらい。itertools.permutations。" },
+  { id: "tp04", cat: "srch", t: "再帰", d: "関数の中から、自分自身を呼び出す書き方。", x: "DFS やメモ化再帰で使う。Python では深さの上限に注意。" },
+  { id: "tp05", cat: "srch", t: "二分探索", d: "「ここまでは○、ここからは×」の境目を、まんなかを調べて範囲を半分にしながら探す方法。O(log N)。", x: "単調であることが条件。" },
+  { id: "tp06", cat: "srch", t: "単調性", d: "ある値を大きくしていくと、判定の結果が1回だけ切りかわる性質。", x: "二分探索、しゃくとり法が使える合図。" },
+  { id: "tp07", cat: "srch", t: "答えで二分探索", d: "答えの値を決めて「それは可能か」を判定し、可能・不可能の境目を二分探索する方法。", x: "「最小値の最大化」「最大値の最小化」で定番。" },
+  { id: "tp08", cat: "srch", t: "貪欲法", d: "その場でいちばんよい選択を、くり返す方法。", x: "いつも正しいとは限らない。正しい理由が説明できるときに使う。" },
+  { id: "tp09", cat: "srch", t: "動的計画法（DP）", d: "小さい問題の答えを表に残し、それを使って大きい問題の答えを順に求める方法。", x: "「状態」と「遷移」を決める。" },
+  { id: "tp10", cat: "srch", t: "状態と遷移", d: "DP で、表の添字が表すもの（状態）と、ある状態から次の状態への移り方（遷移）。", x: "dp[i][w] =「i 個目まで見て、重さ w のときの価値の最大」など。" },
+  { id: "tp11", cat: "srch", t: "メモ化再帰", d: "再帰で求めた答えを記録しておき、同じ引数で呼ばれたら記録を返す方法。DP の書き方の1つ。" },
+  { id: "tp12", cat: "srch", t: "ナップサック問題", d: "重さの上限の中で、価値の合計が最大になるように品物を選ぶ問題。DP の代表例。", x: "O(品物の数 × 重さの上限)。" },
+  { id: "tp13", cat: "srch", t: "区間スケジューリング", d: "重ならない区間を、できるだけ多く選ぶ問題。終わりが早い順にとる貪欲法で解ける。" },
+  { id: "tp14", cat: "srch", t: "しゃくとり法", d: "区間の左はしと右はしを、どちらも前にだけ進めながら、条件を満たす区間を調べる方法。O(N)。", x: "「のばすと悪くなる一方」という単調さが必要。" },
+  { id: "tp15", cat: "srch", t: "半分全列挙", d: "全体を半分ずつに分けてそれぞれ全列挙し、ソートと二分探索などで組み合わせる方法。", x: "2^{40} を 2^{20} × 2 に減らせる。" },
+  { id: "tp16", cat: "srch", t: "座標圧縮", d: "値の大小関係を保ったまま、0, 1, 2, … の小さい番号につけかえること。", x: "値が 10^{9} まであっても、種類が少なければ配列の添字にできる。" },
+  { id: "tp17", cat: "srch", t: "最長増加部分列（LIS）", d: "順番を保って取り出した列のうち、増えつづけるものの最長。二分探索を使って O(N log N) で求まる。" },
+
+  // ---- グラフ ----
+  { id: "tg01", cat: "graph", t: "グラフ", d: "頂点と、それを結ぶ辺の集まり。", x: "町と道路、人と友達関係、マス目と移動、などを表せる。" },
+  { id: "tg02", cat: "graph", t: "有向グラフ・無向グラフ", d: "辺に向きがあるのが有向グラフ、ないのが無向グラフ。" },
+  { id: "tg03", cat: "graph", t: "隣接リスト", d: "各頂点について、となりの頂点のリストを持つグラフの持ち方。", x: "Python では G = [[] for _ in range(N)]。" },
+  { id: "tg04", cat: "graph", t: "連結・連結成分", d: "どの2頂点も行き来できるグラフを連結という。つながったかたまり1つ1つが連結成分。" },
+  { id: "tg05", cat: "graph", t: "閉路", d: "ある頂点から出発して、同じ辺を通らずに元の頂点に戻る道。サイクル。" },
+  { id: "tg06", cat: "graph", t: "木", d: "連結で、閉路のないグラフ。N 頂点なら辺は N − 1 本。" },
+  { id: "tg07", cat: "graph", t: "森", d: "閉路のないグラフ。木がいくつか集まったもの。" },
+  { id: "tg08", cat: "graph", t: "DFS（深さ優先探索）", d: "行けるところまで進み、行き止まりになったら戻る探索。スタックか再帰で書く。", x: "連結成分、閉路の検出、木の探索など。最短距離は求まらない。" },
+  { id: "tg09", cat: "graph", t: "BFS（幅優先探索）", d: "近い頂点から順に訪れる探索。キューで書く。", x: "辺の重みがすべて同じなら、最短距離が求まる。" },
+  { id: "tg10", cat: "graph", t: "グリッドグラフ", d: "マス目を頂点、となりのマスへの移動を辺とみたグラフ。", x: "迷路の問題は、これに BFS。" },
+  { id: "tg11", cat: "graph", t: "ダイクストラ法", d: "辺の重みが 0 以上のグラフで、1つの頂点からの最短距離を求める方法。距離が近い頂点から順に確定していく。", x: "ヒープを使う。負の辺があると使えない。" },
+  { id: "tg12", cat: "graph", t: "Union-Find", d: "グループの併合と、「2つが同じグループか」の判定が、ほぼ O(1) でできるデータ構造。", x: "素集合データ構造、DSU とも。削除はできない。" },
+  { id: "tg13", cat: "graph", t: "二部グラフ", d: "頂点を2色に塗り分けて、どの辺も色のちがう頂点を結ぶようにできるグラフ。", x: "奇数の長さの閉路がないことと同じ。" },
+  { id: "tg14", cat: "graph", t: "DAG", d: "閉路のない有向グラフ。", x: "トポロジカルソートができる。その順に DP ができる。" },
+  { id: "tg15", cat: "graph", t: "トポロジカルソート", d: "DAG の頂点を、すべての辺が「前から後ろ」に向くように一列に並べること。" },
+  { id: "tg16", cat: "graph", t: "01-BFS", d: "辺の重みが 0 か 1 のグラフで、両端キューを使って最短距離を求める方法。" },
+  { id: "tg17", cat: "graph", t: "ベルマン・フォード法", d: "負の辺があっても使える、1つの頂点からの最短距離の求め方。O(頂点数 × 辺数)。", x: "負の閉路があるかどうかも分かる。" },
+  { id: "tg18", cat: "graph", t: "ワーシャル・フロイド法", d: "すべての2頂点間の最短距離を、3重ループで求める方法。O(N^{3})。" },
+  { id: "tg19", cat: "graph", t: "最小全域木", d: "すべての頂点をつなぐ木のうち、辺の重みの合計が最小のもの。" },
+  { id: "tg20", cat: "graph", t: "クラスカル法", d: "辺を軽い順に見て、閉路ができないものを採用していく、最小全域木の求め方。", x: "閉路の判定に Union-Find を使う。" },
+
+  // ---- データ構造 ----
+  { id: "td01", cat: "ds", t: "スタック", d: "後に入れたものが先に出るデータ構造。", x: "Python では list の append と pop。DFS で使う。" },
+  { id: "td02", cat: "ds", t: "キュー", d: "先に入れたものが先に出るデータ構造。", x: "Python では deque の append と popleft。BFS で使う。" },
+  { id: "td03", cat: "ds", t: "両端キュー（deque）", d: "先頭と末尾の、どちらにも O(1) で追加・取り出しができるデータ構造。" },
+  { id: "td04", cat: "ds", t: "優先度つきキュー（ヒープ）", d: "追加と、最小値の取り出しが O(log N) でできるデータ構造。", x: "Python では heapq。" },
+  { id: "td05", cat: "ds", t: "ハッシュ（set・dict）", d: "「入っているか」の判定や、キーから値を引くことが、平均 O(1) でできるデータ構造。" },
+  { id: "td06", cat: "ds", t: "累積和", d: "配列を前から足していった配列。区間の和を、引き算1回で求められる。", x: "S[r] − S[l − 1]。更新には弱い。" },
+  { id: "td07", cat: "ds", t: "2次元累積和", d: "左上からの長方形の和を持っておく表。どの長方形の和も O(1) で求められる。" },
+  { id: "td08", cat: "ds", t: "いもす法", d: "区間への加算を「始まりに +、終わりの次に −」と記録し、最後に累積和をとって全体の値を出す方法。" },
+  { id: "td09", cat: "ds", t: "BIT（フェニック木）", d: "1点への加算と、先頭からの和が O(log N) でできるデータ構造。", x: "Binary Indexed Tree。短く書ける。" },
+  { id: "td10", cat: "ds", t: "セグメント木", d: "1点の更新と、区間の集計（和・最小・最大など）が O(log N) でできるデータ構造。", x: "載せられるのは、結合法則と単位元のある演算（モノイド）。" },
+  { id: "td11", cat: "ds", t: "遅延セグメント木", d: "区間の更新と、区間の集計が O(log N) でできるセグメント木。", x: "更新を「あとでまとめて伝える」ことで速くする。" },
+  { id: "td12", cat: "ds", t: "スパーステーブル", d: "更新のない配列で、区間の最小・最大などを O(1) で答えるための表。前計算 O(N log N)。", x: "区間を、長さが2のべき乗の区間2つで（重なりを許して）覆う。" },
+  { id: "td13", cat: "ds", t: "モノイド", d: "結合法則が成り立ち、単位元がある演算。", x: "足し算（単位元 0）、min（単位元 ∞）、gcd（単位元 0）など。" },
+  { id: "td14", cat: "ds", t: "冪等", d: "同じものどうしをまとめても変わらない性質。x ∘ x = x。", x: "min、max、gcd は冪等。足し算はちがう。" },
+
+  // ---- Python ----
+  { id: "ty01", cat: "py", t: "PyPy", d: "Python のコードを速く動かす処理系。AtCoder では提出時に言語として選べる。", x: "ループが多いコードは数倍〜数十倍速い。再帰は遅くなりやすい。" },
+  { id: "ty02", cat: "py", t: "sys.stdin.readline", d: "input() より速い入力の読み方。", x: "input = sys.stdin.readline と書く。行末の改行が残るので、文字列を読むときは rstrip()。" },
+  { id: "ty03", cat: "py", t: "再帰の上限", d: "再帰の深さの上限。初期設定は約 1000。", x: "sys.setrecursionlimit(10 ** 6) で上げる。" },
+  { id: "ty04", cat: "py", t: "collections.deque", d: "両端キュー。append、appendleft、pop、popleft が O(1)。", x: "BFS のキューに使う。list の pop(0) は O(N) なので使わない。" },
+  { id: "ty05", cat: "py", t: "heapq", d: "list をヒープとして使うためのモジュール。heappush と heappop。", x: "取り出されるのは最小値。" },
+  { id: "ty06", cat: "py", t: "bisect", d: "ソートずみの list に対する二分探索。bisect_left、bisect_right。", x: "bisect_left(a, x) は x 以上が最初に出る位置。" },
+  { id: "ty07", cat: "py", t: "defaultdict", d: "キーがないときに、決めておいた初期値を自動で入れてくれる dict。", x: "defaultdict(int) で数える、defaultdict(list) でまとめる。" },
+  { id: "ty08", cat: "py", t: "itertools.permutations", d: "並べ方を、すべて順に取り出す。順列全探索に使う。", x: "組み合わせは combinations、直積は product。" },
+  { id: "ty09", cat: "py", t: "pow(a, b, m)", d: "a の b 乗を m で割った余り。くり返し二乗法で速く求める。", x: "m が素数なら、pow(a, m − 2, m) が a の逆元。" },
+  { id: "ty10", cat: "py", t: "参照とコピー", d: "b = a は、同じ list に別の名前をつけるだけ。別の list がほしいときは a[:] や a.copy()。", x: "2次元は [[0] * W for _ in range(H)] と作る。" },
+  { id: "ty11", cat: "py", t: "sorted の key", d: "並べかえの基準を関数で指定する引数。", x: "sorted(a, key=lambda x: x[1]) で、2番目の要素の順に並べる。" }
+];
+
+// 発展あつかいの問題・用語（それ以外は基本）。基本は「茶色くらいまで」、発展は「緑〜水色」が目安
+const ADV = new Set([
+  "x07", "x10", "x11", "p10", "p11", "p12", "g11", "g12", "g13", "g14", "g15", "d07", "d08", "d09", "d10", "d11",
+  "k18", "k19", "k20", "k21", "k22", "k23", "k24", "k25",
+  "tx08", "tx09", "tp14", "tp15", "tp16", "tp17", "tg13", "tg14", "tg15", "tg16", "tg17", "tg18", "tg19", "tg20",
+  "td07", "td08", "td09", "td10", "td11", "td12", "td13", "td14"
+]);
+
+
+// ==================== 状態 ====================
+const STORAGE_KEY = "algorithm_master_v1";
+const CAT_LABELS = { cx: "計算量", srch: "探索・DP", graph: "グラフ", ds: "データ構造", py: "Python" };
+const QUIZ_CATS = ["cx", "srch", "graph", "ds", "py"];
+let state = {
+  progress: {},   // { quizId: { n: 解いた回数, ok: 正解数, streak: 連続正解 } }
+  darkMode: false,
+  activeTab: "home",
+  mapId: "sep", mapLevel: 0,
+  dgId: "cpt", dgNode: null,
+  queue: [], qIndex: 0, score: 0, answered: false, missed: [],
+  ceMasked: false,
+  known: {},        // { 用語id: true }：定義を言えた用語
+  glMask: "none",   // "none" | "def" | "term"
+  glOrder: null,    // まぜたときの並び（id の配列）
+  level: "basic"    // "basic"：基本だけ / "all"：発展もふくむ
+};
+
+// ==================== 小道具 ====================
+function $(id) { return document.getElementById(id); }
+function escapeHtml(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+// 数式まじりの文を HTML に：_{…} → 下つき、^{…} → 上つき
+function fmt(s) {
+  return escapeHtml(s).replace(/_\{([^}]*)\}/g, "<sub>$1</sub>").replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>");
+}
+// SVG の文字用：同じ記法を tspan の上下移動で表す
+function svgFmt(s) {
+  let out = "", shift = 0;
+  String(s).split(/(_\{[^}]*\}|\^\{[^}]*\})/).forEach(part => {
+    if (!part) return;
+    let target = 0, text = part, small = false;
+    if (part.startsWith("_{")) { target = 3; text = part.slice(2, -1); small = true; }
+    else if (part.startsWith("^{")) { target = -4; text = part.slice(2, -1); small = true; }
+    out += `<tspan dy="${target - shift}"${small ? ' font-size="72%"' : ""}>${escapeHtml(text)}</tspan>`;
+    shift = target;
+  });
+  return out;
+}
+function plain(s) { return String(s).replace(/[_^]\{([^}]*)\}/g, "$1"); }
+function renderIcons(root) {
+  (root || document).querySelectorAll("i[data-lucide]").forEach(el => {
+    const body = ICONS[el.dataset.lucide];
+    if (!body) return;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", el.getAttribute("class") || "");
+    svg.innerHTML = body;
+    el.replaceWith(svg);
+  });
+}
+function showToast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.remove("opacity-0"); el.classList.add("opacity-100");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.classList.remove("opacity-100"); el.classList.add("opacity-0"); }, 2200);
+}
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(() => {});
+  return Promise.resolve();
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!saved || typeof saved !== "object") return;
+    if (typeof saved.darkMode === "boolean") state.darkMode = saved.darkMode;
+    if (saved.level === "all" || saved.level === "basic") state.level = saved.level;
+    if (saved.known && typeof saved.known === "object") GLOSSARY.forEach(g => { if (saved.known[g.id] === true) state.known[g.id] = true; });
+    if (saved.progress && typeof saved.progress === "object") {
+      QUIZ.forEach(q => {
+        const p = saved.progress[q.id];
+        if (!p || typeof p !== "object") return;
+        const n = Math.max(0, Math.floor(Number(p.n)) || 0), ok = Math.max(0, Math.floor(Number(p.ok)) || 0), streak = Math.max(0, Math.floor(Number(p.streak)) || 0);
+        if (n > 0) state.progress[q.id] = { n, ok: Math.min(ok, n), streak: Math.min(streak, n) };
+      });
+    }
+  } catch (e) { /* 壊れたデータは無視 */ }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, progress: state.progress, known: state.known, darkMode: state.darkMode, level: state.level })); } catch (e) {}
+  updateHeader();
+}
+function isSolid(q) { const p = state.progress[q.id]; return !!p && p.streak >= 2; }
+function isWeak(q) { const p = state.progress[q.id]; return !!p && p.streak === 0; }
+function isSeen(q) { return !!state.progress[q.id]; }
+function isAdv(x) { return ADV.has(x.id); }
+function inLevel(x) { return state.level === "all" || !isAdv(x); }
+function activeQuiz() { return QUIZ.filter(inLevel); }
+function activeGlossary() { return GLOSSARY.filter(inLevel); }
+const ADV_BADGE = '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">発展</span>';
+function renderLevelUI() {
+  document.querySelectorAll(".level-btn").forEach(b => {
+    const on = b.dataset.level === state.level;
+    b.className = "level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors " + (on ? "border-teal-600 bg-teal-600 text-white" : "chip-off border-slate-300 bg-white text-slate-600 hover:bg-slate-50");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  const advQ = QUIZ.filter(isAdv).length, advG = GLOSSARY.filter(isAdv).length;
+  document.querySelectorAll(".level-note").forEach(el => {
+    el.textContent = state.level === "basic" ? `発展（クイズ ${advQ} 問・用語 ${advG} 語）は隠しています` : "セグメント木、トポロジカルソート、半分全列挙なども出ます";
+  });
+}
+function setLevel(lv) {
+  if (state.level === lv) return;
+  state.level = lv; saveState(); renderLevelUI();
+  renderHome(); renderCounter(); renderGlossary();
+  if (!$("quiz-setup").classList.contains("hidden")) return;
+  quizBackToSetup();
+}
+function updateHeader() {
+  $("header-pct").textContent = `${Math.round((QUIZ.filter(isSolid).length / QUIZ.length) * 100)}%`;
+}
+
+// ==================== タブ ====================
+const TAB_ON = "nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-colors bg-teal-500 text-slate-950 shadow-xs";
+const TAB_OFF = "nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-300 hover:text-white hover:bg-slate-800";
+const CHIP_ON = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-teal-600 bg-teal-600 text-white shadow-xs transition-colors";
+const CHIP_OFF = "chip-off px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-colors";
+function switchTab(name) {
+  state.activeTab = name;
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+  $(`tab-${name}`).classList.remove("hidden");
+  document.querySelectorAll(".nav-tab").forEach(btn => { btn.className = btn.dataset.tab === name ? TAB_ON : TAB_OFF; });
+  const on = document.querySelector(`.nav-tab[data-tab="${name}"]`);
+  if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (name === "home") renderHome();
+  if (name === "map") renderMap();
+  if (name === "diagram") renderDiagram();
+  if (name === "counter") renderCounter();
+  if (name === "glossary") renderGlossary();
+  window.scrollTo(0, 0);
+}
+
+// ==================== ホーム ====================
+function renderHome() {
+  const AQ = activeQuiz(), AG = activeGlossary();
+  const seen = AQ.filter(isSeen).length, solid = AQ.filter(isSolid).length, weak = AQ.filter(isWeak).length;
+  $("home-kpi-seen").textContent = seen;
+  $("home-kpi-seen-sub").textContent = `全 ${AQ.length} 問`;
+  $("home-kpi-solid").textContent = `${Math.round((solid / AQ.length) * 100)}%`;
+  $("home-kpi-weak").textContent = weak;
+  $("home-gl-known").textContent = AG.filter(g => state.known[g.id]).length;
+  $("home-gl-total").textContent = AG.length;
+  const grid = $("home-cat-grid");
+  grid.innerHTML = "";
+  QUIZ_CATS.forEach(cat => {
+    const items = AQ.filter(q => q.cat === cat), done = items.filter(isSolid).length;
+    const pct = Math.round((done / items.length) * 100);
+    const btn = document.createElement("button");
+    btn.className = "text-left p-3.5 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-slate-50 transition-all space-y-2";
+    btn.innerHTML = `
+      <div class="flex items-center justify-between gap-2"><span class="text-sm font-bold text-slate-800">${CAT_LABELS[cat]}</span><span class="text-xs font-extrabold text-teal-700">${pct}%</span></div>
+      <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-teal-500 transition-all duration-300" style="width:${pct}%"></div></div>
+      <div class="text-[11px] text-slate-500">定着 ${done} / ${items.length}</div>`;
+    btn.addEventListener("click", () => { $("quiz-cat").value = cat; switchTab("quiz"); startQuiz(); });
+    grid.appendChild(btn);
+  });
+}
+
+// ==================== 包含マップ ====================
+function currentChain() { return CHAINS.find(c => c.id === state.mapId) || CHAINS[0]; }
+function renderMap() {
+  const chain = currentChain();
+  const chips = $("map-chips");
+  chips.innerHTML = "";
+  CHAINS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = c.id === chain.id ? CHIP_ON : CHIP_OFF;
+    b.textContent = c.title;
+    b.addEventListener("click", () => { state.mapId = c.id; state.mapLevel = 0; renderMap(); });
+    chips.appendChild(b);
+  });
+  $("map-title").textContent = chain.title;
+  $("map-lead").innerHTML = fmt(chain.lead);
+
+  // 入れ子の箱を外側から作る
+  const root = $("map-nest");
+  root.innerHTML = "";
+  let parent = root;
+  chain.levels.forEach((lv, i) => {
+    const box = document.createElement("div");
+    box.className = "nest" + (i === state.mapLevel ? " nest-on" : "");
+    box.style.backgroundColor = `rgba(20, 184, 166, ${0.04 + 0.035 * i})`;
+    const head = document.createElement("button");
+    head.className = "nest-head";
+    head.setAttribute("aria-pressed", i === state.mapLevel ? "true" : "false");
+    head.innerHTML = `<span class="text-sm font-bold">${fmt(lv.name)}</span>` + (lv.ex ? `<span class="nest-ex m">${fmt(lv.ex)}</span>` : "");
+    head.addEventListener("click", () => { state.mapLevel = i; renderMap(); });
+    box.appendChild(head);
+    parent.appendChild(box);
+    parent = box;
+  });
+
+  const lv = chain.levels[state.mapLevel], inner = chain.levels[state.mapLevel + 1], outer = chain.levels[state.mapLevel - 1];
+  $("map-detail").innerHTML = `
+    <div>
+      <div class="text-xs font-bold text-teal-700">${escapeHtml(chain.title)}　${state.mapLevel + 1} / ${chain.levels.length} 段目</div>
+      <h3 class="text-xl font-bold text-slate-900 mt-0.5">${fmt(lv.name)}</h3>
+    </div>
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+      <div class="text-xs font-bold text-slate-500 mb-1">${escapeHtml(chain.defLabel || "定義")}</div>
+      <div class="text-sm text-slate-800 leading-relaxed">${fmt(lv.def)}</div>
+    </div>
+    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+      <div class="text-xs font-bold text-rose-700 mb-1">${inner ? `ここには入るが「${fmt(inner.name)}」には入らない例` : "例"}</div>
+      <div class="text-base font-bold text-slate-900 m">${fmt(lv.ex)}</div>
+      ${lv.why ? `<div class="text-sm text-slate-800 leading-relaxed mt-1">${fmt(lv.why)}</div>` : ""}
+    </div>
+    <div class="text-xs text-slate-500 leading-relaxed">
+      ${outer ? `1つ外側：<span class="font-semibold text-slate-700">${fmt(outer.name)}</span>（${fmt(lv.name)}は、すべて${fmt(outer.name)}）` : "いちばん外側のクラスです。"}
+      ${inner ? `<br>1つ内側：<span class="font-semibold text-slate-700">${fmt(inner.name)}</span>（逆は成り立たない）` : "<br>いちばん内側のクラスです。"}
+    </div>`;
+  $("map-facts").innerHTML = chain.facts.map(f => `<li class="flex gap-2"><span class="text-teal-600 font-bold">・</span><span>${fmt(f)}</span></li>`).join("");
+
+}
+
+// ==================== 関係図 ====================
+function currentDiagram() { return DIAGRAMS.find(d => d.id === state.dgId) || DIAGRAMS[0]; }
+function renderDiagram() {
+  const g = currentDiagram();
+  if (!g.nodes.some(n => n.id === state.dgNode)) state.dgNode = g.nodes[0].id;
+  const chips = $("dg-chips");
+  chips.innerHTML = "";
+  DIAGRAMS.forEach(x => {
+    const b = document.createElement("button");
+    b.className = x.id === g.id ? CHIP_ON : CHIP_OFF;
+    b.textContent = x.title;
+    b.addEventListener("click", () => { state.dgId = x.id; state.dgNode = null; renderDiagram(); });
+    chips.appendChild(b);
+  });
+  $("dg-title").textContent = g.title;
+  $("dg-lead").textContent = g.lead;
+
+  const W = 360, rowH = 78, nodeH = 32, padTop = 8;
+  const rows = Math.max(...g.nodes.map(n => n.row)) + 1;
+  const perRow = {}; g.nodes.forEach(n => { perRow[n.row] = (perRow[n.row] || 0) + 1; });
+  const rowW = {};
+  Object.keys(perRow).forEach(r => {
+    const xs = g.nodes.filter(n => String(n.row) === String(r)).map(n => n.x * W).sort((a, b) => a - b);
+    let gap = Infinity;
+    for (let i = 1; i < xs.length; i++) gap = Math.min(gap, xs[i] - xs[i - 1]);
+    rowW[r] = Math.max(60, Math.min(124, Math.floor(gap) - 8));
+  });
+  const H = padTop * 2 + (rows - 1) * rowH + nodeH;
+  const pos = {};
+  g.nodes.forEach(n => {
+    const w = rowW[n.row];
+    pos[n.id] = { cx: Math.min(W - w / 2 - 2, Math.max(w / 2 + 2, n.x * W)), top: padTop + n.row * rowH, w };
+  });
+  const sel = state.dgNode;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none" role="img" aria-label="${escapeHtml(g.title)} の関係図">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8" /></marker>
+      <marker id="arr-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0d9488" /></marker>
+    </defs>`;
+  g.edges.forEach(([a, b]) => {
+    const p = pos[a], q = pos[b], on = a === sel || b === sel;
+    svg += `<line class="lat-edge${on ? " on" : ""}" x1="${p.cx}" y1="${p.top + nodeH}" x2="${q.cx}" y2="${q.top - 2}" marker-end="url(#${on ? "arr-on" : "arr"})" />`;
+  });
+  g.nodes.forEach(n => {
+    const p = pos[n.id];
+    svg += `<g class="lat-node${n.id === sel ? " on" : ""}" data-nid="${n.id}" tabindex="0" role="button" aria-label="${escapeHtml(plain(n.label))}">
+      <rect x="${p.cx - p.w / 2}" y="${p.top}" width="${p.w}" height="${nodeH}" rx="8" />
+      <text x="${p.cx}" y="${p.top + nodeH / 2 + 4}" text-anchor="middle" font-size="${p.w < 90 ? 10.5 : 12}">${svgFmt(n.label)}</text></g>`;
+  });
+  svg += "</svg>";
+  $("dg-svg-wrap").innerHTML = svg;
+  $("dg-svg-wrap").querySelectorAll(".lat-node").forEach(el => {
+    const pick = () => { state.dgNode = el.dataset.nid; renderDiagram(); };
+    el.addEventListener("click", pick);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+
+  const n = g.nodes.find(x => x.id === sel), name = id => g.nodes.find(x => x.id === id).label;
+  const out = g.edges.filter(e => e[0] === n.id).map(e => name(e[1])), inn = g.edges.filter(e => e[1] === n.id).map(e => name(e[0]));
+  const non = g.non.filter(x => x.a === n.id || x.b === n.id);
+  const R = g.rel || [" ならば ", ""];
+  $("dg-detail").innerHTML = `
+    <h3 class="text-xl font-bold text-slate-900">${fmt(n.label)}</h3>
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+      <div class="text-xs font-bold text-slate-500 mb-1">説明</div>
+      <div class="text-sm text-slate-800 leading-relaxed">${fmt(n.def)}</div>
+    </div>
+    <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 text-sm text-slate-800 leading-relaxed space-y-1">
+      <div class="text-xs font-bold text-teal-800">言えること</div>
+      ${out.length ? `<div>${fmt(n.label)}${R[0]}<span class="font-bold">${out.map(fmt).join("、")}</span>${R[1]}</div>` : ""}
+      ${inn.length ? `<div><span class="font-bold">${inn.map(fmt).join("、")}</span>${R[0]}${fmt(n.label)}${R[1]}</div>` : ""}
+      ${!out.length && !inn.length ? "<div>この図の中では、他との間に矢印がありません。</div>" : ""}
+    </div>
+    ${non.length ? `<div class="space-y-2">
+      <div class="text-xs font-bold text-rose-700">言えない向きと例</div>
+      ${non.map(x => `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-sm leading-relaxed">
+        <div class="font-bold text-slate-900"><span class="text-rose-600 mr-1">×</span>${fmt(name(x.a))}${R[0]}${fmt(name(x.b))}${R[1]}</div>
+        <div class="font-semibold text-slate-900 mt-1">たとえば：${fmt(x.ex)}</div>
+        <div class="text-slate-700">${fmt(x.why)}</div>
+      </div>`).join("")}
+    </div>` : ""}`;
+  $("dg-facts").innerHTML = g.facts.map(f => `<li class="flex gap-2"><span class="text-teal-600 font-bold">・</span><span>${fmt(f)}</span></li>`).join("");
+}
+
+// ==================== ○×クイズ ====================
+function startQuiz() {
+  const cat = $("quiz-cat").value, source = $("quiz-source").value, count = parseInt($("quiz-count").value, 10);
+  const kind = $("quiz-kind").value;
+  let pool = activeQuiz().filter(q => (cat === "all" || q.cat === cat) && (kind === "all" || (kind === "pick") === !!q.choices));
+  if (source === "weak") pool = pool.filter(isWeak);
+  if (!pool.length) { showToast(source === "weak" ? "苦手の問題はありません" : "問題がありません"); return; }
+  shuffle(pool);
+  if (source === "smart") {
+    // 苦手 → まだ解いていない → 定着していない → 定着ずみ の順
+    const rank = q => isWeak(q) ? 0 : !isSeen(q) ? 1 : !isSolid(q) ? 2 : 3;
+    pool.sort((a, b) => rank(a) - rank(b));
+  }
+  state.queue = pool.slice(0, Math.min(count, pool.length));
+  if (source === "smart") shuffle(state.queue);
+  state.qIndex = 0; state.score = 0; state.missed = [];
+  $("quiz-setup").classList.add("hidden"); $("quiz-summary").classList.add("hidden"); $("quiz-active").classList.remove("hidden");
+  renderQuestion();
+}
+function qText(q) { return q.s || q.q; }
+const CHOICE_BASE = "quiz-choice w-full text-left px-4 py-3 rounded-xl border-2 font-bold text-sm leading-relaxed transition-colors ";
+function renderQuestion() {
+  const q = state.queue[state.qIndex];
+  state.answered = false;
+  $("quiz-progress").textContent = `Q${state.qIndex + 1} / ${state.queue.length}`;
+  $("quiz-tag").textContent = CAT_LABELS[q.cat] + (isAdv(q) ? "・発展" : "");
+  $("quiz-score").textContent = state.score;
+  $("quiz-statement").innerHTML = fmt(qText(q));
+  const ox = $("quiz-ox"), ch = $("quiz-choices");
+  ox.classList.toggle("hidden", !!q.choices);
+  ch.classList.toggle("hidden", !q.choices);
+  if (q.choices) {
+    // 並び順は毎回まぜる。data-choice は choices の番号（0 が正解）
+    state.choiceOrder = shuffle(q.choices.map((_, i) => i));
+    ch.innerHTML = state.choiceOrder.map((ci, k) => `<button data-choice="${ci}" class="${CHOICE_BASE}border-slate-200 bg-white text-slate-800 hover:border-teal-400"><span class="text-slate-400 mr-1.5">${k + 1}</span>${fmt(q.choices[ci])}</button>`).join("");
+    ch.querySelectorAll(".quiz-choice").forEach(b => b.addEventListener("click", () => answerQuestion(parseInt(b.dataset.choice, 10))));
+  } else {
+    state.choiceOrder = null;
+    document.querySelectorAll(".quiz-ans").forEach(b => {
+      b.disabled = false;
+      b.className = "quiz-ans py-4 rounded-xl border-2 border-slate-200 bg-white text-slate-800 font-extrabold text-base transition-colors hover:border-teal-400";
+    });
+  }
+  $("quiz-key-hint").textContent = q.choices ? "キー：1〜4 = 選ぶ、Enter = 次へ" : "キー：1 = ○、2 = ×、Enter = 次へ";
+  $("quiz-exp").classList.add("hidden");
+}
+// ans：○×は true / false、4択は選んだ choices の番号（0 が正解）
+function answerQuestion(ans) {
+  if (state.answered) return;
+  state.answered = true;
+  const q = state.queue[state.qIndex], correct = q.choices ? ans === 0 : ans === q.a;
+  const p = state.progress[q.id] || { n: 0, ok: 0, streak: 0 };
+  p.n += 1;
+  if (correct) { p.ok += 1; p.streak += 1; state.score += 1; } else { p.streak = 0; state.missed.push(q); }
+  state.progress[q.id] = p;
+  saveState();
+  $("quiz-score").textContent = state.score;
+  if (q.choices) {
+    document.querySelectorAll(".quiz-choice").forEach(b => {
+      const ci = parseInt(b.dataset.choice, 10);
+      b.disabled = true;
+      b.className = CHOICE_BASE + (ci === 0 ? "border-teal-500 bg-teal-50 text-teal-800" : ci === ans ? "border-rose-400 bg-rose-50 text-rose-800" : "border-slate-200 bg-white text-slate-500 opacity-60");
+    });
+  } else {
+    document.querySelectorAll(".quiz-ans").forEach(b => {
+      const val = b.dataset.ans === "true";
+      b.disabled = true;
+      b.classList.remove("hover:border-teal-400", "border-slate-200", "bg-white", "text-slate-800");
+      if (val === q.a) b.classList.add("border-teal-500", "bg-teal-50", "text-teal-800");
+      else if (val === ans) b.classList.add("border-rose-400", "bg-rose-50", "text-rose-800");
+      else b.classList.add("border-slate-200", "bg-white", "text-slate-500", "opacity-60");
+    });
+  }
+  const exp = $("quiz-exp");
+  exp.className = "rounded-xl p-4 border text-sm leading-relaxed space-y-2 " + (correct ? "bg-teal-50 border-teal-200" : "bg-rose-50 border-rose-200");
+  $("quiz-verdict").className = "font-bold " + (correct ? "text-teal-800" : "text-rose-800");
+  $("quiz-verdict").innerHTML = q.choices
+    ? (correct ? "正解。" : `ちがいます。正解は「${fmt(q.choices[0])}」。`)
+    : (correct ? "正解。" : "ちがいます。") + (q.a ? "この主張は正しい。" : "この主張は正しくない。");
+  $("quiz-ex").classList.toggle("hidden", !q.ex);
+  $("quiz-ex-text").innerHTML = `<span class="m">${fmt(q.ex || "")}</span>`;
+  $("quiz-why").innerHTML = fmt(q.why);
+  $("quiz-next-label").textContent = state.qIndex === state.queue.length - 1 ? "結果を見る" : "次へ";
+}
+function nextQuestion() {
+  if (state.qIndex < state.queue.length - 1) { state.qIndex += 1; renderQuestion(); return; }
+  $("quiz-active").classList.add("hidden"); $("quiz-summary").classList.remove("hidden");
+  const total = state.queue.length;
+  $("quiz-summary-score").textContent = `${state.score} / ${total} 問正解`;
+  $("quiz-missed").innerHTML = state.missed.length
+    ? `<div class="text-xs font-bold text-rose-700 mb-1">まちがえた問題（${state.missed.length}問）</div>` + state.missed.map(q => `
+      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-sm space-y-1">
+        <div class="font-bold text-slate-900">${fmt(qText(q))}</div>
+        <div class="font-semibold ${q.choices || q.a ? "text-teal-700" : "text-rose-700"}">${q.choices ? `正解：${fmt(q.choices[0])}` : (q.a ? "○ 正しい" : "× 正しくない") + (q.ex ? `　たとえば：<span class="m">${fmt(q.ex)}</span>` : "")}</div>
+        <div class="text-slate-700">${fmt(q.why)}</div>
+      </div>`).join("")
+    : `<p class="text-sm text-slate-600 text-center">全問正解です。</p>`;
+}
+function quizBackToSetup() {
+  $("quiz-active").classList.add("hidden"); $("quiz-summary").classList.add("hidden"); $("quiz-setup").classList.remove("hidden");
+}
+
+// ==================== 反例集 ====================
+function shortName(s) { return s.replace(/（.*?）/g, ""); }
+function buildCounterList() {
+  const list = [];
+  // 基本だけのときは、○×の基本問題から来たものにしぼる（関係図から来たものは発展あつかい）
+  const DG_CAT = { graph: "graph", range: "ds", op: "ds" };
+  if (state.level === "all") DIAGRAMS.forEach(d => d.non.forEach(x => {
+    const nm = id => d.nodes.find(n => n.id === id).label, R = d.rel || ["ならば、", "である"];
+    list.push({ cat: DG_CAT[d.id] || "graph", claim: `${nm(x.a)}${R[0]}${nm(x.b)}${R[1]}。`, ex: x.ex, why: x.why, from: d.title });
+  }));
+  activeQuiz().filter(q => q.s && !q.a).forEach(q => list.push({ cat: q.cat, claim: q.s, ex: q.ex || "", why: q.why, from: "○×クイズ" }));
+  return list;
+}
+function renderCounter() {
+  const q = $("ce-search").value.trim().toLowerCase(), cat = $("ce-cat").value;
+  const items = buildCounterList().filter(x => (cat === "all" || x.cat === cat) && (!q || plain(`${x.claim} ${x.ex} ${x.why}`).toLowerCase().includes(q)));
+  $("ce-count").textContent = items.length;
+  const box = $("ce-items");
+  box.innerHTML = items.length ? "" : `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">当てはまるものがありません。</div>`;
+  const mask = state.ceMasked ? " red-sheet-masked" : "";
+  items.forEach(x => {
+    const div = document.createElement("div");
+    div.className = "bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2";
+    div.innerHTML = `
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${CAT_LABELS[x.cat]}</span>
+        <span class="text-[11px] text-slate-500">${escapeHtml(x.from)}</span>
+      </div>
+      <div class="font-bold text-slate-900 leading-relaxed"><span class="text-rose-600 mr-1">×</span>${fmt(x.claim)}</div>
+      <div class="ce-cell p-2 text-sm leading-relaxed${mask}">
+        ${x.ex ? `<div class="font-bold text-slate-900 m">${fmt(x.ex)}</div>` : ""}
+        <div class="text-slate-700">${fmt(x.why)}</div>
+      </div>`;
+    box.appendChild(div);
+  });
+  box.querySelectorAll(".ce-cell").forEach(el => el.addEventListener("click", () => {
+    if (el.classList.contains("red-sheet-masked")) { el.classList.remove("red-sheet-masked"); el.classList.add("red-sheet-revealed"); }
+    else if (el.classList.contains("red-sheet-revealed")) { el.classList.remove("red-sheet-revealed"); el.classList.add("red-sheet-masked"); }
+  }));
+}
+
+// ==================== 用語集 ====================
+function renderGlossary() {
+  const q = $("gl-search").value.trim().toLowerCase(), cat = $("gl-cat").value, known = $("gl-known").value;
+  let items = activeGlossary().filter(g => (cat === "all" || g.cat === cat)
+    && (known === "all" || (known === "done") === !!state.known[g.id])
+    && (!q || plain(`${g.t} ${g.d} ${g.x || ""}`).toLowerCase().includes(q)));
+  if (state.glOrder) { const rank = {}; state.glOrder.forEach((id, i) => { rank[id] = i; }); items.sort((a, b) => rank[a.id] - rank[b.id]); }
+  $("gl-count").textContent = items.length;
+  document.querySelectorAll(".gl-mask-btn").forEach(b => {
+    const on = b.dataset.glmask === state.glMask;
+    b.className = "gl-mask-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors " + (on ? "border-rose-600 bg-rose-600 text-white" : "border-rose-300 bg-rose-50 text-rose-700");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  $("gl-shuffle").textContent = state.glOrder ? "もとの順に戻す" : "順番をまぜる";
+  const box = $("gl-items");
+  box.innerHTML = items.length ? "" : `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">当てはまる用語がありません。</div>`;
+  const maskT = state.glMask === "term" ? " red-sheet-masked" : "", maskD = state.glMask === "def" ? " red-sheet-masked" : "";
+  items.forEach(g => {
+    const done = !!state.known[g.id];
+    const div = document.createElement("div");
+    div.className = "bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2";
+    div.innerHTML = `
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${CAT_LABELS[g.cat]}</span>${isAdv(g) ? " " + ADV_BADGE : ""}
+          <div class="mt-1.5"><span class="gl-cell inline-block px-1.5 py-0.5 text-lg font-bold text-slate-900${maskT}">${fmt(g.t)}</span></div>
+        </div>
+        <button data-gl="${g.id}" aria-pressed="${done}" class="gl-known-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${done ? "border-teal-600 bg-teal-600 text-white" : "chip-off border-slate-300 bg-white text-slate-600 hover:bg-slate-50"}">${done ? "✓ 言えた" : "言えた"}</button>
+      </div>
+      <div class="gl-cell p-2 text-sm leading-relaxed${maskD}">
+        <div class="text-slate-800">${fmt(g.d)}</div>
+        ${g.x ? `<div class="text-slate-500 text-xs mt-1.5 leading-relaxed">${fmt(g.x)}</div>` : ""}
+      </div>`;
+    box.appendChild(div);
+  });
+  box.querySelectorAll(".gl-cell").forEach(el => el.addEventListener("click", () => {
+    if (el.classList.contains("red-sheet-masked")) { el.classList.remove("red-sheet-masked"); el.classList.add("red-sheet-revealed"); }
+    else if (el.classList.contains("red-sheet-revealed")) { el.classList.remove("red-sheet-revealed"); el.classList.add("red-sheet-masked"); }
+  }));
+  box.querySelectorAll(".gl-known-btn").forEach(btn => btn.addEventListener("click", () => {
+    const id = btn.dataset.gl;
+    if (state.known[id]) delete state.known[id]; else state.known[id] = true;
+    saveState();
+    // 「まだの用語だけ」で練習中は、言えた用語がその場で消えるように描き直す。それ以外はボタンだけ変える（めくった所を保つ）
+    if ($("gl-known").value !== "all") { renderGlossary(); return; }
+    const done = !!state.known[id];
+    btn.setAttribute("aria-pressed", done ? "true" : "false");
+    btn.textContent = done ? "✓ 言えた" : "言えた";
+    btn.className = "gl-known-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors " + (done ? "border-teal-600 bg-teal-600 text-white" : "chip-off border-slate-300 bg-white text-slate-600 hover:bg-slate-50");
+  }));
+}
+
+// ==================== 起動 ====================
+document.addEventListener("DOMContentLoaded", () => {
+  loadState();
+  document.body.classList.toggle("dark-mode", state.darkMode);
+  renderIcons();
+  updateHeader();
+
+  document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  document.querySelectorAll(".home-mode-card").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.launch)));
+  $("home-cta-map").addEventListener("click", () => switchTab("map"));
+  $("home-cta-quiz").addEventListener("click", () => { $("quiz-cat").value = "all"; $("quiz-count").value = "10"; switchTab("quiz"); startQuiz(); });
+
+  document.querySelectorAll(".level-btn").forEach(b => b.addEventListener("click", () => setLevel(b.dataset.level)));
+  renderLevelUI();
+
+  $("quiz-start-btn").addEventListener("click", startQuiz);
+  $("quiz-kind").value = "all";
+  document.querySelectorAll(".quiz-ans").forEach(b => b.addEventListener("click", () => answerQuestion(b.dataset.ans === "true")));
+  $("quiz-next-btn").addEventListener("click", nextQuestion);
+  $("quiz-quit-btn").addEventListener("click", quizBackToSetup);
+  $("quiz-back-btn").addEventListener("click", quizBackToSetup);
+  $("quiz-retry-btn").addEventListener("click", startQuiz);
+
+  $("ce-search").addEventListener("input", renderCounter);
+  $("ce-cat").addEventListener("change", renderCounter);
+  $("ce-mask-btn").addEventListener("click", e => {
+    state.ceMasked = !state.ceMasked;
+    e.currentTarget.textContent = state.ceMasked ? "赤シート：はずす" : "赤シート：理由を隠す";
+    e.currentTarget.className = "px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors " + (state.ceMasked ? "border-rose-600 bg-rose-600 text-white" : "border-rose-300 bg-rose-50 text-rose-700");
+    renderCounter();
+  });
+
+  $("gl-search").addEventListener("input", renderGlossary);
+  $("gl-cat").addEventListener("change", renderGlossary);
+  $("gl-known").addEventListener("change", renderGlossary);
+  document.querySelectorAll(".gl-mask-btn").forEach(b => b.addEventListener("click", () => {
+    state.glMask = state.glMask === b.dataset.glmask ? "none" : b.dataset.glmask;
+    renderGlossary();
+  }));
+  $("gl-shuffle").addEventListener("click", () => {
+    state.glOrder = state.glOrder ? null : shuffle(GLOSSARY.map(g => g.id));
+    renderGlossary();
+  });
+
+  $("btn-dark-mode").addEventListener("click", () => { state.darkMode = !state.darkMode; document.body.classList.toggle("dark-mode", state.darkMode); saveState(); });
+  $("btn-open-help").addEventListener("click", () => $("help-modal").classList.remove("hidden"));
+  $("help-modal-close").addEventListener("click", () => $("help-modal").classList.add("hidden"));
+  $("help-modal").addEventListener("click", e => { if (e.target.id === "help-modal") $("help-modal").classList.add("hidden"); });
+  let resetArmed = false;
+  $("btn-reset").addEventListener("click", e => {
+    if (!resetArmed) { resetArmed = true; e.currentTarget.textContent = "もう一度押すと、記録を消します"; setTimeout(() => { resetArmed = false; $("btn-reset").textContent = "クイズと用語集の記録をリセットする"; }, 4000); return; }
+    resetArmed = false; state.progress = {}; state.known = {}; saveState(); renderHome();
+    $("btn-reset").textContent = "クイズと用語集の記録をリセットする"; $("help-modal").classList.add("hidden"); showToast("記録をリセットしました");
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { $("help-modal").classList.add("hidden"); return; }
+    const el = document.activeElement;
+    if (el && ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName)) return;
+    if (!$("help-modal").classList.contains("hidden") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (state.activeTab !== "quiz" || $("quiz-active").classList.contains("hidden")) return;
+    const cur = state.queue[state.qIndex];
+    if (!state.answered && cur && cur.choices) { const k = "1234".indexOf(e.key); if (e.key.length === 1 && k >= 0 && state.choiceOrder) answerQuestion(state.choiceOrder[k]); }
+    else if (!state.answered && e.key === "1") answerQuestion(true);
+    else if (!state.answered && e.key === "2") answerQuestion(false);
+    else if (state.answered && e.key === "Enter") { e.preventDefault(); nextQuestion(); }
+  });
+
+  // ---- LINE の中で開いたときの案内 ----
+  if (/\bLine\//i.test(navigator.userAgent)) {
+    const url = new URL(location.href);
+    url.searchParams.set("openExternalBrowser", "1");
+    $("inapp-open").href = url.toString();
+    $("inapp-copy").addEventListener("click", () => copyTextSafe(location.origin + location.pathname).then(() => showToast("リンクをコピーしました。ChromeやSafariに貼って開いてください")));
+    $("inapp-notice").classList.remove("hidden");
+  }
+  // ---- アプリとして入れる ----
+  const online = location.protocol === "https:" || location.hostname === "localhost";
+  if ("serviceWorker" in navigator && online) window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(() => {}); });
+  const standalone = () => (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let installPrompt = null;
+  function refreshInstallUI() {
+    const show = online && !standalone();
+    $("install-card").classList.toggle("hidden", !show);
+    if (!show) return;
+    $("install-btn").classList.toggle("hidden", !installPrompt);
+    $("install-text").textContent = installPrompt
+      ? "ホーム画面に追加すると、アプリのように全画面で開けて、ネットがなくても使えます。"
+      : isIOS ? "Safariの共有ボタン →「ホーム画面に追加」で、アプリのように使えます。iPhone・iPadでは、ホーム画面のアプリとSafariで学習記録が別になります。"
+              : "ブラウザのメニュー（︙）→「アプリをインストール」または「ホーム画面に追加」で、アプリのように使えます。";
+  }
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; refreshInstallUI(); });
+  window.addEventListener("appinstalled", () => { installPrompt = null; refreshInstallUI(); showToast("ホーム画面に追加しました"); });
+  $("install-btn").addEventListener("click", () => {
+    if (!installPrompt) return;
+    const pr = installPrompt; installPrompt = null; pr.prompt();
+    if (pr.userChoice) pr.userChoice.then(() => refreshInstallUI()).catch(() => refreshInstallUI());
+  });
+  refreshInstallUI();
+
+  switchTab("home");
+});
+</script>
+</body>
+</html>
