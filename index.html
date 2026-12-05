@@ -29,6 +29,7 @@
     --color-amber-800: oklch(47.3% 0.137 46.201);
     --color-amber-900: oklch(41.4% 0.112 45.904);
     --color-teal-50: oklch(98.4% 0.014 180.72);
+    --color-teal-100: oklch(95.3% 0.051 180.801);
     --color-teal-200: oklch(91% 0.096 180.426);
     --color-teal-300: oklch(85.5% 0.138 181.071);
     --color-teal-400: oklch(77.7% 0.152 181.912);
@@ -249,6 +250,9 @@
   .pointer-events-none {
     pointer-events: none;
   }
+  .visible {
+    visibility: visible;
+  }
   .absolute {
     position: absolute;
   }
@@ -303,6 +307,9 @@
   .mt-1\.5 {
     margin-top: calc(var(--spacing) * 1.5);
   }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
   .mr-1 {
     margin-right: var(--spacing);
   }
@@ -317,6 +324,9 @@
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
+  }
+  .ml-1 {
+    margin-left: var(--spacing);
   }
   .ml-auto {
     margin-left: auto;
@@ -549,6 +559,9 @@
   .border-slate-300 {
     border-color: var(--color-slate-300);
   }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
   .border-slate-700\/60 {
     border-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -557,6 +570,9 @@
   }
   .border-teal-200 {
     border-color: var(--color-teal-200);
+  }
+  .border-teal-300 {
+    border-color: var(--color-teal-300);
   }
   .border-teal-400\/40 {
     border-color: color-mix(in srgb, oklch(77.7% 0.152 181.912) 40%, transparent);
@@ -752,6 +768,9 @@
   .text-right {
     text-align: right;
   }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -779,6 +798,9 @@
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
   }
   .text-\[11px\] {
     font-size: 11px;
@@ -839,6 +861,9 @@
   }
   .text-rose-800 {
     color: var(--color-rose-800);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
   }
   .text-slate-300 {
     color: var(--color-slate-300);
@@ -968,6 +993,9 @@
     }
     .hover\:bg-slate-800:hover {
       background-color: var(--color-slate-800);
+    }
+    .hover\:bg-teal-100:hover {
+      background-color: var(--color-teal-100);
     }
     .hover\:bg-teal-400:hover {
       background-color: var(--color-teal-400);
@@ -1301,6 +1329,8 @@
     }
     sub, sup { font-size: 0.72em; line-height: 0; }
     .m { font-family: inherit; }
+    .code-pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Mono', monospace; font-size: 12px; line-height: 1.55; white-space: pre; tab-size: 4; user-select: text; -webkit-user-select: text; -webkit-overflow-scrolling: touch; }
+    .code-pre code { font-family: inherit; }
     .red-sheet-masked { background-color: #fecdd3 !important; color: transparent !important; border-radius: 6px; cursor: pointer; user-select: none; -webkit-user-select: none; }
     .red-sheet-masked * { color: transparent !important; }
     .red-sheet-revealed { background-color: #fff1f2 !important; color: #881337 !important; border-radius: 6px; cursor: pointer; }
@@ -1411,6 +1441,13 @@
         </div>
       </div>
 
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+        <h3 class="text-sm font-bold text-slate-900">制約から逆引き <span class="text-xs font-normal text-slate-500">（N の上限をえらぶ）</span></h3>
+        <div id="cs-chips" class="flex flex-wrap gap-2"></div>
+        <div id="cs-detail" class="space-y-2.5"></div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">目安は2秒・PyPy でおよそ 10<sup>8</sup> 回。N のほかに Q や W などがあるときは、掛け算した回数で考えます。</p>
+      </div>
+
       <div class="grid grid-cols-3 gap-3">
         <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
           <div class="text-xs font-semibold text-slate-500">解いた問題</div>
@@ -1462,7 +1499,7 @@
             <div class="font-bold text-sm text-slate-900">用語集</div>
             <div class="text-xs font-bold text-teal-700">言えた <span id="home-gl-known">0</span> / <span id="home-gl-total">0</span></div>
           </div>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">定義を隠して、自分の言葉で言えるか確かめる。用語のほうを隠すこともできます。</p>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">定義を隠して、自分の言葉で言えるか確かめる。BFS や Union-Find などには、コピーできる Python のひな形つき。</p>
         </button>
       </div>
 
@@ -1626,7 +1663,7 @@
             <option value="all">すべて</option><option value="cx">計算量</option><option value="srch">探索・DP</option><option value="graph">グラフ</option><option value="ds">データ構造</option><option value="py">Python</option>
           </select>
           <select id="gl-known" aria-label="表示する用語" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
-            <option value="all">全部</option><option value="todo">まだの用語だけ</option><option value="done">言えた用語だけ</option>
+            <option value="all">全部</option><option value="todo">まだの用語だけ</option><option value="done">言えた用語だけ</option><option value="code">コードつきだけ</option>
           </select>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -1658,7 +1695,8 @@
         <p><span class="font-bold text-slate-900">包含マップ：</span>入れ子の箱で、広いクラスから狭いクラスへ。赤い丸が「境目の例」です。</p>
         <p><span class="font-bold text-slate-900">関係図：</span>グラフの性質や、区間クエリのデータ構造のように一直線に並ばないものを、矢印で表します。タップすると、説明と「言えない向き」の例が出ます。</p>
         <p><span class="font-bold text-slate-900">クイズ：</span>○×と、手法を選ぶ4択があります。2回続けて正解すると「定着」。まちがえた問題は「苦手」として優先して出ます。</p>
-        <p><span class="font-bold text-slate-900">用語集：</span>「定義を隠す」で用語から定義を、「用語を隠す」で定義から用語を思い出す練習ができます。</p>
+        <p><span class="font-bold text-slate-900">制約から逆引き：</span>ホームで N の上限をえらぶと、使える計算量と、よく出る手法が出ます。</p>
+        <p><span class="font-bold text-slate-900">用語集：</span>「Python のひな形」がある用語は、コードを開いてコピーできます。「定義を隠す」で用語から定義を、「用語を隠す」で定義から用語を思い出す練習ができます。</p>
         <p><span class="font-bold text-slate-900">このアプリでの約束：</span>計算量の目安は「2秒・PyPy でおよそ 10<sup>8</sup> 回」。Python で書く前提です。レベルの「基本だけ」は茶色くらいまで、「発展もふくむ」は緑〜水色くらいが目安。</p>
         <p class="text-xs text-slate-500 border-t border-slate-200 pt-2.5">内容は学習用の要約です。制約と計算量の目安は、問題や書き方によって変わります。学習記録はこのブラウザの中だけに保存されます。</p>
         <button id="btn-reset" class="w-full py-2 rounded-lg border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold transition-colors">クイズと用語集の記録をリセットする</button>
@@ -2012,6 +2050,52 @@ const ADV = new Set([
   "td07", "td08", "td09", "td10", "td11", "td12", "td13", "td14"
 ]);
 
+// ==================== 制約から逆引き ====================
+// methods：t は表示名。k があれば用語集をその言葉で検索できる。adv は発展
+const CONSTRAINTS = [
+  { id: "n10", label: "N ≤ 10", cx: "O(N!)", note: "並べ方を全部試せる大きさ。", methods: [{ t: "順列全探索", k: "順列全探索" }] },
+  { id: "n20", label: "N ≤ 20", cx: "O(2^{N})、O(2^{N} × N)", note: "「選ぶ／選ばない」を全部試せる大きさ。", methods: [{ t: "bit全探索", k: "bit全探索" }, { t: "bit DP", adv: true }] },
+  { id: "n40", label: "N ≤ 40", cx: "O(2^{N/2} × N)", note: "2^{40} は無理。半分に分けて 2^{20} にする。", methods: [{ t: "半分全列挙", k: "半分全列挙", adv: true }] },
+  { id: "n300", label: "N ≤ 300", cx: "O(N^{3})", note: "3重ループまで。", methods: [{ t: "3重ループの全探索" }, { t: "ワーシャル・フロイド法", k: "ワーシャル・フロイド法", adv: true }, { t: "区間 DP", adv: true }] },
+  { id: "n3000", label: "N ≤ 3000", cx: "O(N^{2})", note: "2重ループまで。", methods: [{ t: "すべてのペアを試す" }, { t: "2次元の DP", k: "ナップサック問題" }] },
+  { id: "n2e5", label: "N ≤ 2×10^{5}", cx: "O(N)、O(N log N)", note: "いちばんよく見る制約。2重ループは間に合わない。", methods: [{ t: "ソート" }, { t: "二分探索", k: "二分探索" }, { t: "累積和", k: "累積和" }, { t: "貪欲法", k: "貪欲法" }, { t: "1次元の DP", k: "動的計画法" }, { t: "ヒープ", k: "優先度つきキュー" }, { t: "BFS", k: "BFS" }, { t: "DFS", k: "DFS" }, { t: "Union-Find", k: "Union-Find" }, { t: "ダイクストラ法", k: "ダイクストラ法" }, { t: "しゃくとり法", k: "しゃくとり法", adv: true }, { t: "セグメント木", k: "セグメント木", adv: true }] },
+  { id: "n1e7", label: "N ≤ 10^{7}", cx: "O(N)", note: "log もつけたくない大きさ。Python ではきびしいので、1回の処理を軽くする。", methods: [{ t: "1回なめる" }, { t: "累積和", k: "累積和" }, { t: "エラトステネスのふるい" }, { t: "しゃくとり法", k: "しゃくとり法", adv: true }] },
+  { id: "n1e12", label: "N ≤ 10^{12}", cx: "O(√N)", note: "1 から √N（100万）まで試せる。", methods: [{ t: "約数の列挙" }, { t: "素因数分解" }, { t: "素数判定" }] },
+  { id: "n1e18", label: "N ≤ 10^{18}", cx: "O(log N)、O(1)", note: "順に試すことはできない。", methods: [{ t: "数式で求める" }, { t: "二分探索", k: "二分探索" }, { t: "くり返し二乗法", k: "pow(a, b, m)" }, { t: "桁 DP", adv: true }] }
+];
+
+// ==================== Python のひな形 ====================
+// 用語集の id → コード。build/gen_code.py で動作を確かめてから書き出している（手で直さない）
+const CODE = {
+ "tg03": "# N 頂点 M 辺の無向グラフ（頂点は 1 始まりで与えられる）\nG = [[] for _ in range(N)]\nfor _ in range(M):\n    u, v = map(int, input().split())\n    G[u - 1].append(v - 1)\n    G[v - 1].append(u - 1)",
+ "tp02": "# N 個の数 A から、選び方を全部試す\nfor bit in range(1 << N):\n    total = 0\n    for i in range(N):\n        if bit >> i & 1:      # i 番目を選ぶ\n            total += A[i]\n    # ここで total を使う",
+ "tp03": "from itertools import permutations\n\nfor p in permutations(range(N)):\n    # p は 0, 1, …, N-1 の並べ方（タプル）\n    pass",
+ "tp05": "from bisect import bisect_left, bisect_right\n\n# A はソートずみ\ni = bisect_left(A, x)     # x 以上が最初に出る位置\nj = bisect_right(A, x)    # x より大きいものが最初に出る位置\ncnt = j - i               # x の個数",
+ "tp07": "def ok(x):\n    # x で条件を満たすなら True を返す\n    return x * x <= K     # 例\n\n# ok(lo) は True、ok(hi) は False になるようにとる\nlo, hi = 0, 10 ** 18\nwhile hi - lo > 1:\n    mid = (lo + hi) // 2\n    if ok(mid):\n        lo = mid\n    else:\n        hi = mid\n# lo が「条件を満たす最大」",
+ "tp12": "# items = [(重さ, 価値), …]、重さの上限 W\ndp = [0] * (W + 1)        # dp[j] = 重さ j 以下での価値の最大\nfor w, v in items:\n    for j in range(W, w - 1, -1):   # 後ろから（同じ品物を2回使わない）\n        dp[j] = max(dp[j], dp[j - w] + v)\nans = dp[W]",
+ "tp14": "# 正の数の列 A で、合計が K 以下の連続部分の最長\nans = 0\ns = 0\nleft = 0\nfor right in range(N):\n    s += A[right]\n    while s > K:\n        s -= A[left]\n        left += 1\n    ans = max(ans, right - left + 1)",
+ "tp16": "vals = sorted(set(A))\nidx = {v: i for i, v in enumerate(vals)}\nB = [idx[a] for a in A]   # 大小関係を保った 0, 1, 2, …",
+ "tg08": "# G は隣接リスト。s から行ける頂点に印をつける\nseen = [False] * N\nseen[s] = True\nstack = [s]\nwhile stack:\n    v = stack.pop()\n    for u in G[v]:\n        if not seen[u]:\n            seen[u] = True\n            stack.append(u)",
+ "tg09": "from collections import deque\n\n# G は隣接リスト。s からの最短距離（行けない所は -1）\ndist = [-1] * N\ndist[s] = 0\nq = deque([s])\nwhile q:\n    v = q.popleft()\n    for u in G[v]:\n        if dist[u] == -1:\n            dist[u] = dist[v] + 1\n            q.append(u)",
+ "tg10": "from collections import deque\n\n# S は H 行の文字列。'#' は壁。(sy, sx) からの最短歩数\ndist = [[-1] * W for _ in range(H)]\ndist[sy][sx] = 0\nq = deque([(sy, sx)])\nwhile q:\n    y, x = q.popleft()\n    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        ny, nx = y + dy, x + dx\n        if not (0 <= ny < H and 0 <= nx < W):\n            continue\n        if S[ny][nx] == '#' or dist[ny][nx] != -1:\n            continue\n        dist[ny][nx] = dist[y][x] + 1\n        q.append((ny, nx))",
+ "tg11": "import heapq\n\n# G[v] = [(行き先, 重み), …]。重みは 0 以上\nINF = 10 ** 18\ndist = [INF] * N\ndist[s] = 0\nhq = [(0, s)]\nwhile hq:\n    d, v = heapq.heappop(hq)\n    if d > dist[v]:\n        continue          # 古い情報は捨てる\n    for u, w in G[v]:\n        if dist[u] > d + w:\n            dist[u] = d + w\n            heapq.heappush(hq, (dist[u], u))",
+ "tg12": "class UnionFind:\n    def __init__(self, n):\n        self.par = [-1] * n      # 根なら -(グループの大きさ)\n\n    def find(self, x):\n        root = x\n        while self.par[root] >= 0:\n            root = self.par[root]\n        while self.par[x] >= 0:  # 通った頂点を根に直接つなぐ\n            self.par[x], x = root, self.par[x]\n        return root\n\n    def unite(self, a, b):\n        a, b = self.find(a), self.find(b)\n        if a == b:\n            return False\n        if self.par[a] > self.par[b]:   # 大きいほうにつなぐ\n            a, b = b, a\n        self.par[a] += self.par[b]\n        self.par[b] = a\n        return True\n\n    def same(self, a, b):\n        return self.find(a) == self.find(b)\n\n    def size(self, x):\n        return -self.par[self.find(x)]",
+ "tg15": "from collections import deque\n\n# G は有向グラフの隣接リスト\nindeg = [0] * N\nfor v in range(N):\n    for u in G[v]:\n        indeg[u] += 1\nq = deque(v for v in range(N) if indeg[v] == 0)\norder = []\nwhile q:\n    v = q.popleft()\n    order.append(v)\n    for u in G[v]:\n        indeg[u] -= 1\n        if indeg[u] == 0:\n            q.append(u)\n# len(order) < N なら閉路がある",
+ "tg16": "from collections import deque\n\n# G[v] = [(行き先, 重み), …]。重みは 0 か 1\nINF = 10 ** 18\ndist = [INF] * N\ndist[s] = 0\nq = deque([s])\nwhile q:\n    v = q.popleft()\n    for u, w in G[v]:\n        if dist[u] > dist[v] + w:\n            dist[u] = dist[v] + w\n            if w == 0:\n                q.appendleft(u)\n            else:\n                q.append(u)",
+ "tg18": "# d[i][j] = i から j への辺の重み（なければ INF）、d[i][i] = 0\nfor k in range(N):\n    for i in range(N):\n        for j in range(N):\n            if d[i][j] > d[i][k] + d[k][j]:\n                d[i][j] = d[i][k] + d[k][j]",
+ "tg20": "# edges = [(重み, u, v), …]。UnionFind は「Union-Find」のひな形\nuf = UnionFind(N)\ntotal = 0\nfor w, u, v in sorted(edges):\n    if uf.unite(u, v):       # 閉路ができないなら採用\n        total += w",
+ "td06": "# S[i] = A[0] から A[i-1] までの和\nS = [0] * (N + 1)\nfor i in range(N):\n    S[i + 1] = S[i] + A[i]\n# A[l] から A[r-1] までの和（区間 [l, r)）\ntotal = S[r] - S[l]",
+ "td07": "# S[i][j] = 左上から i 行・j 列ぶんの和\nS = [[0] * (W + 1) for _ in range(H + 1)]\nfor i in range(H):\n    for j in range(W):\n        S[i + 1][j + 1] = S[i][j + 1] + S[i + 1][j] - S[i][j] + A[i][j]\n# 行 [y1, y2)、列 [x1, x2) の長方形の和\ntotal = S[y2][x2] - S[y1][x2] - S[y2][x1] + S[y1][x1]",
+ "td08": "# ops = [(l, r), …]：区間 [l, r) に +1 する操作\nD = [0] * (N + 1)\nfor l, r in ops:\n    D[l] += 1\n    D[r] -= 1\nfor i in range(N):\n    D[i + 1] += D[i]\n# D[i]（0 ≤ i < N）が、i 番目に足された回数",
+ "td09": "class BIT:\n    def __init__(self, n):\n        self.n = n\n        self.t = [0] * (n + 1)\n\n    def add(self, i, x):         # A[i] += x（i は 0 始まり）\n        i += 1\n        while i <= self.n:\n            self.t[i] += x\n            i += i & -i\n\n    def sum(self, r):            # A[0] から A[r-1] までの和\n        s = 0\n        while r > 0:\n            s += self.t[r]\n            r -= r & -r\n        return s\n\n# 区間 [l, r) の和は bit.sum(r) - bit.sum(l)",
+ "td10": "class SegTree:\n    def __init__(self, n, op, e):    # op：演算、e：単位元\n        self.n, self.op, self.e = n, op, e\n        self.t = [e] * (2 * n)\n\n    def set(self, i, x):             # A[i] = x\n        i += self.n\n        self.t[i] = x\n        while i > 1:\n            i >>= 1\n            self.t[i] = self.op(self.t[2 * i], self.t[2 * i + 1])\n\n    def prod(self, l, r):            # 区間 [l, r) の集計\n        sl, sr = self.e, self.e\n        l += self.n\n        r += self.n\n        while l < r:\n            if l & 1:\n                sl = self.op(sl, self.t[l])\n                l += 1\n            if r & 1:\n                r -= 1\n                sr = self.op(self.t[r], sr)\n            l >>= 1\n            r >>= 1\n        return self.op(sl, sr)\n\n# 例：seg = SegTree(N, min, 10 ** 18)",
+ "ty02": "import sys\ninput = sys.stdin.readline\n\nN = int(input())\nA = list(map(int, input().split()))\nS = input().rstrip()      # 文字列は行末の改行をとる",
+ "ty03": "import sys\nsys.setrecursionlimit(10 ** 6)",
+ "ty05": "import heapq\n\nhq = []\nheapq.heappush(hq, 5)\nheapq.heappush(hq, 2)\nx = heapq.heappop(hq)     # いちばん小さい 2 が出る\n# 最大がほしいときは -x を入れて、出すときに -1 を掛ける",
+ "ty07": "from collections import defaultdict\n\ncnt = defaultdict(int)\nfor a in A:\n    cnt[a] += 1           # キーがなくても 0 から始まる",
+ "ty09": "MOD = 998244353\nx = pow(a, b, MOD)            # a^b を MOD で割った余り\ninv = pow(a, MOD - 2, MOD)    # a の逆元（MOD が素数のとき）"
+};
+
 
 // ==================== 状態 ====================
 const STORAGE_KEY = "algorithm_master_v1";
@@ -2028,6 +2112,8 @@ let state = {
   known: {},        // { 用語id: true }：定義を言えた用語
   glMask: "none",   // "none" | "def" | "term"
   glOrder: null,    // まぜたときの並び（id の配列）
+  csId: "n2e5",     // 制約から逆引きで選んでいるもの
+  codeOpen: {},     // { 用語id: true }：ひな形を開いている用語
   level: "basic"    // "basic"：基本だけ / "all"：発展もふくむ
 };
 
@@ -2076,6 +2162,21 @@ function showToast(msg) {
 function copyTextSafe(text) {
   if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(() => {});
   return Promise.resolve();
+}
+// コピーできたかどうかを、必ず結果に合わせて伝える
+function copyCode(text) {
+  const done = ok => showToast(ok ? "コピーしました" : "コピーできませんでした。コードを長押しして選んでください");
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove(); done(ok);
+    } catch (e) { done(false); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), fallback);
+  else fallback();
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
@@ -2152,6 +2253,7 @@ function switchTab(name) {
 
 // ==================== ホーム ====================
 function renderHome() {
+  renderConstraints();
   const AQ = activeQuiz(), AG = activeGlossary();
   const seen = AQ.filter(isSeen).length, solid = AQ.filter(isSolid).length, weak = AQ.filter(isWeak).length;
   $("home-kpi-seen").textContent = seen;
@@ -2174,6 +2276,45 @@ function renderHome() {
     btn.addEventListener("click", () => { $("quiz-cat").value = cat; switchTab("quiz"); startQuiz(); });
     grid.appendChild(btn);
   });
+}
+
+// ==================== 制約から逆引き ====================
+function renderConstraints() {
+  const cur = CONSTRAINTS.find(c => c.id === state.csId) || CONSTRAINTS[0];
+  const chips = $("cs-chips");
+  chips.innerHTML = "";
+  CONSTRAINTS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = (c.id === cur.id ? "border-teal-600 bg-teal-600 text-white" : "chip-off border-slate-200 bg-white text-slate-700 hover:bg-slate-50") + " px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors";
+    b.setAttribute("aria-pressed", c.id === cur.id ? "true" : "false");
+    b.innerHTML = fmt(c.label);
+    b.addEventListener("click", () => { state.csId = c.id; renderConstraints(); });
+    chips.appendChild(b);
+  });
+  // 用語集に（今のレベルで）出ている手法だけ、タップで用語集に飛べる
+  const visible = activeGlossary();
+  const canJump = m => !!m.k && visible.some(g => plain(g.t).includes(m.k));
+  $("cs-detail").innerHTML = `
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+      <div class="text-xs font-bold text-slate-500 mb-1">使える計算量</div>
+      <div class="text-base font-bold text-slate-900">${fmt(cur.cx)}</div>
+      <div class="text-sm text-slate-700 leading-relaxed mt-0.5">${fmt(cur.note)}</div>
+    </div>
+    <div>
+      <div class="text-xs font-bold text-slate-500 mb-1.5">よく出る手法</div>
+      <div class="flex flex-wrap gap-1.5">${cur.methods.map((m, i) => {
+        const adv = m.adv ? '<span class="ml-1 text-[10px] font-semibold text-amber-800 bg-amber-100 rounded px-1">発展</span>' : "";
+        return canJump(m)
+          ? `<button data-cs-m="${i}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100 transition-colors">${fmt(m.t)}${adv}</button>`
+          : `<span class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600">${fmt(m.t)}${adv}</span>`;
+      }).join("")}</div>
+      <div class="text-[11px] text-slate-500 mt-1.5">色のついた手法は、タップすると用語集が開きます。</div>
+    </div>`;
+  $("cs-detail").querySelectorAll("[data-cs-m]").forEach(b => b.addEventListener("click", () => {
+    const m = cur.methods[parseInt(b.dataset.csM, 10)];
+    $("gl-search").value = m.k; $("gl-cat").value = "all"; $("gl-known").value = "all";
+    switchTab("glossary");
+  }));
 }
 
 // ==================== 包含マップ ====================
@@ -2464,7 +2605,7 @@ function renderCounter() {
 function renderGlossary() {
   const q = $("gl-search").value.trim().toLowerCase(), cat = $("gl-cat").value, known = $("gl-known").value;
   let items = activeGlossary().filter(g => (cat === "all" || g.cat === cat)
-    && (known === "all" || (known === "done") === !!state.known[g.id])
+    && (known === "all" || (known === "code" ? !!CODE[g.id] : (known === "done") === !!state.known[g.id]))
     && (!q || plain(`${g.t} ${g.d} ${g.x || ""}`).toLowerCase().includes(q)));
   if (state.glOrder) { const rank = {}; state.glOrder.forEach((id, i) => { rank[id] = i; }); items.sort((a, b) => rank[a.id] - rank[b.id]); }
   $("gl-count").textContent = items.length;
@@ -2492,12 +2633,30 @@ function renderGlossary() {
       <div class="gl-cell p-2 text-sm leading-relaxed${maskD}">
         <div class="text-slate-800">${fmt(g.d)}</div>
         ${g.x ? `<div class="text-slate-500 text-xs mt-1.5 leading-relaxed">${fmt(g.x)}</div>` : ""}
-      </div>`;
+      </div>
+      ${CODE[g.id] ? `<div class="min-w-0">
+        <button data-code="${g.id}" aria-expanded="${!!state.codeOpen[g.id]}" class="code-toggle chip-off px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5"><span class="font-mono text-teal-700">&lt;/&gt;</span>${state.codeOpen[g.id] ? "ひな形を閉じる" : "Python のひな形"}</button>
+        ${state.codeOpen[g.id] ? `<div class="mt-2 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden">
+          <div class="flex items-center justify-between px-3 py-1.5 border-b border-slate-700">
+            <span class="text-[11px] font-semibold text-slate-400">Python</span>
+            <button data-copy="${g.id}" class="code-copy px-2.5 py-1 rounded-md text-[11px] font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition-colors">コピー</button>
+          </div>
+          <pre class="code-pre p-3 overflow-x-auto text-slate-100"><code>${escapeHtml(CODE[g.id])}</code></pre>
+        </div>` : ""}
+      </div>` : ""}`;
     box.appendChild(div);
   });
   box.querySelectorAll(".gl-cell").forEach(el => el.addEventListener("click", () => {
     if (el.classList.contains("red-sheet-masked")) { el.classList.remove("red-sheet-masked"); el.classList.add("red-sheet-revealed"); }
     else if (el.classList.contains("red-sheet-revealed")) { el.classList.remove("red-sheet-revealed"); el.classList.add("red-sheet-masked"); }
+  }));
+  box.querySelectorAll(".code-toggle").forEach(btn => btn.addEventListener("click", () => {
+    const id = btn.dataset.code;
+    if (state.codeOpen[id]) delete state.codeOpen[id]; else state.codeOpen[id] = true;
+    renderGlossary();
+  }));
+  box.querySelectorAll(".code-copy").forEach(btn => btn.addEventListener("click", () => {
+    copyCode(CODE[btn.dataset.copy] + "\n");
   }));
   box.querySelectorAll(".gl-known-btn").forEach(btn => btn.addEventListener("click", () => {
     const id = btn.dataset.gl;
