@@ -1386,6 +1386,21 @@
     body.dark-mode .lat-edge.on { stroke: #2dd4bf; }
     body.dark-mode .chip-off { background-color: #111827 !important; color: #cbd5e1 !important; border-color: #334155 !important; }
     @media print { header, #toast, .modal, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
+    /* ---------- パソコンの広い画面（1024px 以上）----------
+       図を左、説明を右に並べる。用語集と一覧は2列。クイズとホームは読みやすい幅のまま。 */
+    @media (min-width: 1024px) {
+      header > .max-w-3xl, main.max-w-3xl { max-width: 72rem; }
+      #tab-home, #tab-quiz { max-width: 52rem; margin-inline: auto; }
+      #tab-map:not(.hidden), #tab-diagram:not(.hidden), #tab-galois:not(.hidden) {
+        display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1rem; align-items: start;
+      }
+      #tab-map > *, #tab-diagram > *, #tab-galois > * { margin-top: 0 !important; margin-bottom: 1rem !important; }
+      #tab-map > :nth-child(1), #tab-diagram > :nth-child(1), #tab-galois > :nth-child(1) { grid-column: 1 / -1; }
+      #tab-map > :nth-child(2), #tab-diagram > :nth-child(2), #tab-galois > :nth-child(2) { grid-column: 1; grid-row: 2 / span 6; position: sticky; top: 6.5rem; }
+      #tab-map > :nth-child(n+3), #tab-diagram > :nth-child(n+3), #tab-galois > :nth-child(n+3) { grid-column: 2; }
+      #gl-items, #ce-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+      #gl-items > *, #ce-items > * { margin-top: 0 !important; margin-bottom: 0 !important; min-width: 0; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
