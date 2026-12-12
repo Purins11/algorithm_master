@@ -41,13 +41,10 @@
     --color-indigo-100: oklch(93% 0.034 272.788);
     --color-indigo-800: oklch(39.8% 0.195 277.366);
     --color-rose-50: oklch(96.9% 0.015 12.422);
-    --color-rose-100: oklch(94.1% 0.03 12.58);
     --color-rose-200: oklch(89.2% 0.058 10.001);
     --color-rose-300: oklch(81% 0.117 11.638);
-    --color-rose-400: oklch(71.2% 0.194 13.428);
     --color-rose-600: oklch(58.6% 0.253 17.585);
     --color-rose-700: oklch(51.4% 0.222 16.935);
-    --color-rose-800: oklch(45.5% 0.188 13.697);
     --color-rose-900: oklch(41% 0.159 10.272);
     --color-slate-50: oklch(98.4% 0.003 247.858);
     --color-slate-100: oklch(96.8% 0.007 247.896);
@@ -76,8 +73,6 @@
     --text-xl--line-height: calc(1.75 / 1.25);
     --text-2xl: 1.5rem;
     --text-2xl--line-height: calc(2 / 1.5);
-    --text-3xl: 1.875rem;
-    --text-3xl--line-height: calc(2.25 / 1.875);
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -314,9 +309,6 @@
   .mr-1 {
     margin-right: var(--spacing);
   }
-  .mr-1\.5 {
-    margin-right: calc(var(--spacing) * 1.5);
-  }
   .mb-1 {
     margin-bottom: var(--spacing);
   }
@@ -353,9 +345,6 @@
   .table {
     display: table;
   }
-  .h-2 {
-    height: calc(var(--spacing) * 2);
-  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -365,17 +354,11 @@
   .h-8 {
     height: calc(var(--spacing) * 8);
   }
-  .h-10 {
-    height: calc(var(--spacing) * 10);
-  }
   .h-14 {
     height: calc(var(--spacing) * 14);
   }
   .h-auto {
     height: auto;
-  }
-  .h-full {
-    height: 100%;
   }
   .max-h-\[90vh\] {
     max-height: 90vh;
@@ -391,9 +374,6 @@
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
-  }
-  .w-10 {
-    width: calc(var(--spacing) * 10);
   }
   .w-full {
     width: 100%;
@@ -430,12 +410,6 @@
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
-  .grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid-cols-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .flex-col {
     flex-direction: column;
   }
@@ -453,9 +427,6 @@
   }
   .justify-center {
     justify-content: center;
-  }
-  .justify-end {
-    justify-content: flex-end;
   }
   .gap-1 {
     gap: var(--spacing);
@@ -533,10 +504,6 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .border-2 {
-    border-style: var(--tw-border-style);
-    border-width: 2px;
-  }
   .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
@@ -553,9 +520,6 @@
   }
   .border-rose-300 {
     border-color: var(--color-rose-300);
-  }
-  .border-rose-400 {
-    border-color: var(--color-rose-400);
   }
   .border-rose-600 {
     border-color: var(--color-rose-600);
@@ -590,9 +554,6 @@
       border-color: color-mix(in oklab, var(--color-teal-400) 40%, transparent);
     }
   }
-  .border-teal-500 {
-    border-color: var(--color-teal-500);
-  }
   .border-teal-600 {
     border-color: var(--color-teal-600);
   }
@@ -617,17 +578,11 @@
   .bg-rose-50 {
     background-color: var(--color-rose-50);
   }
-  .bg-rose-100 {
-    background-color: var(--color-rose-100);
-  }
   .bg-rose-600 {
     background-color: var(--color-rose-600);
   }
   .bg-slate-50 {
     background-color: var(--color-slate-50);
-  }
-  .bg-slate-100 {
-    background-color: var(--color-slate-100);
   }
   .bg-slate-900 {
     background-color: var(--color-slate-900);
@@ -727,12 +682,6 @@
   .px-4 {
     padding-inline: calc(var(--spacing) * 4);
   }
-  .px-5 {
-    padding-inline: calc(var(--spacing) * 5);
-  }
-  .px-6 {
-    padding-inline: calc(var(--spacing) * 6);
-  }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
   }
@@ -747,9 +696,6 @@
   }
   .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
-  }
-  .py-3 {
-    padding-block: calc(var(--spacing) * 3);
   }
   .py-4 {
     padding-block: calc(var(--spacing) * 4);
@@ -790,19 +736,8 @@
   .text-left {
     text-align: left;
   }
-  .text-right {
-    text-align: right;
-  }
   .font-mono {
     font-family: var(--font-mono);
-  }
-  .text-2xl {
-    font-size: var(--text-2xl);
-    line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-  .text-3xl {
-    font-size: var(--text-3xl);
-    line-height: var(--tw-leading, var(--text-3xl--line-height));
   }
   .text-base {
     font-size: var(--text-base);
@@ -884,9 +819,6 @@
   .text-rose-700 {
     color: var(--color-rose-700);
   }
-  .text-rose-800 {
-    color: var(--color-rose-800);
-  }
   .text-rose-900 {
     color: var(--color-rose-900);
   }
@@ -932,14 +864,8 @@
   .text-white {
     color: var(--color-white);
   }
-  .underline {
-    text-decoration-line: underline;
-  }
   .opacity-0 {
     opacity: 0%;
-  }
-  .opacity-60 {
-    opacity: 60%;
   }
   .opacity-100 {
     opacity: 100%;
@@ -987,10 +913,6 @@
   .duration-200 {
     --tw-duration: 200ms;
     transition-duration: 200ms;
-  }
-  .duration-300 {
-    --tw-duration: 300ms;
-    transition-duration: 300ms;
   }
   .ease-out {
     --tw-ease: var(--ease-out);
@@ -1045,9 +967,6 @@
     .hover\:text-slate-700:hover {
       color: var(--color-slate-700);
     }
-    .hover\:text-slate-800:hover {
-      color: var(--color-slate-800);
-    }
     .hover\:text-white:hover {
       color: var(--color-white);
     }
@@ -1064,23 +983,11 @@
     outline-style: none;
   }
   @media (width >= 40rem) {
-    .sm\:col-span-2 {
-      grid-column: span 2 / span 2;
-    }
-    .sm\:block {
-      display: block;
-    }
     .sm\:inline {
       display: inline;
     }
-    .sm\:w-auto {
-      width: auto;
-    }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .sm\:grid-cols-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .sm\:gap-3 {
       gap: calc(var(--spacing) * 3);
@@ -1418,10 +1325,10 @@
     body.dark-mode .chip-off { background-color: #111827 !important; color: #cbd5e1 !important; border-color: #334155 !important; }
     @media print { header, #toast, .modal, .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
     /* ---------- パソコンの広い画面（1024px 以上）----------
-       図を左、説明を右に並べる。用語集と一覧は2列。クイズとホームは読みやすい幅のまま。 */
+       図を左、説明を右に並べる。用語集と一覧は2列。ホームは読みやすい幅のまま。 */
     @media (min-width: 1024px) {
       header > .max-w-3xl, main.max-w-3xl { max-width: 72rem; }
-      #tab-home, #tab-quiz { max-width: 52rem; margin-inline: auto; }
+      #tab-home { max-width: 52rem; margin-inline: auto; }
       #tab-lookup { max-width: 64rem; margin-inline: auto; }
       #lk-phrases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
       #lk-phrases > * { margin-top: 0 !important; margin-bottom: 0 !important; min-width: 0; }
@@ -1451,9 +1358,6 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
-          <div class="text-right hidden sm:block">
-            <div class="text-[11px] text-slate-300 font-medium">定着 <span id="header-pct" class="text-teal-300 font-bold">0%</span></div>
-          </div>
           <button id="btn-dark-mode" title="ダークモード切替" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="moon" class="w-4 h-4"></i></button>
           <button id="btn-open-help" title="使い方" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"><i data-lucide="help-circle" class="w-4 h-4"></i></button>
         </div>
@@ -1463,7 +1367,6 @@
         <button data-tab="lookup" class="nav-tab"><i data-lucide="search" class="w-4 h-4"></i><span>引く</span></button>
         <button data-tab="map" class="nav-tab"><i data-lucide="layers" class="w-4 h-4"></i><span>包含マップ</span></button>
         <button data-tab="diagram" class="nav-tab"><i data-lucide="git-fork" class="w-4 h-4"></i><span>関係図</span></button>
-        <button data-tab="quiz" class="nav-tab"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>クイズ</span></button>
         <button data-tab="counter" class="nav-tab"><i data-lucide="table" class="w-4 h-4"></i><span>落とし穴</span></button>
         <button data-tab="glossary" class="nav-tab"><i data-lucide="book-open" class="w-4 h-4"></i><span>用語集</span></button>
       </nav>
@@ -1486,46 +1389,18 @@
         <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">「この問題、どれを使う？」を、<br class="hidden sm:inline" />制約と特徴から選べるようにする</h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">N ≤ 20 なら bit全探索、重みが 0 以上ならダイクストラ法、更新がなければ累積和。使える条件と、はまりやすい落とし穴を一緒に確認できます。</p>
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <button id="home-cta-map" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition-colors inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="layers" class="w-4 h-4"></i><span>包含マップを見る</span></button>
-          <button id="home-cta-quiz" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-colors inline-flex items-center gap-1.5"><i data-lucide="play" class="w-4 h-4"></i><span>クイズ 10問</span></button>
-        </div>
-      </div>
-
-      <button id="home-open-lookup" class="w-full text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs transition-all flex items-center gap-3">
-        <span class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center shrink-0"><i data-lucide="search" class="w-5 h-5 text-teal-700"></i></span>
-        <span class="min-w-0">
-          <span class="block text-sm font-bold text-slate-900">問題を解きながら引く</span>
-          <span class="block text-xs text-slate-600 mt-0.5 leading-relaxed">問題文の言い回し・制約から候補を出して、説明とひな形をその場で開けます。</span>
-        </span>
-      </button>
-
-      <div class="grid grid-cols-3 gap-3">
-        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
-          <div class="text-xs font-semibold text-slate-500">解いた問題</div>
-          <div id="home-kpi-seen" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
-          <div id="home-kpi-seen-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
-          <div class="text-xs font-semibold text-slate-500">定着</div>
-          <div id="home-kpi-solid" class="text-2xl font-extrabold text-teal-600 mt-1">0%</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">2回続けて正解</div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
-          <div class="text-xs font-semibold text-slate-500">苦手</div>
-          <div id="home-kpi-weak" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">直近でまちがい</div>
+          <button id="home-open-lookup" class="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm transition-colors inline-flex items-center gap-1.5 shadow-sm"><i data-lucide="search" class="w-4 h-4"></i><span>解きながら引く</span></button>
+          <button id="home-cta-map" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm transition-colors inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-4 h-4"></i><span>包含マップを見る</span></button>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
-        <h3 class="text-sm font-bold text-slate-900">分野ごとの定着 <span class="text-xs font-normal text-slate-500">（タップでその分野のクイズ）</span></h3>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-500">レベル</span>
+          <span class="text-sm font-bold text-slate-900">レベル</span>
           <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
           <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
           <span class="level-note text-[11px] text-slate-500"></span>
         </div>
-        <div id="home-cat-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1537,15 +1412,11 @@
           <div class="font-bold text-sm text-slate-900">関係図</div>
           <p class="text-xs text-slate-500 mt-1 leading-relaxed">グラフの性質や、データ構造で解ける範囲を、矢印の図で。言えない向きには例つき。</p>
         </button>
-        <button data-launch="quiz" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
-          <div class="font-bold text-sm text-slate-900">クイズ</div>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">○×と、「この問題にはどれを使う？」の4択。理由つきで。</p>
-        </button>
         <button data-launch="counter" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
           <div class="font-bold text-sm text-slate-900">落とし穴</div>
           <p class="text-xs text-slate-500 mt-1 leading-relaxed">「ダイクストラ法は負の辺でも動く？」のような、まちがいやすい主張を赤シートで確認。</p>
         </button>
-        <button data-launch="glossary" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all sm:col-span-2">
+        <button data-launch="glossary" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
           <div class="flex items-center justify-between gap-2">
             <div class="font-bold text-sm text-slate-900">用語集</div>
             <div class="text-xs font-bold text-teal-700">言えた <span id="home-gl-known">0</span> / <span id="home-gl-total">0</span></div>
@@ -1594,89 +1465,6 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2">
         <h3 class="text-sm font-bold text-slate-900">あわせて覚える</h3>
         <ul id="dg-facts" class="space-y-1.5 text-sm text-slate-700 leading-relaxed"></ul>
-      </div>
-    </section>
-
-    <!-- ==================== QUIZ ==================== -->
-    <section id="tab-quiz" class="tab-panel hidden space-y-4">
-      <div id="quiz-setup" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900">クイズ</h2>
-          <p class="text-sm text-slate-600 mt-1">○×と、「どれを使う？」の4択があります。制約（N の大きさ）と、問題の特徴に注目。</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-500">レベル</span>
-          <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
-          <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
-          <span class="level-note text-[11px] text-slate-500"></span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div>
-            <label for="quiz-kind" class="block text-xs font-bold text-slate-600 mb-1.5">形式</label>
-            <select id="quiz-kind" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="all">まぜる</option><option value="pick">どれを使う？</option><option value="ox">○×</option>
-            </select>
-          </div>
-          <div>
-            <label for="quiz-cat" class="block text-xs font-bold text-slate-600 mb-1.5">分野</label>
-            <select id="quiz-cat" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="all">すべて</option><option value="cx">計算量</option><option value="srch">探索・DP</option><option value="graph">グラフ</option><option value="ds">データ構造</option><option value="py">Python</option>
-            </select>
-          </div>
-          <div>
-            <label for="quiz-source" class="block text-xs font-bold text-slate-600 mb-1.5">出す範囲</label>
-            <select id="quiz-source" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="smart">まだ・苦手を優先</option><option value="weak">苦手だけ</option><option value="all">ランダム</option>
-            </select>
-          </div>
-          <div>
-            <label for="quiz-count" class="block text-xs font-bold text-slate-600 mb-1.5">問題数</label>
-            <select id="quiz-count" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="5">5問</option><option value="10" selected>10問</option><option value="20">20問</option><option value="999">全部</option>
-            </select>
-          </div>
-        </div>
-        <button id="quiz-start-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-xs transition-colors inline-flex items-center justify-center gap-2"><i data-lucide="play" class="w-4 h-4"></i><span>始める</span></button>
-      </div>
-
-      <div id="quiz-active" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden card-fade">
-        <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="quiz-progress" class="text-xs font-bold bg-slate-900 text-white px-2.5 py-1 rounded-md">Q1 / 10</span>
-            <span id="quiz-tag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800"></span>
-          </div>
-          <div class="flex items-center gap-3 text-xs font-semibold">
-            <span class="text-teal-700">正解 <span id="quiz-score">0</span></span>
-            <button id="quiz-quit-btn" class="text-slate-500 hover:text-slate-800 underline">やめる</button>
-          </div>
-        </div>
-        <div class="p-4 sm:p-6 space-y-4">
-          <p id="quiz-statement" class="text-lg font-bold text-slate-900 leading-relaxed"></p>
-          <div id="quiz-choices" class="hidden grid grid-cols-1 gap-2.5"></div>
-          <div id="quiz-ox" class="grid grid-cols-2 gap-3">
-            <button data-ans="true" class="quiz-ans py-4 rounded-xl border-2 border-slate-200 bg-white text-slate-800 font-extrabold text-base transition-colors">○ 正しい</button>
-            <button data-ans="false" class="quiz-ans py-4 rounded-xl border-2 border-slate-200 bg-white text-slate-800 font-extrabold text-base transition-colors">× 正しくない</button>
-          </div>
-          <div id="quiz-exp" class="hidden rounded-xl p-4 border text-sm leading-relaxed space-y-2">
-            <div id="quiz-verdict" class="font-bold"></div>
-            <div id="quiz-ex" class="hidden"><span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-800 mr-1.5">たとえば</span><span id="quiz-ex-text" class="font-semibold text-slate-900"></span></div>
-            <p id="quiz-why" class="text-slate-800"></p>
-            <div class="flex justify-end pt-1">
-              <button id="quiz-next-btn" class="px-5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors inline-flex items-center gap-1.5"><span id="quiz-next-label">次へ</span><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-          <p id="quiz-key-hint" class="hidden sm:block text-[11px] text-slate-500">キー：1 = ○、2 = ×、Enter = 次へ</p>
-        </div>
-      </div>
-
-      <div id="quiz-summary" class="hidden bg-white rounded-2xl border border-slate-200 p-6 text-center shadow-xs space-y-4 card-fade">
-        <h2 class="text-xl font-bold text-slate-900">おつかれさまでした</h2>
-        <p id="quiz-summary-score" class="text-3xl font-extrabold text-teal-600"></p>
-        <div id="quiz-missed" class="text-left space-y-2"></div>
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button id="quiz-retry-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors">もう1セット</button>
-          <button id="quiz-back-btn" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors">設定に戻る</button>
-        </div>
       </div>
     </section>
 
@@ -1782,12 +1570,11 @@
       <div class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
         <p><span class="font-bold text-slate-900">包含マップ：</span>入れ子の箱で、広いクラスから狭いクラスへ。赤い丸が「境目の例」です。</p>
         <p><span class="font-bold text-slate-900">関係図：</span>グラフの性質や、区間クエリのデータ構造のように一直線に並ばないものを、矢印で表します。タップすると、説明と「言えない向き」の例が出ます。</p>
-        <p><span class="font-bold text-slate-900">クイズ：</span>○×と、手法を選ぶ4択があります。2回続けて正解すると「定着」。まちがえた問題は「苦手」として優先して出ます。</p>
         <p><span class="font-bold text-slate-900">引く：</span>問題を解きながら使う画面です。言葉でさがすか、制約・問題文の言い回しから候補を出して、説明・まちがいやすい所・ひな形をその場で開けます。パソコンでは「/」キーで検索に移れます。</p>
         <p><span class="font-bold text-slate-900">用語集：</span>「Python のひな形」がある用語は、コードを開いてコピーできます。「定義を隠す」で用語から定義を、「用語を隠す」で定義から用語を思い出す練習ができます。</p>
         <p><span class="font-bold text-slate-900">このアプリでの約束：</span>計算量の目安は「2秒・PyPy でおよそ 10<sup>8</sup> 回」。Python で書く前提です。レベルの「基本だけ」は茶色くらいまで、「発展もふくむ」は緑〜水色くらいが目安。</p>
         <p class="text-xs text-slate-500 border-t border-slate-200 pt-2.5">内容は学習用の要約です。制約と計算量の目安は、問題や書き方によって変わります。学習記録はこのブラウザの中だけに保存されます。</p>
-        <button id="btn-reset" class="w-full py-2 rounded-lg border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold transition-colors">クイズと用語集の記録をリセットする</button>
+        <button id="btn-reset" class="w-full py-2 rounded-lg border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-bold transition-colors">用語集の記録をリセットする</button>
       </div>
     </div>
   </div>
@@ -1795,7 +1582,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-200 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg max-w-[90vw] text-center"></div>
 
 <script>
-const ICONS = {"arrow-right": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "clipboard-check": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>", "code": "<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>", "git-fork": "<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>", "help-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+const ICONS = {"book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "code": "<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>", "git-fork": "<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>", "help-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 // ==================== 包含マップ ====================
 // 表記：_{…} は下つき、^{…} は上つき。計算量の目安は「2秒・PyPy でおよそ 10^8 回」。
 const CHAINS = [
@@ -1942,108 +1729,46 @@ const DIAGRAMS = [
   }
 ];
 
-// ==================== クイズ ====================
-// s があれば ○×（a が正誤、ex が具体例）。q と choices があれば4択（choices の先頭が正解）。
-const QUIZ = [
+// ==================== 落とし穴 ====================
+// まちがいやすい主張（どれも誤り）と、その理由。落とし穴タブと「引く」で使う
+const PITFALLS = [
   // ---- 計算量 ----
-  { id: "x01", cat: "cx", s: "N = 2×10^{5} のとき、O(N^{2}) の解法は2秒に間に合う。", a: false, ex: "N^{2} = 4×10^{10} 回", why: "間に合う目安は 10^{8} 回くらい。O(N log N) 以下を考える。" },
-  { id: "x02", cat: "cx", s: "N ≤ 20 なら、部分集合をすべて試す O(2^{N}) は間に合う。", a: true, why: "2^{20} は約 100万。各パターンで N 回の処理をしても 2000万回。" },
-  { id: "x03", cat: "cx", s: "N ≤ 10 なら、並べ方をすべて試す O(N!) は間に合う。", a: true, why: "10! は約 360万。" },
-  { id: "x04", cat: "cx", s: "二分探索は、1回の判定に O(N) かかっても、全体は O(log N) である。", a: false, ex: "判定 O(N) を log 回 → O(N log N)", why: "二分探索が減らすのは「判定の回数」。1回の判定の重さは別に掛かる。" },
-  { id: "x05", cat: "cx", s: "N = 2×10^{5} 個の数のソートは、間に合う。", a: true, why: "ソートは O(N log N)。約 360万回の比較ですむ。" },
-  { id: "x06", cat: "cx", s: "N = 10^{5} のとき、O(N log N) は O(N) の100倍以上かかる。", a: false, ex: "log_{2} 10^{5} は約 17", why: "log はとても小さい。O(N log N) は O(N) とほぼ同じ感覚で使える。" },
-  { id: "x07", cat: "cx", s: "ループが2重になっていれば、計算量はいつも O(N^{2}) である。", a: false, ex: "しゃくとり法", why: "内側のループが「全部あわせて N 回」しか回らないなら O(N)。合計で何回回るかを数える。" },
-  { id: "x08", cat: "cx", s: "N ≤ 10^{18} のとき、1 から N まで順に試す解法は間に合わない。", a: true, why: "数式で求めるか、二分探索のような O(log N) の方法を考える。" },
-  { id: "x09", cat: "cx", s: "N の約数をすべて求めるには、1 から √N まで試せば十分である。", a: true, why: "d が約数なら N/d も約数。小さいほうは必ず √N 以下。O(√N)。" },
-  { id: "x10", cat: "cx", s: "1 から N までの各数について、その倍数をすべて見るループは、全体で O(N log N) である。", a: true, why: "回数は N/1 + N/2 + … + N/N。これは約 N log N（調和級数）。" },
-  { id: "x11", cat: "cx", s: "N ≤ 40 個から選ぶ問題は、2^{40} 通りあるので、全探索の考え方ではどうやっても解けない。", a: false, ex: "半分全列挙", why: "20個ずつに分けて 2^{20} 通りを2回列挙し、ソートと二分探索で組み合わせる。" },
+  { id: "x01", cat: "cx", s: "N = 2×10^{5} のとき、O(N^{2}) の解法は2秒に間に合う。", ex: "N^{2} = 4×10^{10} 回", why: "間に合う目安は 10^{8} 回くらい。O(N log N) 以下を考える。" },
+  { id: "x04", cat: "cx", s: "二分探索は、1回の判定に O(N) かかっても、全体は O(log N) である。", ex: "判定 O(N) を log 回 → O(N log N)", why: "二分探索が減らすのは「判定の回数」。1回の判定の重さは別に掛かる。" },
+  { id: "x06", cat: "cx", s: "N = 10^{5} のとき、O(N log N) は O(N) の100倍以上かかる。", ex: "log_{2} 10^{5} は約 17", why: "log はとても小さい。O(N log N) は O(N) とほぼ同じ感覚で使える。" },
+  { id: "x07", cat: "cx", s: "ループが2重になっていれば、計算量はいつも O(N^{2}) である。", ex: "しゃくとり法", why: "内側のループが「全部あわせて N 回」しか回らないなら O(N)。合計で何回回るかを数える。" },
+  { id: "x11", cat: "cx", s: "N ≤ 40 個から選ぶ問題は、2^{40} 通りあるので、全探索の考え方ではどうやっても解けない。", ex: "半分全列挙", why: "20個ずつに分けて 2^{20} 通りを2回列挙し、ソートと二分探索で組み合わせる。" },
 
   // ---- 探索・貪欲・DP ----
-  { id: "p01", cat: "srch", s: "貪欲法（その場でいちばんよいものを選ぶ）は、いつも最適な答えを出す。", a: false, ex: "1円・3円・4円玉で 6円を払う", why: "大きい順だと 4+1+1 の3枚。最適は 3+3 の2枚。貪欲は「正しい理由」が言えるときだけ使う。" },
-  { id: "p02", cat: "srch", s: "二分探索を使うには、判定の結果が途中で1回だけ切りかわる（単調である）必要がある。", a: true, why: "「ここまでは○、ここからは×」の境目を探す方法だから。" },
-  { id: "p03", cat: "srch", s: "ソートされていないリストでも、値を二分探索で探せる。", a: false, ex: "[3, 1, 2] から 1 を探す", why: "まんなかと比べて「左にある／右にある」が言えない。先にソートする。" },
-  { id: "p04", cat: "srch", s: "「条件を満たす最大の値」は、値を決めて「できるか」を判定する二分探索で求められることが多い。", a: true, why: "値が大きいほど難しくなる（単調）なら、境目を二分探索できる。「答えで二分探索」。" },
-  { id: "p05", cat: "srch", s: "ナップサック問題は、「価値 ÷ 重さ」が大きい順に入れる貪欲法で解ける。", a: false, ex: "容量 10。(重さ6, 価値7) が1個、(重さ5, 価値5) が2個", why: "貪欲だと重さ6を入れて価値7。最適は重さ5を2個で価値10。DP を使う。" },
-  { id: "p06", cat: "srch", s: "DP（動的計画法）は、小さい問題の答えを表に残して、同じ計算をくり返さない方法である。", a: true, why: "「何を状態にするか」と「どう移るか」を決めるのがポイント。" },
-  { id: "p07", cat: "srch", s: "bit全探索は、N 個のものの「選ぶ／選ばない」の 2^{N} 通りをすべて試す。", a: true, why: "0 から 2^{N} − 1 までの整数の各ビットを「選ぶか」に対応させる。" },
-  { id: "p08", cat: "srch", s: "重ならない区間をできるだけ多く選ぶ問題は、終わりが早い順にとる貪欲法で最適になる。", a: true, why: "早く終わるものを選ぶほど、残りの時間が広く使える。区間スケジューリング。" },
-  { id: "p09", cat: "srch", s: "重ならない区間をできるだけ多く選ぶ問題は、始まりが早い順にとっても最適になる。", a: false, ex: "[1, 10]、[2, 3]、[4, 5]", why: "始まりが早い [1, 10] をとると1個。[2, 3] と [4, 5] なら2個とれる。" },
-  { id: "p10", cat: "srch", s: "しゃくとり法は、「右はしをのばすと条件が悪くなる一方」のような単調さがあるときに使える。", a: true, why: "左はしと右はしが、どちらも前にしか進まない。だから全体で O(N)。" },
-  { id: "p11", cat: "srch", s: "最長増加部分列（LIS）の長さは、O(N^{2}) より速くは求められない。", a: false, ex: "二分探索を使う O(N log N) の方法", why: "「長さ k の増加列の、最後の値の最小」を配列でもち、二分探索で更新する。" },
-  { id: "p12", cat: "srch", s: "座標圧縮をすると、値の大小関係が変わってしまう。", a: false, ex: "[100, 5, 10^{9}] → [1, 0, 2]", why: "大小関係はそのままで、小さい番号につけかえる方法。値が大きすぎて配列の添字にできないときに使う。" },
+  { id: "p01", cat: "srch", s: "貪欲法（その場でいちばんよいものを選ぶ）は、いつも最適な答えを出す。", ex: "1円・3円・4円玉で 6円を払う", why: "大きい順だと 4+1+1 の3枚。最適は 3+3 の2枚。貪欲は「正しい理由」が言えるときだけ使う。" },
+  { id: "p03", cat: "srch", s: "ソートされていないリストでも、値を二分探索で探せる。", ex: "[3, 1, 2] から 1 を探す", why: "まんなかと比べて「左にある／右にある」が言えない。先にソートする。" },
+  { id: "p05", cat: "srch", s: "ナップサック問題は、「価値 ÷ 重さ」が大きい順に入れる貪欲法で解ける。", ex: "容量 10。(重さ6, 価値7) が1個、(重さ5, 価値5) が2個", why: "貪欲だと重さ6を入れて価値7。最適は重さ5を2個で価値10。DP を使う。" },
+  { id: "p09", cat: "srch", s: "重ならない区間をできるだけ多く選ぶ問題は、始まりが早い順にとっても最適になる。", ex: "[1, 10]、[2, 3]、[4, 5]", why: "始まりが早い [1, 10] をとると1個。[2, 3] と [4, 5] なら2個とれる。" },
+  { id: "p11", cat: "srch", s: "最長増加部分列（LIS）の長さは、O(N^{2}) より速くは求められない。", ex: "二分探索を使う O(N log N) の方法", why: "「長さ k の増加列の、最後の値の最小」を配列でもち、二分探索で更新する。" },
+  { id: "p12", cat: "srch", s: "座標圧縮をすると、値の大小関係が変わってしまう。", ex: "[100, 5, 10^{9}] → [1, 0, 2]", why: "大小関係はそのままで、小さい番号につけかえる方法。値が大きすぎて配列の添字にできないときに使う。" },
 
   // ---- グラフ ----
-  { id: "g01", cat: "graph", s: "BFS（幅優先探索）は、辺の重みがすべて同じグラフで、最短距離を求められる。", a: true, why: "近い頂点から順に訪れるので、最初に着いたときの距離が最短。" },
-  { id: "g02", cat: "graph", s: "DFS（深さ優先探索）で最初に見つけた道は、最短経路である。", a: false, ex: "三角形 A, B, C で、A → B → C と進んで C に着く", why: "A から C へは1歩で行けるのに、2歩の道を先に見つける。最短は BFS で。" },
-  { id: "g03", cat: "graph", s: "ダイクストラ法は、負の重みの辺があっても正しく動く。", a: false, ex: "A→B が 2、A→C が 3、C→B が −2", why: "B の距離を 2 で確定してしまうが、本当は C を通る 1。負の辺があるならベルマン・フォード法。" },
-  { id: "g04", cat: "graph", s: "N 頂点の木の辺は、N − 1 本である。", a: true, why: "根以外の頂点が、親への辺をちょうど1本ずつもつ。" },
-  { id: "g05", cat: "graph", s: "N 頂点で辺が N − 1 本のグラフは、木である。", a: false, ex: "三角形と、はなれた1点（4頂点3辺）", why: "連結であることも必要。" },
-  { id: "g06", cat: "graph", s: "木では、2頂点を結ぶ（同じ頂点を2回通らない）道は、ただ1つである。", a: true, why: "2つあると閉路ができてしまう。" },
-  { id: "g07", cat: "graph", s: "Union-Find は、辺を追加しながら「2点が同じグループか」を、ほぼ O(1) で答えられる。", a: true, why: "グループの併合と、同じグループかの判定ができるデータ構造。" },
-  { id: "g08", cat: "graph", s: "Union-Find は、辺の削除も同じように速くできる。", a: false, why: "できるのは併合だけ。削除がある問題は、クエリを逆から読んで「追加」にできないかを考える。" },
-  { id: "g09", cat: "graph", s: "マス目の迷路の最短歩数は、マスを頂点、となりどうしを辺とみて、BFS で求められる。", a: true, why: "1歩の重みがすべて同じなので BFS でよい。" },
-  { id: "g10", cat: "graph", s: "無向グラフの連結成分の数は、DFS か BFS、または Union-Find で数えられる。", a: true, why: "まだ訪れていない頂点から探索を始めた回数が、連結成分の数。" },
-  { id: "g11", cat: "graph", s: "全頂点どうしの最短距離を求めるワーシャル・フロイド法は、頂点数が数百までのときに使う。", a: true, why: "O(N^{3})。N = 300 で 2700万回。" },
-  { id: "g12", cat: "graph", s: "トポロジカルソートは、閉路のある有向グラフでもできる。", a: false, ex: "A → B → A", why: "A を B より前に、B を A より前に置くことはできない。できるのは閉路のない有向グラフ（DAG）だけ。" },
-  { id: "g13", cat: "graph", s: "二部グラフかどうかは、BFS や DFS で2色に塗り分けられるかで判定できる。", a: true, why: "となりを反対の色で塗っていき、同じ色どうしの辺が出たら二部グラフでない。" },
-  { id: "g14", cat: "graph", s: "最小全域木は、辺を軽い順に見て、閉路ができないものだけ採用する方法で求まる。", a: true, why: "クラスカル法。閉路ができるかは Union-Find で判定する。" },
-  { id: "g15", cat: "graph", s: "負の辺があっても、負の閉路がなければ、ベルマン・フォード法で最短距離が求まる。", a: true, why: "全部の辺を「頂点数 − 1」回ゆるめる。O(頂点数 × 辺数)。" },
+  { id: "g02", cat: "graph", s: "DFS（深さ優先探索）で最初に見つけた道は、最短経路である。", ex: "三角形 A, B, C で、A → B → C と進んで C に着く", why: "A から C へは1歩で行けるのに、2歩の道を先に見つける。最短は BFS で。" },
+  { id: "g03", cat: "graph", s: "ダイクストラ法は、負の重みの辺があっても正しく動く。", ex: "A→B が 2、A→C が 3、C→B が −2", why: "B の距離を 2 で確定してしまうが、本当は C を通る 1。負の辺があるならベルマン・フォード法。" },
+  { id: "g05", cat: "graph", s: "N 頂点で辺が N − 1 本のグラフは、木である。", ex: "三角形と、はなれた1点（4頂点3辺）", why: "連結であることも必要。" },
+  { id: "g08", cat: "graph", s: "Union-Find は、辺の削除も同じように速くできる。", why: "できるのは併合だけ。削除がある問題は、クエリを逆から読んで「追加」にできないかを考える。" },
+  { id: "g12", cat: "graph", s: "トポロジカルソートは、閉路のある有向グラフでもできる。", ex: "A → B → A", why: "A を B より前に、B を A より前に置くことはできない。できるのは閉路のない有向グラフ（DAG）だけ。" },
 
   // ---- データ構造 ----
-  { id: "d01", cat: "ds", s: "累積和を使うと、更新のない配列の区間の和を、1回 O(1) で求められる。", a: true, why: "前から足した配列 S を作っておけば、l から r の和は S[r] − S[l − 1]。" },
-  { id: "d02", cat: "ds", s: "累積和は、途中で値が変わる問題でも、そのまま速く使える。", a: false, why: "値が1つ変わると、それより後ろの累積和をすべて直すので O(N)。BIT やセグメント木を使う。" },
-  { id: "d03", cat: "ds", s: "優先度つきキュー（ヒープ）は、追加と、最小値の取り出しが O(log N) でできる。", a: true, why: "「今ある中で最小」をくり返し取り出す場面で使う。" },
-  { id: "d04", cat: "ds", s: "ヒープの中身は、いつも全体がソートされた順に並んでいる。", a: false, ex: "[1, 3, 2] は正しいヒープ", why: "保証されるのは「先頭が最小」だけ。" },
-  { id: "d05", cat: "ds", s: "集合（set）や辞書（dict）は、「入っているか」の判定が平均 O(1) でできる。", a: true, why: "ハッシュを使っているため。" },
-  { id: "d06", cat: "ds", s: "スタックは「先に入れたものが先に出る」、キューは「後に入れたものが先に出る」。", a: false, why: "逆。スタックは後入れ先出し（DFS）、キューは先入れ先出し（BFS）。" },
-  { id: "d07", cat: "ds", s: "セグメント木は、1点の更新と区間の最小値を、どちらも O(log N) でできる。", a: true, why: "区間を半分ずつに分けた木で、各区間の集計を持っておく。" },
-  { id: "d08", cat: "ds", s: "BIT は、区間の最小値も、区間の和と同じ使い方で求められる。", a: false, why: "BIT は「先頭からの和」の引き算で区間を出す。最小値には引き算にあたるものがない。" },
-  { id: "d09", cat: "ds", s: "区間の最小値は、「先頭からの最小値」を2つ使って、累積和のように求められる。", a: false, ex: "[1, 5, 3] の 2〜3番目の最小値", why: "先頭からの最小値はどちらも 1。そこから 3 は出せない。" },
-  { id: "d10", cat: "ds", s: "いもす法は、区間への加算をたくさん記録しておき、最後に1回だけ累積和をとる方法である。", a: true, why: "区間の始まりに +1、終わりの次に −1 を書く。1回の加算が O(1)。" },
-  { id: "d11", cat: "ds", s: "2次元の累積和でも、長方形の中の和を O(1) で求められる。", a: true, why: "4つの角の値を足し引きする。" },
+  { id: "d02", cat: "ds", s: "累積和は、途中で値が変わる問題でも、そのまま速く使える。", why: "値が1つ変わると、それより後ろの累積和をすべて直すので O(N)。BIT やセグメント木を使う。" },
+  { id: "d04", cat: "ds", s: "ヒープの中身は、いつも全体がソートされた順に並んでいる。", ex: "[1, 3, 2] は正しいヒープ", why: "保証されるのは「先頭が最小」だけ。" },
+  { id: "d06", cat: "ds", s: "スタックは「先に入れたものが先に出る」、キューは「後に入れたものが先に出る」。", why: "逆。スタックは後入れ先出し（DFS）、キューは先入れ先出し（BFS）。" },
+  { id: "d08", cat: "ds", s: "BIT は、区間の最小値も、区間の和と同じ使い方で求められる。", why: "BIT は「先頭からの和」の引き算で区間を出す。最小値には引き算にあたるものがない。" },
+  { id: "d09", cat: "ds", s: "区間の最小値は、「先頭からの最小値」を2つ使って、累積和のように求められる。", ex: "[1, 5, 3] の 2〜3番目の最小値", why: "先頭からの最小値はどちらも 1。そこから 3 は出せない。" },
 
   // ---- Python ----
-  { id: "y01", cat: "py", s: "Python の list で、先頭を取り出す pop(0) は O(1) である。", a: false, why: "残りを全部ずらすので O(N)。キューとして使うなら collections.deque の popleft()。" },
-  { id: "y02", cat: "py", s: "list に対する「x in リスト」は O(1) である。", a: false, why: "前から順に探すので O(N)。何度も調べるなら set か dict にする。" },
-  { id: "y03", cat: "py", s: "Python は、再帰の深さが 10^{5} になっても、何も設定しなくても動く。", a: false, why: "初期設定の上限は約 1000。sys.setrecursionlimit で上げるか、スタックを使うループに書きかえる。" },
-  { id: "y04", cat: "py", s: "Python の整数は、10^{18} を超えてもあふれない。", a: true, why: "桁数に上限がない。ただし桁が増えると計算は遅くなる。" },
-  { id: "y05", cat: "py", s: "Python は大きな整数を扱えるので、「余りを答えよ」の問題で途中の余りをとらなくても、速さは変わらない。", a: false, why: "数が巨大になると、掛け算1回がどんどん重くなる。計算のたびに余りをとる。" },
-  { id: "y06", cat: "py", s: "入力の行数が多いときは、input() より sys.stdin.readline のほうが速い。", a: true, why: "2×10^{5} 行くらい読むと差が出る。" },
-  { id: "y07", cat: "py", s: "AtCoder では、ループの多いコードは、Python（CPython）より PyPy で出したほうが速いことが多い。", a: true, why: "同じコードのまま出せる。ただし再帰は PyPy のほうが遅くなりやすい。" },
-  { id: "y08", cat: "py", s: "list の末尾への append と、末尾からの pop() は O(1) である。", a: true, why: "だから list はそのままスタックとして使える。" },
-  { id: "y09", cat: "py", s: "b = a と書いて list をコピーしたあと、b を書きかえても a は変わらない。", a: false, ex: "a = [1, 2]; b = a; b[0] = 9 → a も [9, 2]", why: "b = a は同じ list に別の名前をつけるだけ。コピーは a[:] か a.copy()。" },
-  { id: "y10", cat: "py", s: "[[0] * W] * H で作った2次元リストは、1か所を書きかえると、全部の行が変わる。", a: true, why: "同じ行を H 回参照している。[[0] * W for _ in range(H)] と書く。" },
-  { id: "y11", cat: "py", s: "pow(a, b, m) は、a^{b} を m で割った余りを、O(log b) 回の掛け算で求める。", a: true, why: "くり返し二乗法。a ** b % m と書くと、巨大な数を作ってしまう。" },
-  { id: "y12", cat: "py", s: "0.1 + 0.2 == 0.3 は True になる。", a: false, ex: "0.1 + 0.2 は 0.30000000000000004", why: "小数には誤差がある。できるだけ整数のまま計算する。" },
-  { id: "y13", cat: "py", s: "heapq は最小値を取り出す。最大値がほしいときは、値に −1 を掛けて入れればよい。", a: true, why: "取り出したあとで、もう一度 −1 を掛けて戻す。" },
-  { id: "y14", cat: "py", s: "bisect は、ソートずみの list に対して二分探索をする。", a: true, why: "bisect_left(a, x) は「x 以上が最初に出る位置」。ソートされていないと正しく動かない。" },
+  { id: "y01", cat: "py", s: "Python の list で、先頭を取り出す pop(0) は O(1) である。", why: "残りを全部ずらすので O(N)。キューとして使うなら collections.deque の popleft()。" },
+  { id: "y02", cat: "py", s: "list に対する「x in リスト」は O(1) である。", why: "前から順に探すので O(N)。何度も調べるなら set か dict にする。" },
+  { id: "y03", cat: "py", s: "Python は、再帰の深さが 10^{5} になっても、何も設定しなくても動く。", why: "初期設定の上限は約 1000。sys.setrecursionlimit で上げるか、スタックを使うループに書きかえる。" },
+  { id: "y05", cat: "py", s: "Python は大きな整数を扱えるので、「余りを答えよ」の問題で途中の余りをとらなくても、速さは変わらない。", why: "数が巨大になると、掛け算1回がどんどん重くなる。計算のたびに余りをとる。" },
+  { id: "y09", cat: "py", s: "b = a と書いて list をコピーしたあと、b を書きかえても a は変わらない。", ex: "a = [1, 2]; b = a; b[0] = 9 → a も [9, 2]", why: "b = a は同じ list に別の名前をつけるだけ。コピーは a[:] か a.copy()。" },
+  { id: "y12", cat: "py", s: "0.1 + 0.2 == 0.3 は True になる。", ex: "0.1 + 0.2 は 0.30000000000000004", why: "小数には誤差がある。できるだけ整数のまま計算する。" }
 
-  // ---- どれを使う？（4択。先頭が正解） ----
-  { id: "k01", cat: "srch", q: "N ≤ 20。N 個の品物の選び方を、すべて調べたい。", choices: ["bit全探索", "順列全探索", "二分探索", "ダイクストラ法"], why: "「選ぶ／選ばない」が 2^{N} 通り。2^{20} は約 100万で間に合う。" },
-  { id: "k02", cat: "srch", q: "N ≤ 8。N 個の町をまわる順番を、すべて試したい。", choices: ["順列全探索", "bit全探索", "累積和", "BFS"], why: "順番は N! 通り。8! = 40320。itertools.permutations が使える。" },
-  { id: "k03", cat: "srch", q: "ソートずみの配列から、「x 以上が最初に出る位置」を探す。N ≤ 10^{6}。", choices: ["二分探索", "bit全探索", "DP", "Union-Find"], why: "まんなかを見て半分に減らす。O(log N)。Python なら bisect_left。" },
-  { id: "k04", cat: "srch", q: "丸太を切って、長さ L の木材を K 本以上作りたい。作れる最大の L は？（L が大きいほど作りにくい）", choices: ["答えで二分探索", "貪欲法だけ", "bit全探索", "BFS"], why: "L を決めれば「K 本作れるか」はすぐ判定できる。L が大きいほど難しいので、境目を二分探索。" },
-  { id: "k05", cat: "srch", q: "1段か2段ずつのぼれる階段。N 段目までの のぼり方は何通り？ N ≤ 10^{5}。", choices: ["DP", "bit全探索", "二分探索", "Union-Find"], why: "dp[i] = dp[i − 1] + dp[i − 2]。小さい段の答えを使って順に求める。" },
-  { id: "k06", cat: "srch", q: "重さの合計が W 以下になるように品物を選び、価値の合計を最大にする。N ≤ 100、W ≤ 10^{4}。", choices: ["DP（ナップサック）", "価値が高い順の貪欲法", "bit全探索", "二分探索"], why: "dp[重さ] = 価値の最大。O(N × W) = 100万回。bit全探索は 2^{100} で無理。" },
-  { id: "k07", cat: "srch", q: "500円・100円・50円・10円玉で、できるだけ少ない枚数で支払う。", choices: ["貪欲法", "bit全探索", "BFS", "累積和"], why: "大きい硬貨が小さい硬貨の倍数になっているので、大きい順に使えば最適。" },
-  { id: "k08", cat: "graph", q: "マス目の迷路で、スタートからゴールまでの最短歩数を求める。", choices: ["BFS", "DFS", "Union-Find", "累積和"], why: "1歩の重みがすべて同じなので BFS。DFS では最短にならない。" },
-  { id: "k09", cat: "graph", q: "道路ごとに長さ（0 以上）がちがう。町1から各町への最短距離。町と道路は 2×10^{5} まで。", choices: ["ダイクストラ法", "BFS", "ワーシャル・フロイド法", "Union-Find"], why: "重みが 0 以上でバラバラならダイクストラ法。ワーシャル・フロイド法は O(N^{3}) で間に合わない。" },
-  { id: "k10", cat: "graph", q: "友達関係が1つずつ追加される。そのたびに「A と B は同じグループ？」に答える。", choices: ["Union-Find", "毎回 BFS", "二分探索", "累積和"], why: "併合と、同じグループかの判定が、ほぼ O(1)。毎回 BFS だと1回 O(N)。" },
-  { id: "k11", cat: "graph", q: "地図のマス目で、島（つながった陸のかたまり）がいくつあるか数える。", choices: ["DFS か BFS でぬりつぶす", "二分探索", "累積和", "ヒープ"], why: "まだ訪れていない陸マスから探索を始めた回数が、島の数。Union-Find でもよい。" },
-  { id: "k12", cat: "ds", q: "更新のない配列に、「l 番目から r 番目までの和は？」が Q 回。N, Q ≤ 2×10^{5}。", choices: ["累積和", "毎回ループで足す", "bit全探索", "ヒープ"], why: "前計算 O(N)、1回 O(1)。毎回足すと O(N × Q) = 4×10^{10}。" },
-  { id: "k13", cat: "ds", q: "数を追加しながら、「今ある中で最小の数を取り出す」をくり返す。", choices: ["優先度つきキュー（ヒープ）", "毎回ソート", "スタック", "累積和"], why: "追加も取り出しも O(log N)。Python なら heapq。" },
-  { id: "k14", cat: "ds", q: "「この値はもう出たか？」を、何度も速く調べたい。", choices: ["集合（set）", "list の in", "deque", "ヒープ"], why: "set は平均 O(1)。list の in は O(N)。" },
-  { id: "k15", cat: "cx", q: "制約が N ≤ 2×10^{5}。使えそうな、いちばん重い計算量は？", choices: ["O(N log N)", "O(N^{2})", "O(N^{3})", "O(2^{N})"], why: "N^{2} は 4×10^{10} で無理。ソートや二分探索、ヒープを使う解法を考える。" },
-  { id: "k16", cat: "cx", q: "制約が N ≤ 3000。使えそうな、いちばん重い計算量は？", choices: ["O(N^{2})", "O(N^{3})", "O(2^{N})", "O(N!)"], why: "N^{2} = 900万で間に合う。N^{3} は 2.7×10^{10} で無理。2次元の DP を疑う。" },
-  { id: "k17", cat: "cx", q: "制約が N ≤ 10^{18}。使えそうな計算量は？", choices: ["O(log N)", "O(N)", "O(√N)", "O(N log N)"], why: "√N でも 10^{9} で間に合わない。数式か、二分探索、くり返し二乗法。" },
-  { id: "k18", cat: "graph", q: "授業に「これを先に取る」という決まりがある。全部の授業をとれる順番を1つ求める。", choices: ["トポロジカルソート", "ダイクストラ法", "Union-Find", "二分探索"], why: "「A は B より前」という関係を守って一列に並べる。閉路があれば不可能と分かる。" },
-  { id: "k19", cat: "graph", q: "全部の町がつながるように道路を選び、工事費の合計を最小にする。", choices: ["最小全域木（クラスカル法）", "ダイクストラ法", "BFS", "トポロジカルソート"], why: "辺を安い順に見て、閉路ができなければ採用。判定に Union-Find を使う。" },
-  { id: "k20", cat: "graph", q: "辺の重みが 0 か 1 だけのグラフで、最短距離を求める。頂点と辺は 10^{6} まで。", choices: ["01-BFS", "ワーシャル・フロイド法", "Union-Find", "トポロジカルソート"], why: "両端キューで、重み 0 は前、重み 1 は後ろに入れる。ダイクストラ法でも解けるが、log がつかないぶん速い。" },
-  { id: "k21", cat: "graph", q: "N ≤ 300 の町で、すべての2つの町の間の最短距離がほしい。", choices: ["ワーシャル・フロイド法", "Union-Find", "BFS を1回", "トポロジカルソート"], why: "3重ループで O(N^{3}) = 2700万回。短く書ける。" },
-  { id: "k22", cat: "ds", q: "配列の値を1つずつ書きかえながら、「l から r までの最小値は？」に何度も答える。", choices: ["セグメント木", "累積和", "スパーステーブル", "Union-Find"], why: "更新があるのでスパーステーブルは使えない。最小値なので累積和も使えない。" },
-  { id: "k23", cat: "ds", q: "「l から r までの全部に +1」をたくさんしたあと、最後に1回だけ各マスの値を出す。", choices: ["いもす法", "毎回ループで足す", "ヒープ", "二分探索"], why: "始まりに +1、終わりの次に −1 を書いて、最後に累積和。途中で値を聞かれないなら、これで十分。" },
-  { id: "k24", cat: "srch", q: "N ≤ 40 個の数（それぞれ 10^{9} くらい）から、合計がちょうど X になる選び方があるか。", choices: ["半分全列挙", "bit全探索", "合計を添字にする DP", "BFS"], why: "2^{40} は無理。合計が大きすぎて DP の表も作れない。20個ずつに分けて 2^{20} 通りを組み合わせる。" },
-  { id: "k25", cat: "srch", q: "正の数が並んだ配列で、合計が K 以下になる連続した部分のうち、いちばん長いものの長さ。N ≤ 10^{6}。", choices: ["しゃくとり法", "bit全探索", "すべての区間を試す", "Union-Find"], why: "右はしをのばすと合計は増える一方。合計が K を超えたら左はしを進める。O(N)。" }
 ];
 
 // ==================== 用語集 ====================
@@ -2288,14 +2013,11 @@ const CODE = {
 // ==================== 状態 ====================
 const STORAGE_KEY = "algorithm_master_v1";
 const CAT_LABELS = { cx: "計算量", srch: "探索・DP", graph: "グラフ", ds: "データ構造", py: "Python" };
-const QUIZ_CATS = ["cx", "srch", "graph", "ds", "py"];
 let state = {
-  progress: {},   // { quizId: { n: 解いた回数, ok: 正解数, streak: 連続正解 } }
   darkMode: false,
   activeTab: "home",
   mapId: "sep", mapLevel: 0,
   dgId: "cpt", dgNode: null,
-  queue: [], qIndex: 0, score: 0, answered: false, missed: [],
   ceMasked: false,
   known: {},        // { 用語id: true }：定義を言えた用語
   glMask: "none",   // "none" | "def" | "term"
@@ -2379,26 +2101,13 @@ function loadState() {
     if (typeof saved.darkMode === "boolean") state.darkMode = saved.darkMode;
     if (saved.level === "all" || saved.level === "basic") state.level = saved.level;
     if (saved.known && typeof saved.known === "object") GLOSSARY.forEach(g => { if (saved.known[g.id] === true) state.known[g.id] = true; });
-    if (saved.progress && typeof saved.progress === "object") {
-      QUIZ.forEach(q => {
-        const p = saved.progress[q.id];
-        if (!p || typeof p !== "object") return;
-        const n = Math.max(0, Math.floor(Number(p.n)) || 0), ok = Math.max(0, Math.floor(Number(p.ok)) || 0), streak = Math.max(0, Math.floor(Number(p.streak)) || 0);
-        if (n > 0) state.progress[q.id] = { n, ok: Math.min(ok, n), streak: Math.min(streak, n) };
-      });
-    }
   } catch (e) { /* 壊れたデータは無視 */ }
 }
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, progress: state.progress, known: state.known, darkMode: state.darkMode, level: state.level })); } catch (e) {}
-  updateHeader();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, known: state.known, darkMode: state.darkMode, level: state.level })); } catch (e) {}
 }
-function isSolid(q) { const p = state.progress[q.id]; return !!p && p.streak >= 2; }
-function isWeak(q) { const p = state.progress[q.id]; return !!p && p.streak === 0; }
-function isSeen(q) { return !!state.progress[q.id]; }
 function isAdv(x) { return ADV.has(x.id); }
 function inLevel(x) { return state.level === "all" || !isAdv(x); }
-function activeQuiz() { return QUIZ.filter(inLevel); }
 function activeGlossary() { return GLOSSARY.filter(inLevel); }
 const ADV_BADGE = '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">発展</span>';
 function renderLevelUI() {
@@ -2407,20 +2116,15 @@ function renderLevelUI() {
     b.className = "level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors " + (on ? "border-teal-600 bg-teal-600 text-white" : "chip-off border-slate-300 bg-white text-slate-600 hover:bg-slate-50");
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
-  const advQ = QUIZ.filter(isAdv).length, advG = GLOSSARY.filter(isAdv).length;
+  const advG = GLOSSARY.filter(isAdv).length;
   document.querySelectorAll(".level-note").forEach(el => {
-    el.textContent = state.level === "basic" ? `発展（クイズ ${advQ} 問・用語 ${advG} 語）は隠しています` : "セグメント木、トポロジカルソート、半分全列挙なども出ます";
+    el.textContent = state.level === "basic" ? `発展（用語 ${advG} 語と、その落とし穴）は隠しています` : "セグメント木、トポロジカルソート、半分全列挙なども出ます";
   });
 }
 function setLevel(lv) {
   if (state.level === lv) return;
   state.level = lv; saveState(); renderLevelUI();
   renderHome(); renderCounter(); renderGlossary();
-  if (!$("quiz-setup").classList.contains("hidden")) return;
-  quizBackToSetup();
-}
-function updateHeader() {
-  $("header-pct").textContent = `${Math.round((QUIZ.filter(isSolid).length / QUIZ.length) * 100)}%`;
 }
 
 // ==================== タブ ====================
@@ -2446,28 +2150,9 @@ function switchTab(name) {
 
 // ==================== ホーム ====================
 function renderHome() {
-  const AQ = activeQuiz(), AG = activeGlossary();
-  const seen = AQ.filter(isSeen).length, solid = AQ.filter(isSolid).length, weak = AQ.filter(isWeak).length;
-  $("home-kpi-seen").textContent = seen;
-  $("home-kpi-seen-sub").textContent = `全 ${AQ.length} 問`;
-  $("home-kpi-solid").textContent = `${Math.round((solid / AQ.length) * 100)}%`;
-  $("home-kpi-weak").textContent = weak;
+  const AG = activeGlossary();
   $("home-gl-known").textContent = AG.filter(g => state.known[g.id]).length;
   $("home-gl-total").textContent = AG.length;
-  const grid = $("home-cat-grid");
-  grid.innerHTML = "";
-  QUIZ_CATS.forEach(cat => {
-    const items = AQ.filter(q => q.cat === cat), done = items.filter(isSolid).length;
-    const pct = Math.round((done / items.length) * 100);
-    const btn = document.createElement("button");
-    btn.className = "text-left p-3.5 rounded-xl border border-slate-200 hover:border-teal-400 hover:bg-slate-50 transition-all space-y-2";
-    btn.innerHTML = `
-      <div class="flex items-center justify-between gap-2"><span class="text-sm font-bold text-slate-800">${CAT_LABELS[cat]}</span><span class="text-xs font-extrabold text-teal-700">${pct}%</span></div>
-      <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-teal-500 transition-all duration-300" style="width:${pct}%"></div></div>
-      <div class="text-[11px] text-slate-500">定着 ${done} / ${items.length}</div>`;
-    btn.addEventListener("click", () => { $("quiz-cat").value = cat; switchTab("quiz"); startQuiz(); });
-    grid.appendChild(btn);
-  });
 }
 
 // ==================== 制約から逆引き ====================
@@ -2520,7 +2205,7 @@ function termKeys(g) {
 function pitfallsFor(g) {
   const keys = termKeys(g).map(k => k.toLowerCase());
   if (!keys.length) return [];
-  return QUIZ.filter(q => q.s && !q.a && keys.some(k => plain(q.s).toLowerCase().includes(k))).slice(0, 3);
+  return PITFALLS.filter(q => keys.some(k => plain(q.s).toLowerCase().includes(k))).slice(0, 3);
 }
 function openTermInLookup(g) {
   if (!g) return;
@@ -2762,119 +2447,17 @@ function renderDiagram() {
   $("dg-facts").innerHTML = g.facts.map(f => `<li class="flex gap-2"><span class="text-teal-600 font-bold">・</span><span>${fmt(f)}</span></li>`).join("");
 }
 
-// ==================== ○×クイズ ====================
-function startQuiz() {
-  const cat = $("quiz-cat").value, source = $("quiz-source").value, count = parseInt($("quiz-count").value, 10);
-  const kind = $("quiz-kind").value;
-  let pool = activeQuiz().filter(q => (cat === "all" || q.cat === cat) && (kind === "all" || (kind === "pick") === !!q.choices));
-  if (source === "weak") pool = pool.filter(isWeak);
-  if (!pool.length) { showToast(source === "weak" ? "苦手の問題はありません" : "問題がありません"); return; }
-  shuffle(pool);
-  if (source === "smart") {
-    // 苦手 → まだ解いていない → 定着していない → 定着ずみ の順
-    const rank = q => isWeak(q) ? 0 : !isSeen(q) ? 1 : !isSolid(q) ? 2 : 3;
-    pool.sort((a, b) => rank(a) - rank(b));
-  }
-  state.queue = pool.slice(0, Math.min(count, pool.length));
-  if (source === "smart") shuffle(state.queue);
-  state.qIndex = 0; state.score = 0; state.missed = [];
-  $("quiz-setup").classList.add("hidden"); $("quiz-summary").classList.add("hidden"); $("quiz-active").classList.remove("hidden");
-  renderQuestion();
-}
-function qText(q) { return q.s || q.q; }
-const CHOICE_BASE = "quiz-choice w-full text-left px-4 py-3 rounded-xl border-2 font-bold text-sm leading-relaxed transition-colors ";
-function renderQuestion() {
-  const q = state.queue[state.qIndex];
-  state.answered = false;
-  $("quiz-progress").textContent = `Q${state.qIndex + 1} / ${state.queue.length}`;
-  $("quiz-tag").textContent = CAT_LABELS[q.cat] + (isAdv(q) ? "・発展" : "");
-  $("quiz-score").textContent = state.score;
-  $("quiz-statement").innerHTML = fmt(qText(q));
-  const ox = $("quiz-ox"), ch = $("quiz-choices");
-  ox.classList.toggle("hidden", !!q.choices);
-  ch.classList.toggle("hidden", !q.choices);
-  if (q.choices) {
-    // 並び順は毎回まぜる。data-choice は choices の番号（0 が正解）
-    state.choiceOrder = shuffle(q.choices.map((_, i) => i));
-    ch.innerHTML = state.choiceOrder.map((ci, k) => `<button data-choice="${ci}" class="${CHOICE_BASE}border-slate-200 bg-white text-slate-800 hover:border-teal-400"><span class="text-slate-400 mr-1.5">${k + 1}</span>${fmt(q.choices[ci])}</button>`).join("");
-    ch.querySelectorAll(".quiz-choice").forEach(b => b.addEventListener("click", () => answerQuestion(parseInt(b.dataset.choice, 10))));
-  } else {
-    state.choiceOrder = null;
-    document.querySelectorAll(".quiz-ans").forEach(b => {
-      b.disabled = false;
-      b.className = "quiz-ans py-4 rounded-xl border-2 border-slate-200 bg-white text-slate-800 font-extrabold text-base transition-colors hover:border-teal-400";
-    });
-  }
-  $("quiz-key-hint").textContent = q.choices ? "キー：1〜4 = 選ぶ、Enter = 次へ" : "キー：1 = ○、2 = ×、Enter = 次へ";
-  $("quiz-exp").classList.add("hidden");
-}
-// ans：○×は true / false、4択は選んだ choices の番号（0 が正解）
-function answerQuestion(ans) {
-  if (state.answered) return;
-  state.answered = true;
-  const q = state.queue[state.qIndex], correct = q.choices ? ans === 0 : ans === q.a;
-  const p = state.progress[q.id] || { n: 0, ok: 0, streak: 0 };
-  p.n += 1;
-  if (correct) { p.ok += 1; p.streak += 1; state.score += 1; } else { p.streak = 0; state.missed.push(q); }
-  state.progress[q.id] = p;
-  saveState();
-  $("quiz-score").textContent = state.score;
-  if (q.choices) {
-    document.querySelectorAll(".quiz-choice").forEach(b => {
-      const ci = parseInt(b.dataset.choice, 10);
-      b.disabled = true;
-      b.className = CHOICE_BASE + (ci === 0 ? "border-teal-500 bg-teal-50 text-teal-800" : ci === ans ? "border-rose-400 bg-rose-50 text-rose-800" : "border-slate-200 bg-white text-slate-500 opacity-60");
-    });
-  } else {
-    document.querySelectorAll(".quiz-ans").forEach(b => {
-      const val = b.dataset.ans === "true";
-      b.disabled = true;
-      b.classList.remove("hover:border-teal-400", "border-slate-200", "bg-white", "text-slate-800");
-      if (val === q.a) b.classList.add("border-teal-500", "bg-teal-50", "text-teal-800");
-      else if (val === ans) b.classList.add("border-rose-400", "bg-rose-50", "text-rose-800");
-      else b.classList.add("border-slate-200", "bg-white", "text-slate-500", "opacity-60");
-    });
-  }
-  const exp = $("quiz-exp");
-  exp.className = "rounded-xl p-4 border text-sm leading-relaxed space-y-2 " + (correct ? "bg-teal-50 border-teal-200" : "bg-rose-50 border-rose-200");
-  $("quiz-verdict").className = "font-bold " + (correct ? "text-teal-800" : "text-rose-800");
-  $("quiz-verdict").innerHTML = q.choices
-    ? (correct ? "正解。" : `ちがいます。正解は「${fmt(q.choices[0])}」。`)
-    : (correct ? "正解。" : "ちがいます。") + (q.a ? "この主張は正しい。" : "この主張は正しくない。");
-  $("quiz-ex").classList.toggle("hidden", !q.ex);
-  $("quiz-ex-text").innerHTML = `<span class="m">${fmt(q.ex || "")}</span>`;
-  $("quiz-why").innerHTML = fmt(q.why);
-  $("quiz-next-label").textContent = state.qIndex === state.queue.length - 1 ? "結果を見る" : "次へ";
-}
-function nextQuestion() {
-  if (state.qIndex < state.queue.length - 1) { state.qIndex += 1; renderQuestion(); return; }
-  $("quiz-active").classList.add("hidden"); $("quiz-summary").classList.remove("hidden");
-  const total = state.queue.length;
-  $("quiz-summary-score").textContent = `${state.score} / ${total} 問正解`;
-  $("quiz-missed").innerHTML = state.missed.length
-    ? `<div class="text-xs font-bold text-rose-700 mb-1">まちがえた問題（${state.missed.length}問）</div>` + state.missed.map(q => `
-      <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-sm space-y-1">
-        <div class="font-bold text-slate-900">${fmt(qText(q))}</div>
-        <div class="font-semibold ${q.choices || q.a ? "text-teal-700" : "text-rose-700"}">${q.choices ? `正解：${fmt(q.choices[0])}` : (q.a ? "○ 正しい" : "× 正しくない") + (q.ex ? `　たとえば：<span class="m">${fmt(q.ex)}</span>` : "")}</div>
-        <div class="text-slate-700">${fmt(q.why)}</div>
-      </div>`).join("")
-    : `<p class="text-sm text-slate-600 text-center">全問正解です。</p>`;
-}
-function quizBackToSetup() {
-  $("quiz-active").classList.add("hidden"); $("quiz-summary").classList.add("hidden"); $("quiz-setup").classList.remove("hidden");
-}
-
 // ==================== 反例集 ====================
 function shortName(s) { return s.replace(/（.*?）/g, ""); }
 function buildCounterList() {
   const list = [];
-  // 基本だけのときは、○×の基本問題から来たものにしぼる（関係図から来たものは発展あつかい）
+  // 基本だけのときは、基本の落とし穴にしぼる（関係図から来たものは発展あつかい）
   const DG_CAT = { graph: "graph", range: "ds", op: "ds" };
   if (state.level === "all") DIAGRAMS.forEach(d => d.non.forEach(x => {
     const nm = id => d.nodes.find(n => n.id === id).label, R = d.rel || ["ならば、", "である"];
     list.push({ cat: DG_CAT[d.id] || "graph", claim: `${nm(x.a)}${R[0]}${nm(x.b)}${R[1]}。`, ex: x.ex, why: x.why, from: d.title });
   }));
-  activeQuiz().filter(q => q.s && !q.a).forEach(q => list.push({ cat: q.cat, claim: q.s, ex: q.ex || "", why: q.why, from: "○×クイズ" }));
+  PITFALLS.filter(inLevel).forEach(q => list.push({ cat: q.cat, claim: q.s, ex: q.ex || "", why: q.why, from: "" }));
   return list;
 }
 function renderCounter() {
@@ -2981,7 +2564,6 @@ document.addEventListener("DOMContentLoaded", () => {
   loadState();
   document.body.classList.toggle("dark-mode", state.darkMode);
   renderIcons();
-  updateHeader();
 
   document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   document.querySelectorAll(".home-mode-card").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.launch)));
@@ -2989,18 +2571,10 @@ document.addEventListener("DOMContentLoaded", () => {
   $("home-open-lookup").addEventListener("click", () => switchTab("lookup"));
   $("lk-search").addEventListener("input", () => { state.lkOpen = {}; renderLookup(true); });
   $("lk-clear").addEventListener("click", () => { $("lk-search").value = ""; state.lkOpen = {}; renderLookup(); $("lk-search").focus(); });
-  $("home-cta-quiz").addEventListener("click", () => { $("quiz-cat").value = "all"; $("quiz-count").value = "10"; switchTab("quiz"); startQuiz(); });
 
   document.querySelectorAll(".level-btn").forEach(b => b.addEventListener("click", () => setLevel(b.dataset.level)));
   renderLevelUI();
 
-  $("quiz-start-btn").addEventListener("click", startQuiz);
-  $("quiz-kind").value = "all";
-  document.querySelectorAll(".quiz-ans").forEach(b => b.addEventListener("click", () => answerQuestion(b.dataset.ans === "true")));
-  $("quiz-next-btn").addEventListener("click", nextQuestion);
-  $("quiz-quit-btn").addEventListener("click", quizBackToSetup);
-  $("quiz-back-btn").addEventListener("click", quizBackToSetup);
-  $("quiz-retry-btn").addEventListener("click", startQuiz);
 
   $("ce-search").addEventListener("input", renderCounter);
   $("ce-cat").addEventListener("change", renderCounter);
@@ -3029,9 +2603,9 @@ document.addEventListener("DOMContentLoaded", () => {
   $("help-modal").addEventListener("click", e => { if (e.target.id === "help-modal") $("help-modal").classList.add("hidden"); });
   let resetArmed = false;
   $("btn-reset").addEventListener("click", e => {
-    if (!resetArmed) { resetArmed = true; e.currentTarget.textContent = "もう一度押すと、記録を消します"; setTimeout(() => { resetArmed = false; $("btn-reset").textContent = "クイズと用語集の記録をリセットする"; }, 4000); return; }
-    resetArmed = false; state.progress = {}; state.known = {}; saveState(); renderHome();
-    $("btn-reset").textContent = "クイズと用語集の記録をリセットする"; $("help-modal").classList.add("hidden"); showToast("記録をリセットしました");
+    if (!resetArmed) { resetArmed = true; e.currentTarget.textContent = "もう一度押すと、記録を消します"; setTimeout(() => { resetArmed = false; $("btn-reset").textContent = "用語集の記録をリセットする"; }, 4000); return; }
+    resetArmed = false; state.known = {}; saveState(); renderHome();
+    $("btn-reset").textContent = "用語集の記録をリセットする"; $("help-modal").classList.add("hidden"); showToast("記録をリセットしました");
   });
 
   document.addEventListener("keydown", e => {
@@ -3040,12 +2614,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (el && ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName)) return;
     if (!$("help-modal").classList.contains("hidden") || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "/") { e.preventDefault(); if (state.activeTab !== "lookup") switchTab("lookup"); $("lk-search").focus(); $("lk-search").select(); return; }
-    if (state.activeTab !== "quiz" || $("quiz-active").classList.contains("hidden")) return;
-    const cur = state.queue[state.qIndex];
-    if (!state.answered && cur && cur.choices) { const k = "1234".indexOf(e.key); if (e.key.length === 1 && k >= 0 && state.choiceOrder) answerQuestion(state.choiceOrder[k]); }
-    else if (!state.answered && e.key === "1") answerQuestion(true);
-    else if (!state.answered && e.key === "2") answerQuestion(false);
-    else if (state.answered && e.key === "Enter") { e.preventDefault(); nextQuestion(); }
   });
 
   // ---- LINE の中で開いたときの案内 ----
