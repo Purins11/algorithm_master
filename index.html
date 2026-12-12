@@ -2179,6 +2179,8 @@ function copyTextSafe(text) {
   return Promise.resolve();
 }
 // コピーできたかどうかを、必ず結果に合わせて伝える
+// ひな形は生成AIが事前に書いたコード。AtCoder では出典の URL を入れる決まりなので、コピーに1行つける
+const CODE_SOURCE = "# ひな形の出典: https://github.com/Purins11/algorithm_master";
 function copyCode(text) {
   const done = ok => showToast(ok ? "コピーしました" : "コピーできませんでした。コードを長押しして選んでください");
   const fallback = () => {
@@ -2657,6 +2659,7 @@ function renderGlossary() {
             <button data-copy="${g.id}" class="code-copy px-2.5 py-1 rounded-md text-[11px] font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition-colors">コピー</button>
           </div>
           <pre class="code-pre p-3 overflow-x-auto text-slate-100"><code>${escapeHtml(CODE[g.id])}</code></pre>
+          <div class="px-3 py-1.5 border-t border-slate-700 text-[11px] leading-relaxed text-slate-400">コピーすると、先頭に出典の行が入ります。コンテストではその行を消さずに提出してください。</div>
         </div>` : ""}
       </div>` : ""}`;
     box.appendChild(div);
@@ -2671,7 +2674,7 @@ function renderGlossary() {
     renderGlossary();
   }));
   box.querySelectorAll(".code-copy").forEach(btn => btn.addEventListener("click", () => {
-    copyCode(CODE[btn.dataset.copy] + "\n");
+    copyCode(CODE_SOURCE + "\n" + CODE[btn.dataset.copy] + "\n");
   }));
   box.querySelectorAll(".gl-known-btn").forEach(btn => btn.addEventListener("click", () => {
     const id = btn.dataset.gl;
