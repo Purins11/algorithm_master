@@ -48,6 +48,7 @@
     --color-rose-600: oklch(58.6% 0.253 17.585);
     --color-rose-700: oklch(51.4% 0.222 16.935);
     --color-rose-800: oklch(45.5% 0.188 13.697);
+    --color-rose-900: oklch(41% 0.159 10.272);
     --color-slate-50: oklch(98.4% 0.003 247.858);
     --color-slate-100: oklch(96.8% 0.007 247.896);
     --color-slate-200: oklch(92.9% 0.013 255.508);
@@ -250,9 +251,6 @@
   .pointer-events-none {
     pointer-events: none;
   }
-  .visible {
-    visibility: visible;
-  }
   .absolute {
     position: absolute;
   }
@@ -273,6 +271,9 @@
   }
   .top-1\/2 {
     top: calc(1 / 2 * 100%);
+  }
+  .right-1\.5 {
+    right: calc(var(--spacing) * 1.5);
   }
   .bottom-4 {
     bottom: calc(var(--spacing) * 4);
@@ -364,6 +365,9 @@
   .h-8 {
     height: calc(var(--spacing) * 8);
   }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
   .h-14 {
     height: calc(var(--spacing) * 14);
   }
@@ -387,6 +391,9 @@
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
   }
   .w-full {
     width: 100%;
@@ -574,6 +581,9 @@
   .border-teal-300 {
     border-color: var(--color-teal-300);
   }
+  .border-teal-400 {
+    border-color: var(--color-teal-400);
+  }
   .border-teal-400\/40 {
     border-color: color-mix(in srgb, oklch(77.7% 0.152 181.912) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -630,6 +640,9 @@
   }
   .bg-teal-50 {
     background-color: var(--color-teal-50);
+  }
+  .bg-teal-100 {
+    background-color: var(--color-teal-100);
   }
   .bg-teal-500 {
     background-color: var(--color-teal-500);
@@ -744,17 +757,29 @@
   .pt-1 {
     padding-top: var(--spacing);
   }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
   .pt-2\.5 {
     padding-top: calc(var(--spacing) * 2.5);
   }
   .pr-3 {
     padding-right: calc(var(--spacing) * 3);
   }
+  .pr-10 {
+    padding-right: calc(var(--spacing) * 10);
+  }
+  .pb-0 {
+    padding-bottom: 0px;
+  }
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
   }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-3\.5 {
+    padding-bottom: calc(var(--spacing) * 3.5);
   }
   .pl-9 {
     padding-left: calc(var(--spacing) * 9);
@@ -861,6 +886,9 @@
   }
   .text-rose-800 {
     color: var(--color-rose-800);
+  }
+  .text-rose-900 {
+    color: var(--color-rose-900);
   }
   .text-slate-100 {
     color: var(--color-slate-100);
@@ -993,6 +1021,9 @@
     }
     .hover\:bg-slate-800:hover {
       background-color: var(--color-slate-800);
+    }
+    .hover\:bg-teal-50:hover {
+      background-color: var(--color-teal-50);
     }
     .hover\:bg-teal-100:hover {
       background-color: var(--color-teal-100);
@@ -1391,6 +1422,9 @@
     @media (min-width: 1024px) {
       header > .max-w-3xl, main.max-w-3xl { max-width: 72rem; }
       #tab-home, #tab-quiz { max-width: 52rem; margin-inline: auto; }
+      #tab-lookup { max-width: 64rem; margin-inline: auto; }
+      #lk-phrases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+      #lk-phrases > * { margin-top: 0 !important; margin-bottom: 0 !important; min-width: 0; }
       #tab-map:not(.hidden), #tab-diagram:not(.hidden), #tab-galois:not(.hidden) {
         display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 1rem; align-items: start;
       }
@@ -1426,6 +1460,7 @@
       </div>
       <nav class="flex items-center gap-1 overflow-x-auto pb-2 -mx-1 px-1" aria-label="画面の切り替え">
         <button data-tab="home" class="nav-tab"><i data-lucide="home" class="w-4 h-4"></i><span>ホーム</span></button>
+        <button data-tab="lookup" class="nav-tab"><i data-lucide="search" class="w-4 h-4"></i><span>引く</span></button>
         <button data-tab="map" class="nav-tab"><i data-lucide="layers" class="w-4 h-4"></i><span>包含マップ</span></button>
         <button data-tab="diagram" class="nav-tab"><i data-lucide="git-fork" class="w-4 h-4"></i><span>関係図</span></button>
         <button data-tab="quiz" class="nav-tab"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>クイズ</span></button>
@@ -1456,12 +1491,13 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
-        <h3 class="text-sm font-bold text-slate-900">制約から逆引き <span class="text-xs font-normal text-slate-500">（N の上限をえらぶ）</span></h3>
-        <div id="cs-chips" class="flex flex-wrap gap-2"></div>
-        <div id="cs-detail" class="space-y-2.5"></div>
-        <p class="text-[11px] text-slate-500 leading-relaxed">目安は2秒・PyPy でおよそ 10<sup>8</sup> 回。N のほかに Q や W などがあるときは、掛け算した回数で考えます。</p>
-      </div>
+      <button id="home-open-lookup" class="w-full text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs transition-all flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center shrink-0"><i data-lucide="search" class="w-5 h-5 text-teal-700"></i></span>
+        <span class="min-w-0">
+          <span class="block text-sm font-bold text-slate-900">問題を解きながら引く</span>
+          <span class="block text-xs text-slate-600 mt-0.5 leading-relaxed">問題文の言い回し・制約から候補を出して、説明とひな形をその場で開けます。</span>
+        </span>
+      </button>
 
       <div class="grid grid-cols-3 gap-3">
         <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-xs">
@@ -1666,6 +1702,43 @@
       <div id="ce-items" class="space-y-3"></div>
     </section>
 
+    <!-- ==================== LOOKUP ==================== -->
+    <section id="tab-lookup" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-xs">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="lk-search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="最短、区間の和、二分探索 など" aria-label="手法や言い回しをさがす" class="w-full pl-9 pr-10 py-2.5 text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <button id="lk-clear" title="消す" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+
+      <div id="lk-results" class="hidden space-y-4">
+        <p class="text-[11px] text-slate-500 px-1"><span id="lk-count" class="font-bold text-slate-700">0</span> 件。名前をタップすると、説明とひな形が開きます。</p>
+        <div id="lk-phrase-hits" class="space-y-2"></div>
+        <div id="lk-term-hits" class="space-y-2"></div>
+      </div>
+
+      <div id="lk-browse" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">制約から <span class="text-xs font-normal text-slate-500">（N の上限をえらぶ）</span></h3>
+          <div id="cs-chips" class="flex flex-wrap gap-2"></div>
+          <div id="cs-detail" class="space-y-2.5"></div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">目安は2秒・PyPy でおよそ 10<sup>8</sup> 回。N のほかに Q や W などがあるときは、掛け算した回数で考えます。</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">ひな形 <span class="text-xs font-normal text-slate-500">（Python・<span id="lk-code-count">0</span>個）</span></h3>
+          <div id="lk-codes" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="space-y-2">
+          <div class="px-1">
+            <h3 class="text-sm font-bold text-slate-900">問題文の言い回しから</h3>
+            <p class="text-[11px] text-slate-500 leading-relaxed mt-0.5">「まず疑う候補」です。タップすると、どんなときに使うかが開きます。</p>
+          </div>
+          <div id="lk-phrases" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== GLOSSARY ==================== -->
     <section id="tab-glossary" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-xs space-y-2.5">
@@ -1710,7 +1783,7 @@
         <p><span class="font-bold text-slate-900">包含マップ：</span>入れ子の箱で、広いクラスから狭いクラスへ。赤い丸が「境目の例」です。</p>
         <p><span class="font-bold text-slate-900">関係図：</span>グラフの性質や、区間クエリのデータ構造のように一直線に並ばないものを、矢印で表します。タップすると、説明と「言えない向き」の例が出ます。</p>
         <p><span class="font-bold text-slate-900">クイズ：</span>○×と、手法を選ぶ4択があります。2回続けて正解すると「定着」。まちがえた問題は「苦手」として優先して出ます。</p>
-        <p><span class="font-bold text-slate-900">制約から逆引き：</span>ホームで N の上限をえらぶと、使える計算量と、よく出る手法が出ます。</p>
+        <p><span class="font-bold text-slate-900">引く：</span>問題を解きながら使う画面です。言葉でさがすか、制約・問題文の言い回しから候補を出して、説明・まちがいやすい所・ひな形をその場で開けます。パソコンでは「/」キーで検索に移れます。</p>
         <p><span class="font-bold text-slate-900">用語集：</span>「Python のひな形」がある用語は、コードを開いてコピーできます。「定義を隠す」で用語から定義を、「用語を隠す」で定義から用語を思い出す練習ができます。</p>
         <p><span class="font-bold text-slate-900">このアプリでの約束：</span>計算量の目安は「2秒・PyPy でおよそ 10<sup>8</sup> 回」。Python で書く前提です。レベルの「基本だけ」は茶色くらいまで、「発展もふくむ」は緑〜水色くらいが目安。</p>
         <p class="text-xs text-slate-500 border-t border-slate-200 pt-2.5">内容は学習用の要約です。制約と計算量の目安は、問題や書き方によって変わります。学習記録はこのブラウザの中だけに保存されます。</p>
@@ -2065,6 +2138,106 @@ const ADV = new Set([
   "td07", "td08", "td09", "td10", "td11", "td12", "td13", "td14"
 ]);
 
+// ==================== 問題文の言い回しから逆引き ====================
+// cue：問題文によく出る言い方。kw：検索に引っかける言葉。c：候補（t 手法、w どんなときか、k 用語集の名前の一部、adv 発展）
+// 候補は「まず疑うもの」であって、決めつけではない。
+const PHRASES = [
+  // ---- グラフ・移動 ----
+  { id: "ph01", cat: "graph", cue: "最短距離・最小の移動回数", kw: "最短 最小手数 最短経路 何回で着く 迷路", c: [
+    { t: "BFS", w: "辺の長さがすべて同じ（1回の移動が1手）", k: "BFS" },
+    { t: "ダイクストラ法", w: "辺の重みがばらばらで、すべて 0 以上", k: "ダイクストラ法" },
+    { t: "01-BFS", w: "重みが 0 か 1 だけ", k: "01-BFS", adv: true },
+    { t: "ベルマン・フォード法", w: "負の重みがある", k: "ベルマン・フォード法", adv: true },
+    { t: "ワーシャル・フロイド法", w: "すべての2点間がほしい。N ≤ 300 くらい", k: "ワーシャル・フロイド法", adv: true }] },
+  { id: "ph02", cat: "graph", cue: "マス目を上下左右に動く", kw: "グリッド マス 迷路 壁 上下左右 H W", c: [
+    { t: "グリッドグラフ", w: "マスを頂点、となりのマスを辺とみる", k: "グリッドグラフ" },
+    { t: "BFS", w: "最小の手数を聞かれている", k: "BFS" },
+    { t: "DFS", w: "つながっているかたまりを数える", k: "DFS" }] },
+  { id: "ph03", cat: "graph", cue: "つながっているか・同じグループか", kw: "連結 同じグループ 仲間 連結成分 個数 行き来できる", c: [
+    { t: "Union-Find", w: "辺を足しながら、何回も聞かれる", k: "Union-Find" },
+    { t: "DFS", w: "グラフが決まっていて、1回調べればよい", k: "DFS" },
+    { t: "BFS", w: "DFS と同じ場面で使える", k: "BFS" }] },
+  { id: "ph04", cat: "graph", cue: "順番の決まりを守って並べる", kw: "先に終わらせる 依存 順序 前提 並べる", c: [
+    { t: "トポロジカルソート", w: "「A は B より先」がたくさんある", k: "トポロジカルソート", adv: true },
+    { t: "DAG", w: "閉路があると並べられない", k: "DAG", adv: true }] },
+  { id: "ph05", cat: "graph", cue: "全部をつなぐ最小のコスト", kw: "すべての頂点をつなぐ 最小コスト 道路 全域木", c: [
+    { t: "最小全域木", w: "つなぎ方のうち、重みの合計が最小のもの", k: "最小全域木", adv: true },
+    { t: "クラスカル法", w: "軽い辺から、閉路ができないものを採用する", k: "クラスカル法", adv: true }] },
+  { id: "ph06", cat: "graph", cue: "2つのグループに分ける・2色でぬる", kw: "2色 塗り分け 2グループ 隣り合う 異なる色", c: [
+    { t: "二部グラフ", w: "となり同士がちがう色になるようにぬれるか", k: "二部グラフ", adv: true },
+    { t: "DFS", w: "色を交互につけながらたどる", k: "DFS" }] },
+  { id: "ph07", cat: "graph", cue: "木が与えられる（N 頂点 N−1 辺）", kw: "木 N-1 辺 部分木 根 親 子", c: [
+    { t: "木", w: "連結で閉路がない。2頂点の間の道は1通り", k: "木" },
+    { t: "DFS", w: "根から下へたどって、部分木ごとに集計する", k: "DFS" },
+    { t: "BFS", w: "根からの距離（深さ）を求める", k: "BFS" }] },
+
+  // ---- 数える・いちばん良いものを選ぶ ----
+  { id: "ph08", cat: "srch", cue: "何通りあるか（998244353 で割った余り）", kw: "何通り 通り数 場合の数 998244353 1000000007 余り", c: [
+    { t: "動的計画法（DP）", w: "「ここまでで何通り」を順に足していく", k: "動的計画法" },
+    { t: "余りをとる（mod）", w: "足し算・掛け算のたびに余りをとる", k: "余りをとる" },
+    { t: "全探索", w: "制約が小さければ、全部数える", k: "全探索" }] },
+  { id: "ph09", cat: "srch", cue: "最大値・最小値を求める", kw: "最大 最小 最適 いちばん 最大化 最小化", c: [
+    { t: "全探索", w: "まず制約を見る。小さければ全部試す", k: "全探索" },
+    { t: "貪欲法", w: "「今いちばん良いもの」を選び続けて正しいと言えるとき", k: "貪欲法" },
+    { t: "動的計画法（DP）", w: "貪欲で反例が出る。途中の状態を覚えて進める", k: "動的計画法" },
+    { t: "答えで二分探索", w: "「X 以上にできるか」なら判定しやすいとき", k: "答えで二分探索" }] },
+  { id: "ph10", cat: "srch", cue: "最小値の最大化・「〜できる最大の X」", kw: "最小値の最大 最大値の最小 できる最大 K 番目 判定", c: [
+    { t: "答えで二分探索", w: "答え X を決めて「できるか」を判定する", k: "答えで二分探索" },
+    { t: "単調性", w: "X でできるなら、X より小さくてもできる、が必要", k: "単調性" }] },
+  { id: "ph11", cat: "srch", cue: "重さの合計が W 以下で、価値を最大に", kw: "ナップサック 重さ 価値 容量 W 以下 品物", c: [
+    { t: "ナップサック問題", w: "dp[重さ] = 価値の最大。N × W が間に合うか見る", k: "ナップサック問題" }] },
+  { id: "ph12", cat: "srch", cue: "選ぶ／選ばないを全部試す・並べ方を全部試す", kw: "選び方 部分集合 並べ方 順列 すべての組合せ N 20 N 10", c: [
+    { t: "bit全探索", w: "選ぶ／選ばない。N ≤ 20 くらい", k: "bit全探索" },
+    { t: "順列全探索", w: "並べ方。N ≤ 10 くらい", k: "順列全探索" },
+    { t: "半分全列挙", w: "N ≤ 40 くらい。半分ずつ調べて組み合わせる", k: "半分全列挙", adv: true }] },
+  { id: "ph13", cat: "srch", cue: "重ならない区間を、なるべく多く選ぶ", kw: "区間 重ならない 予定 会議 最大個数 スケジュール", c: [
+    { t: "区間スケジューリング", w: "終わりが早い順に取る", k: "区間スケジューリング" },
+    { t: "貪欲法", w: "なぜそれで正しいかを確かめる", k: "貪欲法" }] },
+  { id: "ph14", cat: "srch", cue: "だんだん大きくなる部分列の、最長の長さ", kw: "増加部分列 LIS 単調増加 最長", c: [
+    { t: "最長増加部分列（LIS）", w: "二分探索とあわせて O(N log N)", k: "最長増加部分列", adv: true }] },
+
+  // ---- 列・区間 ----
+  { id: "ph15", cat: "ds", cue: "区間の和を何回も聞かれる", kw: "区間和 L から R 合計 クエリ 総和", c: [
+    { t: "累積和", w: "値が変わらない", k: "累積和" },
+    { t: "2次元累積和", w: "長方形の中の合計", k: "2次元累積和", adv: true },
+    { t: "BIT（フェニック木）", w: "途中で値が1か所ずつ変わる", k: "BIT", adv: true },
+    { t: "セグメント木", w: "和のほかに、最小値・最大値も扱える", k: "セグメント木", adv: true }] },
+  { id: "ph16", cat: "ds", cue: "区間にまとめて足す", kw: "区間に加算 L から R に足す 一斉 重なり 何人いる", c: [
+    { t: "いもす法", w: "足すのを全部すませてから、最後に1回見る", k: "いもす法", adv: true },
+    { t: "遅延セグメント木", w: "足すのと聞かれるのが、まざって来る", k: "遅延セグメント木", adv: true }] },
+  { id: "ph17", cat: "ds", cue: "区間の最小値・最大値を何回も聞かれる", kw: "区間最小 区間最大 RMQ 最小値 クエリ", c: [
+    { t: "セグメント木", w: "途中で値が変わる", k: "セグメント木", adv: true },
+    { t: "スパーステーブル", w: "値が変わらない", k: "スパーステーブル", adv: true }] },
+  { id: "ph18", cat: "ds", cue: "条件をみたす連続した区間（いちばん長い・何個ある）", kw: "連続部分列 連続する区間 長さ最大 合計が K 以下 個数", c: [
+    { t: "しゃくとり法", w: "区間をのばすと条件が悪くなる一方、のとき", k: "しゃくとり法", adv: true },
+    { t: "累積和", w: "区間の和を O(1) で出して、二分探索や辞書と組み合わせる", k: "累積和" }] },
+  { id: "ph19", cat: "ds", cue: "x 以上のものは何個・x 以上で最小のもの", kw: "以上 以下 何個 最も近い ソート lower_bound", c: [
+    { t: "二分探索", w: "ソートしてから位置を探す", k: "二分探索" },
+    { t: "bisect", w: "Python で位置を探す道具", k: "bisect" }] },
+  { id: "ph20", cat: "ds", cue: "値は大きいが、個数は少ない", kw: "10^9 値が大きい 大小関係 順位 座標", c: [
+    { t: "座標圧縮", w: "大小の順だけが大事なとき、小さい番号につけかえる", k: "座標圧縮", adv: true },
+    { t: "ハッシュ（set・dict）", w: "値をそのまま鍵にして数える", k: "ハッシュ" }] },
+  { id: "ph21", cat: "ds", cue: "すでに出たか・何回出たか", kw: "出現回数 重複 種類数 すでに ある かどうか", c: [
+    { t: "ハッシュ（set・dict）", w: "あるかどうかを O(1) で調べる", k: "ハッシュ" },
+    { t: "defaultdict", w: "回数を数えるときに便利", k: "defaultdict" }] },
+  { id: "ph22", cat: "ds", cue: "いちばん小さいものを取り出す、をくり返す", kw: "最小を取り出す 最大を取り出す 優先 追加しながら", c: [
+    { t: "優先度つきキュー（ヒープ）", w: "入れるのも取り出すのも O(log N)", k: "優先度つきキュー" },
+    { t: "heapq", w: "Python のヒープ。最小が先に出る", k: "heapq" }] },
+  { id: "ph23", cat: "ds", cue: "かっこの対応・直前のものを取り消す", kw: "括弧 対応 取り消し 最後に入れた 先に入れた 順番に処理", c: [
+    { t: "スタック", w: "最後に入れたものを先に出す", k: "スタック" },
+    { t: "キュー", w: "先に入れたものを先に出す", k: "キュー" },
+    { t: "両端キュー（deque）", w: "前からも後ろからも出し入れする", k: "両端キュー" }] },
+
+  // ---- 数・Python ----
+  { id: "ph24", cat: "cx", cue: "a の b 乗を、余りで求める（b がとても大きい）", kw: "累乗 べき乗 a^b mod 逆元", c: [
+    { t: "pow(a, b, m)", w: "くり返し二乗法。O(log b)", k: "pow(a, b, m)" }] },
+  { id: "ph25", cat: "py", cue: "答えは合っているのに TLE・RE になる", kw: "TLE RE 遅い 再帰 入力が多い 間に合わない", c: [
+    { t: "TLE", w: "まず計算量を見直す", k: "TLE" },
+    { t: "PyPy", w: "ループが多いなら PyPy で出す", k: "PyPy" },
+    { t: "sys.stdin.readline", w: "入力の行数が多い", k: "sys.stdin.readline" },
+    { t: "再帰の上限", w: "深い再帰で RE になる", k: "再帰の上限" }] }
+];
+
 // ==================== 制約から逆引き ====================
 // methods：t は表示名。k があれば用語集をその言葉で検索できる。adv は発展
 const CONSTRAINTS = [
@@ -2129,6 +2302,8 @@ let state = {
   glOrder: null,    // まぜたときの並び（id の配列）
   csId: "n2e5",     // 制約から逆引きで選んでいるもの
   codeOpen: {},     // { 用語id: true }：ひな形を開いている用語
+  lkOpen: {},       // { 用語id: true }：「引く」で開いている用語
+  phOpen: {},       // { 言い回しid: true }：「引く」で開いている言い回し
   level: "basic"    // "basic"：基本だけ / "all"：発展もふくむ
 };
 
@@ -2261,6 +2436,7 @@ function switchTab(name) {
   const on = document.querySelector(`.nav-tab[data-tab="${name}"]`);
   if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   if (name === "home") renderHome();
+  if (name === "lookup") renderLookup();
   if (name === "map") renderMap();
   if (name === "diagram") renderDiagram();
   if (name === "counter") renderCounter();
@@ -2270,7 +2446,6 @@ function switchTab(name) {
 
 // ==================== ホーム ====================
 function renderHome() {
-  renderConstraints();
   const AQ = activeQuiz(), AG = activeGlossary();
   const seen = AQ.filter(isSeen).length, solid = AQ.filter(isSolid).length, weak = AQ.filter(isWeak).length;
   $("home-kpi-seen").textContent = seen;
@@ -2308,9 +2483,8 @@ function renderConstraints() {
     b.addEventListener("click", () => { state.csId = c.id; renderConstraints(); });
     chips.appendChild(b);
   });
-  // 用語集に（今のレベルで）出ている手法だけ、タップで用語集に飛べる
-  const visible = activeGlossary();
-  const canJump = m => !!m.k && visible.some(g => plain(g.t).includes(m.k));
+  // 用語集にある手法は、タップでその場に説明を開ける
+  const canJump = m => !!m.k && !!findTerm(m.k);
   $("cs-detail").innerHTML = `
     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
       <div class="text-xs font-bold text-slate-500 mb-1">使える計算量</div>
@@ -2325,13 +2499,126 @@ function renderConstraints() {
           ? `<button data-cs-m="${i}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100 transition-colors">${fmt(m.t)}${adv}</button>`
           : `<span class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600">${fmt(m.t)}${adv}</span>`;
       }).join("")}</div>
-      <div class="text-[11px] text-slate-500 mt-1.5">色のついた手法は、タップすると用語集が開きます。</div>
+      <div class="text-[11px] text-slate-500 mt-1.5">色のついた手法は、タップすると説明とひな形が開きます。</div>
     </div>`;
   $("cs-detail").querySelectorAll("[data-cs-m]").forEach(b => b.addEventListener("click", () => {
     const m = cur.methods[parseInt(b.dataset.csM, 10)];
-    $("gl-search").value = m.k; $("gl-cat").value = "all"; $("gl-known").value = "all";
-    switchTab("glossary");
+    openTermInLookup(findTerm(m.k));
   }));
+}
+
+// ==================== 引く（解きながら使う画面） ====================
+// 名前の一部から用語をさがす：ぴったり → 先頭が同じ → ふくむ、の順
+function findTerm(k) {
+  const key = plain(k);
+  return GLOSSARY.find(g => plain(g.t) === key) || GLOSSARY.find(g => plain(g.t).startsWith(key)) || GLOSSARY.find(g => plain(g.t).includes(key)) || null;
+}
+// 用語の名前から、落とし穴をさがすための言葉をつくる：「DFS（深さ優先探索）」→ DFS、深さ優先探索
+function termKeys(g) {
+  return plain(g.t).split(/[（）()・]/).map(x => x.trim()).filter(x => x.length >= 2);
+}
+function pitfallsFor(g) {
+  const keys = termKeys(g).map(k => k.toLowerCase());
+  if (!keys.length) return [];
+  return QUIZ.filter(q => q.s && !q.a && keys.some(k => plain(q.s).toLowerCase().includes(k))).slice(0, 3);
+}
+function openTermInLookup(g) {
+  if (!g) return;
+  state.lkOpen = { [g.id]: true };
+  $("lk-search").value = plain(g.t);
+  if (state.activeTab !== "lookup") switchTab("lookup"); else { renderLookup(); window.scrollTo(0, 0); }
+}
+function candButton(c) {
+  const g = c.k ? findTerm(c.k) : null;
+  const adv = c.adv ? ' <span class="text-[10px] font-semibold text-amber-800 bg-amber-100 rounded px-1">発展</span>' : "";
+  const code = g && CODE[g.id] ? ' <span class="text-[10px] font-semibold text-teal-800 bg-teal-100 rounded px-1">ひな形</span>' : "";
+  const inner = `<span class="font-bold text-slate-900">${fmt(c.t)}</span>${adv}${code}<span class="block text-xs text-slate-600 leading-relaxed mt-0.5">${fmt(c.w)}</span>`;
+  return g
+    ? `<button data-lk-term="${g.id}" class="lk-cand w-full text-left px-3 py-2 rounded-lg border border-slate-200 bg-white hover:border-teal-400 hover:bg-teal-50 transition-colors text-sm">${inner}</button>`
+    : `<div class="px-3 py-2 rounded-lg border border-slate-200 text-sm">${inner}</div>`;
+}
+// 一覧ではたたんでおき（候補の名前だけ見せる）、タップで条件つきの候補を開く。検索結果では最初から開く
+function phraseCard(ph, forceOpen) {
+  const open = forceOpen || !!state.phOpen[ph.id];
+  const head = `<span class="flex items-start gap-2">
+      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 shrink-0 mt-0.5">${CAT_LABELS[ph.cat]}</span>
+      <span class="min-w-0">
+        <span class="block text-sm font-bold text-slate-900 leading-snug">「${fmt(ph.cue)}」</span>
+        ${open ? "" : `<span class="block text-xs text-slate-600 leading-relaxed mt-0.5">${ph.c.map(c => fmt(c.t)).join("・")}</span>`}
+      </span>
+    </span>`;
+  return `<div class="bg-white rounded-2xl border ${open && !forceOpen ? "border-teal-400" : "border-slate-200"} shadow-xs overflow-hidden">
+    ${forceOpen ? `<div class="p-3.5 pb-0">${head}</div>` : `<button data-ph-toggle="${ph.id}" aria-expanded="${open}" class="w-full text-left p-3.5 hover:bg-slate-50 transition-colors">${head}</button>`}
+    ${open ? `<div class="px-3.5 pb-3.5 ${forceOpen ? "pt-2" : ""} space-y-1.5">${ph.c.map(candButton).join("")}</div>` : ""}
+  </div>`;
+}
+function termCard(g) {
+  const open = !!state.lkOpen[g.id], pits = open ? pitfallsFor(g) : [];
+  const badges = `${isAdv(g) ? " " + ADV_BADGE : ""}${CODE[g.id] ? ' <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">ひな形</span>' : ""}`;
+  return `<div class="bg-white rounded-2xl border ${open ? "border-teal-400" : "border-slate-200"} shadow-xs overflow-hidden">
+    <button data-lk-toggle="${g.id}" aria-expanded="${open}" class="w-full text-left p-3.5 hover:bg-slate-50 transition-colors">
+      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${CAT_LABELS[g.cat]}</span>${badges}
+      <span class="block mt-1.5 text-base font-bold text-slate-900">${fmt(g.t)}</span>
+      ${open ? "" : `<span class="block text-xs text-slate-600 leading-relaxed mt-0.5">${fmt(g.d)}</span>`}
+    </button>
+    ${open ? `<div class="px-3.5 pb-3.5 space-y-2.5 min-w-0">
+      <div class="text-sm leading-relaxed">
+        <div class="text-slate-800">${fmt(g.d)}</div>
+        ${g.x ? `<div class="text-slate-500 text-xs mt-1.5 leading-relaxed">${fmt(g.x)}</div>` : ""}
+      </div>
+      ${pits.length ? `<div class="rounded-xl bg-rose-50 border border-rose-200 p-3 space-y-2">
+        <div class="text-xs font-bold text-rose-900">まちがいやすい所</div>
+        ${pits.map(q => `<div class="text-xs leading-relaxed"><div class="text-slate-800"><span class="font-bold text-rose-700">✕</span> ${fmt(q.s)}</div><div class="text-slate-600 mt-0.5">${fmt(q.why)}</div></div>`).join("")}
+      </div>` : ""}
+      ${CODE[g.id] ? `<div class="rounded-xl bg-slate-900 border border-slate-700 overflow-hidden">
+        <div class="flex items-center justify-between px-3 py-1.5 border-b border-slate-700">
+          <span class="text-[11px] font-semibold text-slate-400">Python</span>
+          <button data-copy="${g.id}" class="code-copy px-2.5 py-1 rounded-md text-[11px] font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition-colors">コピー</button>
+        </div>
+        <pre class="code-pre p-3 overflow-x-auto text-slate-100"><code>${escapeHtml(CODE[g.id])}</code></pre>
+        <div class="px-3 py-1.5 border-t border-slate-700 text-[11px] leading-relaxed text-slate-400">コピーすると、先頭に出典の行が入ります。コンテストではその行を消さずに提出してください。</div>
+      </div>` : ""}
+    </div>` : ""}
+  </div>`;
+}
+function renderLookup(autoOpen) {
+  const raw = $("lk-search").value.trim(), q = raw.toLowerCase();
+  $("lk-clear").classList.toggle("hidden", !raw);
+  $("lk-browse").classList.toggle("hidden", !!q);
+  $("lk-results").classList.toggle("hidden", !q);
+  const root = $("tab-lookup");
+  if (!q) {
+    renderConstraints();
+    $("lk-phrases").innerHTML = PHRASES.map(ph => phraseCard(ph, false)).join("");
+    const coded = GLOSSARY.filter(g => CODE[g.id]);
+    $("lk-code-count").textContent = coded.length;
+    $("lk-codes").innerHTML = coded.map(g => `<button data-lk-term="${g.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-teal-400 hover:bg-teal-50 transition-colors">${fmt(g.t)}</button>`).join("");
+  } else {
+    // 言葉がいくつかあるときは、全部をふくむものだけ
+    const words = q.split(/\s+/).filter(Boolean), has = text => { const t = plain(text).toLowerCase(); return words.every(w => t.includes(w)); };
+    const terms = GLOSSARY.filter(g => has(`${g.t} ${g.d} ${g.x || ""}`));
+    // 名前が合うものを先に
+    const nameHit = g => words.every(w => plain(g.t).toLowerCase().includes(w));
+    terms.sort((a, b) => (nameHit(b) ? 1 : 0) - (nameHit(a) ? 1 : 0));
+    const phrases = PHRASES.filter(ph => has(`${ph.cue} ${ph.kw}`));
+    if (autoOpen && terms.length === 1) state.lkOpen[terms[0].id] = true; // 1件だけなら、打った時点で開いておく
+    $("lk-count").textContent = terms.length + phrases.length;
+    $("lk-phrase-hits").innerHTML = phrases.map(ph => phraseCard(ph, true)).join("");
+    $("lk-term-hits").innerHTML = terms.length || phrases.length ? terms.map(termCard).join("")
+      : `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">見つかりませんでした。短い言葉でためしてください（例：最短、区間、通り）。</div>`;
+  }
+  root.querySelectorAll("[data-lk-term]").forEach(b => b.addEventListener("click", () => openTermInLookup(GLOSSARY.find(g => g.id === b.dataset.lkTerm))));
+  root.querySelectorAll("[data-ph-toggle]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.phToggle;
+    if (state.phOpen[id]) delete state.phOpen[id]; else state.phOpen[id] = true;
+    const y = window.scrollY; renderLookup(); window.scrollTo(0, y);
+  }));
+  root.querySelectorAll("[data-lk-toggle]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.lkToggle;
+    if (state.lkOpen[id]) delete state.lkOpen[id]; else state.lkOpen[id] = true;
+    renderLookup();
+  }));
+  root.querySelectorAll(".code-copy").forEach(b => b.addEventListener("click", () => copyCode(CODE_SOURCE + "\n" + CODE[b.dataset.copy] + "\n")));
 }
 
 // ==================== 包含マップ ====================
@@ -2699,6 +2986,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   document.querySelectorAll(".home-mode-card").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.launch)));
   $("home-cta-map").addEventListener("click", () => switchTab("map"));
+  $("home-open-lookup").addEventListener("click", () => switchTab("lookup"));
+  $("lk-search").addEventListener("input", () => { state.lkOpen = {}; renderLookup(true); });
+  $("lk-clear").addEventListener("click", () => { $("lk-search").value = ""; state.lkOpen = {}; renderLookup(); $("lk-search").focus(); });
   $("home-cta-quiz").addEventListener("click", () => { $("quiz-cat").value = "all"; $("quiz-count").value = "10"; switchTab("quiz"); startQuiz(); });
 
   document.querySelectorAll(".level-btn").forEach(b => b.addEventListener("click", () => setLevel(b.dataset.level)));
@@ -2749,6 +3039,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const el = document.activeElement;
     if (el && ["INPUT", "SELECT", "TEXTAREA"].includes(el.tagName)) return;
     if (!$("help-modal").classList.contains("hidden") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "/") { e.preventDefault(); if (state.activeTab !== "lookup") switchTab("lookup"); $("lk-search").focus(); $("lk-search").select(); return; }
     if (state.activeTab !== "quiz" || $("quiz-active").classList.contains("hidden")) return;
     const cur = state.queue[state.qIndex];
     if (!state.answered && cur && cur.choices) { const k = "1234".indexOf(e.key); if (e.key.length === 1 && k >= 0 && state.choiceOrder) answerQuestion(state.choiceOrder[k]); }
