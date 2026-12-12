@@ -342,9 +342,6 @@
   .inline-flex {
     display: inline-flex;
   }
-  .table {
-    display: table;
-  }
   .h-4 {
     height: calc(var(--spacing) * 4);
   }
@@ -983,6 +980,9 @@
     outline-style: none;
   }
   @media (width >= 40rem) {
+    .sm\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
     .sm\:inline {
       display: inline;
     }
@@ -1339,8 +1339,8 @@
       #tab-map > :nth-child(1), #tab-diagram > :nth-child(1), #tab-galois > :nth-child(1) { grid-column: 1 / -1; }
       #tab-map > :nth-child(2), #tab-diagram > :nth-child(2), #tab-galois > :nth-child(2) { grid-column: 1; grid-row: 2 / span 6; position: sticky; top: 6.5rem; }
       #tab-map > :nth-child(n+3), #tab-diagram > :nth-child(n+3), #tab-galois > :nth-child(n+3) { grid-column: 2; }
-      #gl-items, #ce-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
-      #gl-items > *, #ce-items > * { margin-top: 0 !important; margin-bottom: 0 !important; min-width: 0; }
+      #gl-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+      #gl-items > * { margin-top: 0 !important; margin-bottom: 0 !important; min-width: 0; }
     }
   </style>
 </head>
@@ -1367,7 +1367,6 @@
         <button data-tab="lookup" class="nav-tab"><i data-lucide="search" class="w-4 h-4"></i><span>引く</span></button>
         <button data-tab="map" class="nav-tab"><i data-lucide="layers" class="w-4 h-4"></i><span>包含マップ</span></button>
         <button data-tab="diagram" class="nav-tab"><i data-lucide="git-fork" class="w-4 h-4"></i><span>関係図</span></button>
-        <button data-tab="counter" class="nav-tab"><i data-lucide="table" class="w-4 h-4"></i><span>落とし穴</span></button>
         <button data-tab="glossary" class="nav-tab"><i data-lucide="book-open" class="w-4 h-4"></i><span>用語集</span></button>
       </nav>
     </div>
@@ -1412,11 +1411,7 @@
           <div class="font-bold text-sm text-slate-900">関係図</div>
           <p class="text-xs text-slate-500 mt-1 leading-relaxed">グラフの性質や、データ構造で解ける範囲を、矢印の図で。言えない向きには例つき。</p>
         </button>
-        <button data-launch="counter" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
-          <div class="font-bold text-sm text-slate-900">落とし穴</div>
-          <p class="text-xs text-slate-500 mt-1 leading-relaxed">「ダイクストラ法は負の辺でも動く？」のような、まちがいやすい主張を赤シートで確認。</p>
-        </button>
-        <button data-launch="glossary" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all">
+        <button data-launch="glossary" class="home-mode-card text-left bg-white hover:border-teal-400 rounded-2xl border border-slate-200 p-4 shadow-xs transition-all sm:col-span-2">
           <div class="flex items-center justify-between gap-2">
             <div class="font-bold text-sm text-slate-900">用語集</div>
             <div class="text-xs font-bold text-teal-700">言えた <span id="home-gl-known">0</span> / <span id="home-gl-total">0</span></div>
@@ -1469,27 +1464,6 @@
     </section>
 
     <!-- ==================== COUNTEREXAMPLES ==================== -->
-    <section id="tab-counter" class="tab-panel hidden space-y-4">
-      <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-xs flex flex-wrap items-center gap-2">
-        <div class="relative flex-1 min-w-[150px]">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="ce-search" type="text" placeholder="ダイクストラ、貪欲、累積和 など" class="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <select id="ce-cat" aria-label="分野" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-medium">
-          <option value="all">すべて</option><option value="cx">計算量</option><option value="srch">探索・DP</option><option value="graph">グラフ</option><option value="ds">データ構造</option><option value="py">Python</option>
-        </select>
-        <button id="ce-mask-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-rose-300 bg-rose-50 text-rose-700 transition-colors">赤シート：理由を隠す</button>
-      </div>
-      <div class="flex flex-wrap items-center gap-2 px-1">
-        <span class="text-xs font-semibold text-slate-500">レベル</span>
-        <button data-level="basic" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">基本だけ</button>
-        <button data-level="all" class="level-btn px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors">発展もふくむ</button>
-        <span class="level-note text-[11px] text-slate-500"></span>
-      </div>
-      <p class="text-[11px] text-slate-500 px-1">まちがいやすい主張 <span id="ce-count" class="font-bold text-slate-700">0</span> 件。隠した理由はタップでめくれます。</p>
-      <div id="ce-items" class="space-y-3"></div>
-    </section>
-
     <!-- ==================== LOOKUP ==================== -->
     <section id="tab-lookup" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-xs">
@@ -1582,7 +1556,7 @@
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-opacity duration-200 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg max-w-[90vw] text-center"></div>
 
 <script>
-const ICONS = {"book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "code": "<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>", "git-fork": "<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>", "help-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "table": "<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
+const ICONS = {"book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "code": "<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>", "git-fork": "<circle cx=\"12\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\"/><path d=\"M12 12v3\"/>", "help-circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>", "home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\"/><path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\"/><path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 // ==================== 包含マップ ====================
 // 表記：_{…} は下つき、^{…} は上つき。計算量の目安は「2秒・PyPy でおよそ 10^8 回」。
 const CHAINS = [
@@ -2018,7 +1992,6 @@ let state = {
   activeTab: "home",
   mapId: "sep", mapLevel: 0,
   dgId: "cpt", dgNode: null,
-  ceMasked: false,
   known: {},        // { 用語id: true }：定義を言えた用語
   glMask: "none",   // "none" | "def" | "term"
   glOrder: null,    // まぜたときの並び（id の配列）
@@ -2118,13 +2091,13 @@ function renderLevelUI() {
   });
   const advG = GLOSSARY.filter(isAdv).length;
   document.querySelectorAll(".level-note").forEach(el => {
-    el.textContent = state.level === "basic" ? `発展（用語 ${advG} 語と、その落とし穴）は隠しています` : "セグメント木、トポロジカルソート、半分全列挙なども出ます";
+    el.textContent = state.level === "basic" ? `発展（用語 ${advG} 語）は隠しています` : "セグメント木、トポロジカルソート、半分全列挙なども出ます";
   });
 }
 function setLevel(lv) {
   if (state.level === lv) return;
   state.level = lv; saveState(); renderLevelUI();
-  renderHome(); renderCounter(); renderGlossary();
+  renderHome(); renderGlossary();
 }
 
 // ==================== タブ ====================
@@ -2143,7 +2116,6 @@ function switchTab(name) {
   if (name === "lookup") renderLookup();
   if (name === "map") renderMap();
   if (name === "diagram") renderDiagram();
-  if (name === "counter") renderCounter();
   if (name === "glossary") renderGlossary();
   window.scrollTo(0, 0);
 }
@@ -2447,47 +2419,6 @@ function renderDiagram() {
   $("dg-facts").innerHTML = g.facts.map(f => `<li class="flex gap-2"><span class="text-teal-600 font-bold">・</span><span>${fmt(f)}</span></li>`).join("");
 }
 
-// ==================== 反例集 ====================
-function shortName(s) { return s.replace(/（.*?）/g, ""); }
-function buildCounterList() {
-  const list = [];
-  // 基本だけのときは、基本の落とし穴にしぼる（関係図から来たものは発展あつかい）
-  const DG_CAT = { graph: "graph", range: "ds", op: "ds" };
-  if (state.level === "all") DIAGRAMS.forEach(d => d.non.forEach(x => {
-    const nm = id => d.nodes.find(n => n.id === id).label, R = d.rel || ["ならば、", "である"];
-    list.push({ cat: DG_CAT[d.id] || "graph", claim: `${nm(x.a)}${R[0]}${nm(x.b)}${R[1]}。`, ex: x.ex, why: x.why, from: d.title });
-  }));
-  PITFALLS.filter(inLevel).forEach(q => list.push({ cat: q.cat, claim: q.s, ex: q.ex || "", why: q.why, from: "" }));
-  return list;
-}
-function renderCounter() {
-  const q = $("ce-search").value.trim().toLowerCase(), cat = $("ce-cat").value;
-  const items = buildCounterList().filter(x => (cat === "all" || x.cat === cat) && (!q || plain(`${x.claim} ${x.ex} ${x.why}`).toLowerCase().includes(q)));
-  $("ce-count").textContent = items.length;
-  const box = $("ce-items");
-  box.innerHTML = items.length ? "" : `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">当てはまるものがありません。</div>`;
-  const mask = state.ceMasked ? " red-sheet-masked" : "";
-  items.forEach(x => {
-    const div = document.createElement("div");
-    div.className = "bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2";
-    div.innerHTML = `
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${CAT_LABELS[x.cat]}</span>
-        <span class="text-[11px] text-slate-500">${escapeHtml(x.from)}</span>
-      </div>
-      <div class="font-bold text-slate-900 leading-relaxed"><span class="text-rose-600 mr-1">×</span>${fmt(x.claim)}</div>
-      <div class="ce-cell p-2 text-sm leading-relaxed${mask}">
-        ${x.ex ? `<div class="font-bold text-slate-900 m">${fmt(x.ex)}</div>` : ""}
-        <div class="text-slate-700">${fmt(x.why)}</div>
-      </div>`;
-    box.appendChild(div);
-  });
-  box.querySelectorAll(".ce-cell").forEach(el => el.addEventListener("click", () => {
-    if (el.classList.contains("red-sheet-masked")) { el.classList.remove("red-sheet-masked"); el.classList.add("red-sheet-revealed"); }
-    else if (el.classList.contains("red-sheet-revealed")) { el.classList.remove("red-sheet-revealed"); el.classList.add("red-sheet-masked"); }
-  }));
-}
-
 // ==================== 用語集 ====================
 function renderGlossary() {
   const q = $("gl-search").value.trim().toLowerCase(), cat = $("gl-cat").value, known = $("gl-known").value;
@@ -2575,15 +2506,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".level-btn").forEach(b => b.addEventListener("click", () => setLevel(b.dataset.level)));
   renderLevelUI();
 
-
-  $("ce-search").addEventListener("input", renderCounter);
-  $("ce-cat").addEventListener("change", renderCounter);
-  $("ce-mask-btn").addEventListener("click", e => {
-    state.ceMasked = !state.ceMasked;
-    e.currentTarget.textContent = state.ceMasked ? "赤シート：はずす" : "赤シート：理由を隠す";
-    e.currentTarget.className = "px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors " + (state.ceMasked ? "border-rose-600 bg-rose-600 text-white" : "border-rose-300 bg-rose-50 text-rose-700");
-    renderCounter();
-  });
 
   $("gl-search").addEventListener("input", renderGlossary);
   $("gl-cat").addEventListener("change", renderGlossary);
